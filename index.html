@@ -1472,7 +1472,10 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
 .vinyl-card .vinyl-distance-row b{font-size:10px!important;font-weight:600!important}
 .vinyl-card .vinyl-disc-wrap.is-lyrics{width:min(84vw,320px)!important;height:min(34vh,270px)!important;max-height:270px!important;margin:8px auto 16px!important}
 .vinyl-card .vinyl-disc-wrap.is-lyrics .music-lyrics-status{display:none!important}
-.vinyl-card .music-lyrics-content{padding:55px 0!important}
+.vinyl-card .music-lyrics-content{flex:1 1 0!important;min-height:0!important;height:auto!important;box-sizing:border-box!important;width:100%!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:55px 0!important;scroll-behavior:smooth!important}
+.vinyl-card .music-lyric-row{width:100%;box-sizing:border-box;min-height:42px;display:flex;flex-direction:column;justify-content:center}
+.vinyl-card .music-lyrics-line{display:block}
+.vinyl-card .music-lyrics-line.active{transform:scale(1.02);transform-origin:center}
 @media(max-height:720px){
  .vinyl-card .vinyl-disc-wrap.is-lyrics{height:min(30vh,220px)!important;max-height:220px!important}
 }
@@ -3624,7 +3627,9 @@ function syncActiveMusicLyric(time,force=false){
   const target=rows[active];
   if(target&&(force||content.dataset.activeLyric!==String(active))){
     content.dataset.activeLyric=String(active);
-    const top=Math.max(0,target.offsetTop-content.clientHeight/2+target.offsetHeight/2);
+    const contentRect=content.getBoundingClientRect();
+    const targetRect=target.getBoundingClientRect();
+    const top=Math.max(0,content.scrollTop+targetRect.top-contentRect.top-content.clientHeight/2+targetRect.height/2);
     content.scrollTo({top,behavior:force?"auto":"smooth"});
   }
 }
