@@ -2455,7 +2455,7 @@ function humanPinyinMistake(syllable){
 }
 function typeReply(text,quote=""){
   const box=$("#messages"),node=document.createElement("div");node.className="msg them typing-msg";
-  const av=document.createElement("div");av.className="msg-avatar";av.innerHTML=`<img src="${svgFlower}" alt="">`;
+  const av=document.createElement("div");av.className="msg-avatar";av.innerHTML=`<img src="${esc(data.profile.avatarImage||svgFlower)}" alt="">`;
   const content=document.createElement("div"),bubble=document.createElement("div");bubble.className="bubble";bubble.innerHTML='<span class="typing-dots"><i></i><i></i><i></i></span>';
   content.append(bubble);node.append(av,content);box.append(node);box.scrollTop=box.scrollHeight;
   const syllables=pinyinText(text).split(/\s+/).filter(Boolean);let idx=0,typed="";
@@ -2715,7 +2715,7 @@ $("#nameSet").onchange=e=>{data.profile.name=e.target.value;save();renderMessage
 // Editable profile identities and call background
 function applyProfileVisuals(){
   const other=data.profile.avatarImage||"";
-  if(other){["#chatAvatar img","#settingsAvatar img","#callCenterAvatar"].forEach(sel=>{const el=$(sel);if(el)el.src=other})}
+  ["#chatAvatar img","#settingsAvatar img","#callCenterAvatar"].forEach(sel=>{const el=$(sel);if(el)el.src=other||svgFlower});
   if($("#personName"))$("#personName").textContent=data.profile.name||"G";
   if($("#callCenterName"))$("#callCenterName").textContent=data.profile.name||"G";
   if($("#myNameSet"))$("#myNameSet").value=data.profile.myName||"我";
