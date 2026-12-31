@@ -3,14 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="application-name" content="Felicity">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Felicity">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icon-512.png">
-<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="theme-color" content="#d8d6e0">
 <title>Felicity</title>
 <style>
 :root{
@@ -1747,8 +1740,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
 
   <div class="nc-tabs">
     <button class="nc-tab active" data-music-tab="歌单">歌单</button>
-    <button class="nc-tab" data-music-tab="排行榜">排行榜</button>
-    <button class="nc-tab" data-music-tab="我的">我的</button>
+    
   </div>
 
   <!-- Banner -->
@@ -1930,6 +1922,11 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
     <span class="album-tab">照片</span>
     <span class="album-tab">视频</span>
   </div>
+  <div class="card stack" style="margin:8px 0">
+    <label class="glass-upload">导入相册 JSON<input id="importAlbumJson" type="file" accept=".json,application/json"></label>
+    <textarea id="albumUrlBulk" class="field" rows="3" placeholder="批量粘贴图片 URL，每行一条"></textarea>
+    <button class="primary" id="albumUrlImport">批量导入图片 URL</button>
+  </div>
   <div id="albumGrid" class="photo-grid"></div>
   <input id="photoCaption" class="field" placeholder="照片备注，可选" style="margin-top:10px">
 </section>
@@ -2101,11 +2098,12 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
     <div class="card row"><button class="pill" id="exportReplies">导出 TXT</button><button class="pill" id="importReplies">导入字卡</button><input type="file" id="replyFile" accept=".txt,.json" class="hidden"><label class="glass-upload">导入字卡 JSON<input type="file" id="importRepliesJson" accept=".json"></label></div>
   </div>
   <div class="library-pane" id="libraryStickersPane">
-    <div class="card stack"><input id="stickerUrl" class="field" placeholder="粘贴表情包图片链接"><button id="addStickerUrl" class="primary">添加表情包</button><label class="glass-upload">从本地导入图片<input id="stickerFiles" type="file" accept="image/*" multiple></label><label class="glass-upload">导入表情包 JSON<input type="file" id="importStickersJson" accept=".json,application/json"></label></div>
+    <div class="card stack"><input id="stickerUrl" class="field" placeholder="粘贴表情包图片链接"><button id="addStickerUrl" class="primary">添加表情包</button>
+    <textarea id="stickerUrlBulk" class="field" rows="3" placeholder="批量粘贴图片 URL，每行一条"></textarea><button id="stickerUrlImport" class="primary">批量导入 URL</button><label class="glass-upload">从本地导入图片<input id="stickerFiles" type="file" accept="image/*" multiple></label><label class="glass-upload">导入表情包 JSON<input type="file" id="importStickersJson" accept=".json,application/json"></label></div>
     <div id="stickerGrid" class="photo-grid"></div>
   </div>
   <div class="library-pane" id="libraryFacesPane">
-    <div class="card stack"><div class="muted" style="font-size:12px">颜文字使用字卡分组管理。选择「颜文字」分组即可添加、编辑或删除，内容会同步到聊天输入框。</div><select id="faceGroupJump" class="field"><option value="">选择颜文字分组</option></select><textarea id="faceBulkInput" class="field" rows="4" placeholder="每行一条颜文字"></textarea><button class="primary" id="faceBulkAdd">添加颜文字</button></div><div id="faceGroupList"></div>
+    <div class="card stack"><div class="muted" style="font-size:12px">颜文字使用字卡分组管理。选择「颜文字」分组即可添加、编辑或删除，内容会同步到聊天输入框。</div><select id="faceGroupJump" class="field"><option value="">选择颜文字分组</option></select><textarea id="faceBulkInput" class="field" rows="4" placeholder="每行一条颜文字"></textarea><button class="primary" id="faceBulkAdd">添加颜文字</button><label class="glass-upload">导入颜文字 JSON<input id="importFacesJson" type="file" accept=".json,application/json"></label></div><div id="faceGroupList"></div>
   </div>
 </section>
 
@@ -3135,7 +3133,7 @@ $("#stickerFiles").onchange=e=>{
 // Three-part card library navigation and kaomoji group management
 function setLibraryTab(tab){$$('[data-library-tab]').forEach(b=>b.classList.toggle('active',b.dataset.libraryTab===tab));['cards','stickers','faces'].forEach(k=>$('#library'+k[0].toUpperCase()+k.slice(1)+'Pane').classList.toggle('active',k===tab));if(tab==='stickers')renderStickers();if(tab==='faces')renderFaceLibrary();}
 $$('[data-library-tab]').forEach(b=>b.onclick=()=>setLibraryTab(b.dataset.libraryTab));
-function renderFaceLibrary(){const groups=data.groups.filter(g=>String(g.name||'').includes('颜文字'));const sel=$('#faceGroupJump');if(!sel)return;sel.innerHTML='<option value="">选择颜文字分组</option>'+groups.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');const box=$('#faceGroupList');box.innerHTML='';groups.forEach(g=>{const card=document.createElement('div');card.className='card stack';const h=document.createElement('b');h.textContent=g.name;card.append(h);g.replies.forEach((v,i)=>{const row=document.createElement('div');row.className='row';const t=document.createElement('span');t.textContent=v;const del=document.createElement('button');del.className='pill';del.textContent='删除';del.onclick=()=>{g.replies.splice(i,1);save();renderFaceLibrary();renderEmojiPicker()};row.append(t,del);card.append(row)});box.append(card)})}
+function renderFaceLibrary(){const groups=data.groups.filter(g=>String(g.name||'').includes('颜文字'));const sel=$('#faceGroupJump');if(!sel)return;sel.innerHTML='<option value="">选择颜文字分组</option>'+groups.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');const box=$('#faceGroupList');box.innerHTML='';groups.forEach(g=>{const card=document.createElement('div');card.className='card stack';const h=document.createElement('b');h.textContent=g.name;card.append(h);g.replies.forEach((v,i)=>{const row=document.createElement('div');row.className='row';const t=document.createElement('span');t.textContent=v;const del=document.createElement('button');del.className='pill';del.textContent='删除';const edit=document.createElement('button');edit.className='pill';edit.textContent='编辑';edit.onclick=()=>{const next=prompt('编辑颜文字',v);if(next===null)return;const value=next.trim();if(!value)return toast('颜文字不能为空');g.replies[i]=value;save();renderFaceLibrary();renderEmojiPicker()};del.onclick=()=>{g.replies.splice(i,1);save();renderFaceLibrary();renderEmojiPicker()};row.append(t,edit,del);card.append(row)});box.append(card)})}
 $('#faceBulkAdd').onclick=()=>{let id=$('#faceGroupJump').value;let g=data.groups.find(x=>x.id===id);if(!g){g=data.groups.find(x=>String(x.name||'').includes('颜文字'));if(!g){g={id:crypto.randomUUID(),name:'颜文字',replies:[]};data.groups.push(g)}}const vals=$('#faceBulkInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);vals.forEach(v=>{if(!g.replies.includes(v))g.replies.push(v)});$('#faceBulkInput').value='';save();renderFaceLibrary();renderEmojiPicker();toast('颜文字已添加')};
 
 // Calls with draggable WeChat-style picture-in-picture
@@ -3496,7 +3494,7 @@ function startTogetherSession(){
 }
 $("#saveMusicDistance").onclick=()=>{data.musicDistance=$("#musicDistanceInput").value.trim()||"未知";$("#musicDistanceInput").value=data.musicDistance;save();toast("距离已更新")};
 if(data.musicDistance)$("#musicDistanceInput").value=data.musicDistance;
-$$('[data-music-tab]').forEach(tab=>tab.onclick=()=>{$$('[data-music-tab]').forEach(x=>x.classList.toggle('active',x===tab));if(tab.dataset.musicTab==='歌单'||tab.dataset.musicTab==='我的'){$('#playlistList').classList.remove('hidden');$('#musicResults').textContent=''}else if(tab.dataset.musicTab==='排行榜'){$('#playlistList').classList.add('hidden');$('#musicResults').textContent='排行榜需要连接网易云 API 后搜索歌曲'}else{$('#playlistList').classList.remove('hidden');$('#musicResults').textContent=''}});
+$$('[data-music-tab]').forEach(tab=>tab.onclick=()=>{$$('[data-music-tab]').forEach(x=>x.classList.toggle('active',x===tab));$('#playlistList').classList.remove('hidden');$('#musicResults').textContent=''});
 
 $("#createPlaylist").onclick=()=>{
   const name=prompt("给新歌单起个名字");
@@ -3678,6 +3676,39 @@ $("#importStickersJson").onchange=e=>readJsonFile(e.target,j=>{
 });
 
 
+
+// JSON and bulk URL import for album photos, stickers, and kaomoji.
+function importPhotoRecords(items){
+  let count=0;
+  (Array.isArray(items)?items:[]).forEach(x=>{
+    const url=typeof x==='string'?x:(x?.url||x?.src||x?.imageUrl);
+    if(!url || !/^https?:\/\//i.test(url))return;
+    const record={url,label:x?.label||x?.caption||'',caption:x?.caption||x?.label||'',pack:x?.pack||''};
+    if(!data.album.some(p=>(p.url||'')===url)){data.album.push(record);count++}
+  });
+  return count;
+}
+$('#importAlbumJson').onchange=e=>readJsonFile(e.target,j=>{
+  const items=Array.isArray(j)?j:(j.photos||j.album||j.images||[]);
+  const n=importPhotoRecords(items);renderPersonal('album');toast(`相册已导入 ${n} 张图片`);
+});
+$('#albumUrlImport').onclick=()=>{
+  const urls=$('#albumUrlBulk').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const n=importPhotoRecords(urls);$('#albumUrlBulk').value='';save();renderPersonal('album');toast(`已导入 ${n} 张图片`);
+};
+$('#stickerUrlImport').onclick=()=>{
+  const urls=$('#stickerUrlBulk').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  let n=0;urls.forEach(url=>{if(/^https?:\/\//i.test(url)&&!data.stickers.some(x=>x.url===url)){data.stickers.push({url});n++}});
+  $('#stickerUrlBulk').value='';save();renderStickers();toast(`已导入 ${n} 张表情包`);
+};
+$('#importFacesJson').onchange=e=>readJsonFile(e.target,j=>{
+  const values=Array.isArray(j)?j:(j.customEmojis||j.emojis||j.kaomojis||[]);
+  let g=data.groups.find(x=>String(x.name||'').includes('颜文字'));
+  if(!g){g={id:crypto.randomUUID(),name:'颜文字',replies:[]};data.groups.push(g)}
+  let n=0;values.forEach(v=>{const face=typeof v==='string'?v:(v?.text||v?.value||v?.content);if(typeof face==='string'&&face.trim()&&!g.replies.includes(face.trim())){g.replies.push(face.trim());n++}});
+  renderFaceLibrary();renderEmojiPicker();toast(`已导入 ${n} 条颜文字`);
+});
+
 function imageToDataURL(file,maxSide=1200,quality=.88){
  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,maxSide/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",quality))};img.src=reader.result};reader.readAsDataURL(file)})}
 // Image-based icon customization: each icon accepts a local image or a URL.
@@ -3784,13 +3815,6 @@ renderPhoneAppManager();
 diaryHeartbeat();
 momentHeartbeat();
 save();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(err => console.warn("PWA registration failed:", err));
-  });
-}
 </script>
 </body>
 </html>
