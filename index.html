@@ -3883,10 +3883,47 @@ if(data.settings.lock&&data.settings.lockPass){
   }
 }
 
-// Init visual defaults from saved data
-if(data.settings.wallpaper){
-  $(".phone").style.backgroundImage=`linear-gradient(rgba(215,212,224,.82),rgba(225,222,232,.82)),url(${data.settings.wallpaper})`;
+// Desktop wallpaper upload and restore
+function applyDesktopWallpaper(url){
+  const phone=$(".phone");
+  if(!phone)return;
+  phone.style.backgroundImage=url
+    ? `linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url("${url}")`
+    : "";
+  phone.style.backgroundSize="cover";
+  phone.style.backgroundPosition="center";
+  phone.style.backgroundRepeat="no-repeat";
 }
+$("#beautifyWallpaper").onchange=e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/"))return toast("请选择图片文件");
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      const ctx=canvas.getContext("2d");
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      const compressed=canvas.toDataURL("image/jpeg",.82);
+      try{
+        data.settings.wallpaper=compressed;
+        save();
+        applyDesktopWallpaper(compressed);
+        toast("桌面壁纸已应用");
+      }catch(err){toast("图片保存失败，请换一张较小的图片")}
+    };
+    img.onerror=()=>toast("图片读取失败，请重新选择");
+    img.src=reader.result;
+  };
+  reader.onerror=()=>toast("图片读取失败，请重新选择");
+  reader.readAsDataURL(file);
+};
+// Init visual defaults from saved data
+applyDesktopWallpaper(data.settings.wallpaper||"");
 if(data.settings.widgetPhoto) { $("#homePhoto").src=data.settings.widgetPhoto; if($("#widgetPhotoUrl"))$("#widgetPhotoUrl").value=/^https?:/i.test(data.settings.widgetPhoto)?data.settings.widgetPhoto:""; }
 if(data.settings.miniWidgetPhoto){$("#homeMiniPhoto").src=data.settings.miniWidgetPhoto;if($("#miniWidgetPhotoUrl"))$("#miniWidgetPhotoUrl").value=/^https?:/i.test(data.settings.miniWidgetPhoto)?data.settings.miniWidgetPhoto:""}
 renderAnniversary();ensureDailySearches();
