@@ -2442,7 +2442,7 @@ $("#msgSelectDelete").onclick=()=>{if(selectedMessageIds.size)deleteMessages([..
 document.addEventListener("click",e=>{
   const target=e.target;
   if($("#msgActionSheet").classList.contains("open")&&!target.closest("#msgActionSheet")&&!target.closest(".msg"))closeMessageActions();
-  if(multiSelectMode&&!target.closest(".msg")&&!target.closest("#msgSelectBar"))exitMultiSelect();
+  if(multiSelectMode&&!target.closest(".msg")&&!target.closest("#msgSelectBar")&&!target.closest("#msgActionSheet"))exitMultiSelect();
 });
 $("#clearChatHistoryRow").onclick=()=>{
   if(!data.messages.length){toast("当前没有聊天记录");return}
