@@ -2439,6 +2439,11 @@ $("#msgActionMulti").onclick=()=>enterMultiSelect(actionMessageId);
 $("#msgSelectCancel").onclick=exitMultiSelect;
 $("#msgSelectAll").onclick=()=>{data.messages.forEach(m=>selectedMessageIds.add(m.id));renderMessages()};
 $("#msgSelectDelete").onclick=()=>{if(selectedMessageIds.size)deleteMessages([...selectedMessageIds]);else toast("请先选择消息")};
+document.addEventListener("click",e=>{
+  const target=e.target;
+  if($("#msgActionSheet").classList.contains("open")&&!target.closest("#msgActionSheet")&&!target.closest(".msg"))closeMessageActions();
+  if(multiSelectMode&&!target.closest(".msg")&&!target.closest("#msgSelectBar"))exitMultiSelect();
+});
 $("#clearChatHistoryRow").onclick=()=>{
   if(!data.messages.length){toast("当前没有聊天记录");return}
   if(confirm("确定删除全部聊天记录吗？此操作无法恢复。")){data.messages=[];save();exitMultiSelect();closeMessageActions();toast("全部聊天记录已删除")}
@@ -2853,7 +2858,7 @@ function renderPolls(){
  $$(".poll-delete").forEach(b=>b.onclick=()=>deletePoll(+b.dataset.poll));
  $$(".poll-send").forEach(b=>b.onclick=()=>{
   const i=+b.dataset.poll,p=data.polls[i];if(!p)return;
-  addMessage("问卷："+p.question+"\\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\\n"),"me");
+  addMessage("问卷："+p.question+"\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\n"),"me");
   toast("问卷已发送");
   setTimeout(()=>{const answers=p.multi?p.options.filter(()=>Math.random()<.5):[p.options[Math.floor(Math.random()*p.options.length)]];const chosen=answers.length?answers:[p.options[Math.floor(Math.random()*p.options.length)]];typeReply("我选："+chosen.join("、"))},30000+Math.random()*40000);
  });
