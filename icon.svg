@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fff"/><text x="256" y="330" text-anchor="middle" font-family="serif" font-size="250" fill="#111">愛</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#eeeaf7"/><stop offset="1" stop-color="#c9c3df"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eeeafa"/><stop offset="1" stop-color="#aaa4c6"/></linearGradient>
+ <linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9b1d7"/></linearGradient>
+ <filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="255" cy="265" rx="210" ry="160" fill="#a69fbd" opacity=".18" filter="url(#s)"/>
+<path d="M92 325C12 383 36 444 116 441c126-5 260-74 352-173 50-54 14-101-53-86-63 14-126 41-179 76" fill="none" stroke="url(#o)" stroke-width="13" stroke-linecap="round"/>
+<path d="M92 325C12 383 36 444 116 441c126-5 260-74 352-173 50-54 14-101-53-86-63 14-126 41-179 76" fill="none" stroke="#aaa3c8" stroke-width="2" opacity=".7"/>
+<path d="M238 205c-57 0-103 41-103 94 0 50 39 90 91 94l-12 34c-3 10 8 18 18 12l54-43c50-2 91-42 91-94 0-54-52-97-139-97z" fill="url(#a)" stroke="#c8c2d8" stroke-width="5"/>
+<path d="M313 263c78-15 146 20 153 76 5 42-27 76-68 85l9 28c3 10-7 17-16 12l-44-26c-67 8-121-26-126-74" fill="url(#b)" stroke="#c5bfd7" stroke-width="5"/>
+<path d="M235 257c5 36 17 48 52 54-35 6-47 18-52 54-6-36-18-48-53-54 35-6 47-18 53-54z" fill="#aaa3c8" stroke="#9189b2" stroke-width="4" stroke-linejoin="round"/>
+<path d="M423 91c5 32 16 43 47 48-31 5-42 16-47 48-5-32-16-43-47-48 31-5 42-16 47-48z" fill="#e9e5f5" stroke="#a69fc5" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="365" cy="340" r="11" fill="#fff"/><circle cx="409" cy="334" r="11" fill="#fff"/>
+<ellipse cx="187" cy="255" rx="39" ry="14" transform="rotate(-38 187 255)" fill="#fff" opacity=".8"/>
+</svg>
