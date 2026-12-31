@@ -3633,8 +3633,8 @@ currentMusic=defaultTrack;
 function renderCurrentMusic(){
   if(!currentMusic)return;
   const title=currentMusic.name||"he is by your side";
-  const artist=(currentMusic.artists||[]).map(a=>a.name||a).join(" / ")||currentMusic.artist||"Felicity";
-  const cover=currentMusic.picUrl||currentMusic.album?.picUrl||currentMusic.cover||svgSky;
+  const artist=(currentMusic.artists||currentMusic.ar||[]).map(a=>a.name||a).join(" / ")||currentMusic.artist||"Felicity";
+  const cover=currentMusic.picUrl||currentMusic.album?.picUrl||currentMusic.al?.picUrl||currentMusic.album?.blurPicUrl||currentMusic.cover||svgSky;
   $("#currentSongTitle").textContent=title;
   $("#currentSongArtist").textContent=artist;
   $("#widgetSong").textContent=title;
@@ -3673,8 +3673,8 @@ async function loadMusicLyrics(){
     let result=musicLyricsCache.get(String(id));
     if(!result){
       const j=await ncmGet("/lyric",{id});
-      const lyric=j.lrc?.lyric||j.lyric?.lyric||j.data?.lrc?.lyric||"";
-      const translated=j.tlyric?.lyric||j.romalrc?.lyric||j.data?.tlyric?.lyric||"";
+      const lyric=j.lrc?.lyric||j.lyric?.lyric||j.data?.lrc?.lyric||j.data?.lyric?.lyric||"";
+      const translated=j.tlyric?.lyric||j.romalrc?.lyric||j.data?.tlyric?.lyric||j.data?.romalrc?.lyric||"";
       result={lines:parseMusicLrc(lyric),translations:parseMusicLrc(translated)};
       musicLyricsCache.set(String(id),result);
     }
@@ -3974,8 +3974,8 @@ $("#searchMusic").onclick=async()=>{
     $("#musicResults").innerHTML="";
     musicQueue.slice(0,10).forEach((s,i)=>{
       const row=document.createElement("div");row.className="music-result";
-      const cover=s.album?.picUrl||s.al?.picUrl||s.picUrl||s.cover||s.artists?.[0]?.img1v1Url||svgSky;
-      row.innerHTML=`<img class="result-cover" src="${esc(cover)}" alt=""><div class="result-info"><b>${esc(s.name)}</b><small>${esc((s.artists||[]).map(a=>a.name).join(" / "))}</small></div><button>播放</button><button>分享</button><button class="nc-song-add">收藏</button>`;
+      const cover=s.picUrl||s.album?.picUrl||s.al?.picUrl||s.album?.blurPicUrl||s.cover||s.artists?.[0]?.img1v1Url||s.ar?.[0]?.img1v1Url||svgSky;
+      row.innerHTML=`<img class="result-cover" src="${esc(cover)}" alt=""><div class="result-info"><b>${esc(s.name)}</b><small>${esc((s.artists||s.ar||[]).map(a=>a.name||a).join(" / "))}</small></div><button>播放</button><button>分享</button><button class="nc-song-add">收藏</button>`;
       row.querySelectorAll("button")[0].onclick=()=>playMusic(s);
       row.querySelectorAll("button")[1].onclick=()=>addMessage("这首歌想和你一起听："+s.name,"me");
       row.querySelectorAll("button")[2].onclick=()=>{
