@@ -2808,40 +2808,54 @@ $("#resetAll").onclick=()=>{
 $("#logoutBtn").onclick=()=>{toast("已退出当前空间");home()};
 
 // Questionnaire
+let editingPollIndex=-1;
 function addPollOptionInput(value=""){
-  const wrap=document.createElement("div");wrap.className="row";
-  wrap.innerHTML='<input class="field poll-option" placeholder="选项内容"><button class="pill danger" type="button">删除</button>';
-  wrap.querySelector("input").value=value;
-  wrap.querySelector("button").onclick=()=>wrap.remove();
-  $("#pollOptions").append(wrap);
+ const wrap=document.createElement("div");wrap.className="row";
+ wrap.innerHTML='<input class="field poll-option" placeholder="选项内容"><button class="pill danger" type="button">删除</button>';
+ wrap.querySelector("input").value=value||"";
+ wrap.querySelector("button").onclick=()=>{if($$(".poll-option").length<=2)return toast("问卷至少保留两个选项");wrap.remove()};
+ $("#pollOptions").append(wrap);
 }
-addPollOptionInput("选项一");addPollOptionInput("选项二");
+function resetPollEditor(){
+ editingPollIndex=-1;$("#pollQuestion").value="";$("#pollOptions").innerHTML="";
+ addPollOptionInput();addPollOptionInput();$("#pollMulti").checked=false;$("#savePoll").textContent="保存问卷";
+ let cancel=$("#cancelPollEdit");if(cancel)cancel.remove();
+}
+function editPoll(index){
+ const p=data.polls[index];if(!p)return;editingPollIndex=index;
+ $("#pollQuestion").value=p.question||"";$("#pollOptions").innerHTML="";
+ (p.options||[]).forEach(option=>addPollOptionInput(option));
+ while($$(".poll-option").length<2)addPollOptionInput();
+ $("#pollMulti").checked=!!p.multi;$("#savePoll").textContent="保存修改";
+ if(!$("#cancelPollEdit")){const btn=document.createElement("button");btn.id="cancelPollEdit";btn.className="pill";btn.type="button";btn.textContent="取消修改";btn.onclick=resetPollEditor;$("#savePoll").after(btn)}
+ $("#pollQuestion").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function deletePoll(index){if(!data.polls[index])return;if(!confirm("确定删除这份问卷吗？"))return;data.polls.splice(index,1);if(editingPollIndex===index)resetPollEditor();else if(editingPollIndex>index)editingPollIndex--;save();renderPolls();toast("问卷已删除")}
+addPollOptionInput();addPollOptionInput();
 $("#addPollOption").onclick=()=>addPollOptionInput();
 $("#savePoll").onclick=()=>{
-  const question=$("#pollQuestion").value.trim();
-  const options=$$(".poll-option").map(x=>x.value.trim()).filter(Boolean);
-  if(!question||options.length<2)return toast("请填写问题和至少两个选项");
-  data.polls.push({question,options,multi:$("#pollMulti").checked,votes:[]});
-  save();$("#pollQuestion").value="";$("#pollOptions").innerHTML="";
-  addPollOptionInput();addPollOptionInput();renderPolls();toast("问卷已保存");
+ const question=$("#pollQuestion").value.trim();
+ const options=$$(".poll-option").map(x=>x.value.trim()).filter(Boolean);
+ if(!question||options.length<2)return toast("请填写问题和至少两个选项");
+ const poll={question,options,multi:$("#pollMulti").checked,votes:editingPollIndex>=0?(data.polls[editingPollIndex]?.votes||[]):[]};
+ if(editingPollIndex>=0&&data.polls[editingPollIndex]){data.polls[editingPollIndex]=poll;toast("问卷已修改")}
+ else{data.polls.push(poll);toast("问卷已保存")}
+ save();resetPollEditor();renderPolls();
 };
 function renderPolls(){
-  $("#pollList").innerHTML=data.polls.slice().reverse().map((p,ri)=>{
-    const i=data.polls.length-1-ri;
-    return `<div class="card"><b>${esc(p.question)}</b><div class="muted">${p.multi?"可多选":"单选"} · 等待对方作答</div>${p.options.map(o=>`<div class="listitem">${esc(o)}</div>`).join("")}<button class="primary poll-send" data-poll="${i}">发送给对方</button></div>`;
-  }).join("")||'<div class="muted" style="padding:12px">还没有问卷</div>';
-  $$(".poll-send").forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.poll,p=data.polls[i];if(!p)return;
-    addMessage("问卷："+p.question+"\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\n"),"me");
-    toast("问卷已发送");
-    setTimeout(()=>{
-      const answers=p.multi?p.options.filter(()=>Math.random()<.5):[p.options[Math.floor(Math.random()*p.options.length)]];
-      const chosen=answers.length?answers:[p.options[Math.floor(Math.random()*p.options.length)]];
-      addMessage("我选："+chosen.join("、"),"them");
-    },1200+Math.random()*1800);
-  });
+ $("#pollList").innerHTML=data.polls.slice().reverse().map((p,ri)=>{
+  const i=data.polls.length-1-ri;
+  return `<div class="card"><b>${esc(p.question)}</b><div class="muted">${p.multi?"可多选":"单选"} · 等待对方作答</div>${p.options.map(o=>`<div class="listitem">${esc(o)}</div>`).join("")}<div class="row" style="gap:8px;margin-top:10px"><button class="pill poll-edit" data-poll="${i}">修改</button><button class="pill danger poll-delete" data-poll="${i}">删除</button><button class="primary poll-send" data-poll="${i}">发送给对方</button></div></div>`;
+ }).join("")||'<div class="muted" style="padding:12px">还没有问卷</div>';
+ $$(".poll-edit").forEach(b=>b.onclick=()=>editPoll(+b.dataset.poll));
+ $$(".poll-delete").forEach(b=>b.onclick=()=>deletePoll(+b.dataset.poll));
+ $$(".poll-send").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.poll,p=data.polls[i];if(!p)return;
+  addMessage("问卷："+p.question+"\\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\\n"),"me");
+  toast("问卷已发送");
+  setTimeout(()=>{const answers=p.multi?p.options.filter(()=>Math.random()<.5):[p.options[Math.floor(Math.random()*p.options.length)]];const chosen=answers.length?answers:[p.options[Math.floor(Math.random()*p.options.length)]];addMessage("我选："+chosen.join("、"),"them")},1200+Math.random()*1800);
+ });
 }
-
 // Personal Phone Modules
 const PHONE_APP_POOL=[
  {id:"wechat",name:"微信",kind:"通讯",target:"chat",color:"#72b99a",icon:'<svg viewBox="0 0 24 24"><path d="M12 4c-4.4 0-8 2.8-8 6.3 0 1.8 1 3.4 2.6 4.5l-.7 2.5 3-1.4c.9.3 2 .5 3.1.5 4.4 0 8-2.8 8-6.3S16.4 4 12 4Z"/><path d="M8.5 9.5h.01M14.5 9.5h.01"/></svg>'},
