@@ -1529,7 +1529,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
         <button class="composer-send" id="speakBtn" aria-label="发送">
           <svg viewBox="0 0 24 24"><path d="m21 3-9.5 9.5"/><path d="M21 3 14.5 21l-3-8.5L3 9.5z"/></svg>
         </button>
-        <button class="composer-send" id="companionReplyBtn" type="button" aria-label="让对方回复" title="让对方回复">↩</button>
+        
       </div>
     </div>
 
@@ -2524,9 +2524,9 @@ function speak(){
   data.messages.push(message);
   pendingCompanionMessages.push(message.id);
   save();renderMessages();
+  replyToPendingMessages();
 }
 $("#speakBtn").onclick=speak;
-$("#companionReplyBtn").onclick=replyToPendingMessages;
 $("#chatSettingsBtn").onclick=()=>openView("settings");
 let activeEmojiTab="stickers";
 function setEmojiTab(tab){activeEmojiTab=tab;$$('[data-emoji-tab]').forEach(b=>b.classList.toggle('active',b.dataset.emojiTab===tab));$('#emojiStickerGrid').style.display=tab==='stickers'?'grid':'none';$('#emojiPickerGrid').style.display=tab==='faces'?'grid':'none';}
