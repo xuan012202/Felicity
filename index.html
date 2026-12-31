@@ -1131,6 +1131,8 @@ img{display:block}
 .import-tile input{position:absolute;inset:0;opacity:0;cursor:pointer}
 
 /* Music Search Results */
+.music-results-head{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 5px;color:var(--muted);font-size:11px}
+.music-results-close{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font-size:19px;color:var(--ink);background:rgba(255,255,255,.55)}
 .music-results .music-result{
   display:flex;align-items:center;gap:9px;
   padding:9px 2px;border-bottom:1px solid rgba(130,124,146,.12);
@@ -3972,6 +3974,12 @@ $("#searchMusic").onclick=async()=>{
     musicQueue=j.result?.songs||j.data?.songs||[];
     musicIndex=0;
     $("#musicResults").innerHTML="";
+    if(musicQueue.length){
+      const head=document.createElement("div");head.className="music-results-head";
+      head.innerHTML="<span>搜索结果 · "+Math.min(musicQueue.length,10)+" 首</span><button type=\"button\" class=\"music-results-close\" aria-label=\"关闭搜索结果\">×</button>";
+      head.querySelector("button").onclick=()=>{$("#musicResults").innerHTML="";};
+      $("#musicResults").append(head);
+    }
     musicQueue.slice(0,10).forEach((s,i)=>{
       const row=document.createElement("div");row.className="music-result";
       const cover=s.picUrl||s.album?.picUrl||s.al?.picUrl||s.album?.blurPicUrl||s.cover||s.artists?.[0]?.img1v1Url||s.ar?.[0]?.img1v1Url||svgSky;
