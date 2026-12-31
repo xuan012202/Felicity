@@ -2524,9 +2524,11 @@ function speak(){
   data.messages.push(message);
   pendingCompanionMessages.push(message.id);
   save();renderMessages();
-  replyToPendingMessages();
 }
-$("#speakBtn").onclick=speak;
+$("#speakBtn").onclick=()=>{
+  if($("#sayInput").value.trim()) speak();
+  replyToPendingMessages();
+};
 $("#chatSettingsBtn").onclick=()=>openView("settings");
 let activeEmojiTab="stickers";
 function setEmojiTab(tab){activeEmojiTab=tab;$$('[data-emoji-tab]').forEach(b=>b.classList.toggle('active',b.dataset.emojiTab===tab));$('#emojiStickerGrid').style.display=tab==='stickers'?'grid':'none';$('#emojiPickerGrid').style.display=tab==='faces'?'grid':'none';}
