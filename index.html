@@ -1362,6 +1362,25 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
 .playlist-detail-empty{padding:24px 8px;text-align:center;color:#aaa4b2;font-size:11px}
 
 
+/* Music layout refinements */
+.music-preference-group{margin-top:16px;padding-top:14px;border-top:1px solid rgba(100,94,115,.12);display:flex;flex-direction:column;gap:8px}
+.music-preference-group label{font-size:11px;color:#777284;margin-top:4px}
+.music-distance-setting{display:grid;grid-template-columns:1fr auto;gap:8px}
+.music-distance-setting input,.music-preference-select{width:100%;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.48);font-size:12px;color:#514d5e}
+.music-distance-setting button{padding:0 13px}
+.together-avatars{gap:7px!important;margin-bottom:5px!important}
+.together-person{min-width:48px!important}
+.together-link-mark{margin:0 0 12px!important}
+.together-avatars.order-them-left{flex-direction:row-reverse}
+.vinyl-distance-row{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 8px!important;padding:2px 0 8px!important;border:0!important;font-size:10px!important;color:#858090}
+.vinyl-distance-row b{font-weight:600;color:#5d586b}
+.vinyl-disc-wrap.is-lyrics{width:min(84vw,320px)!important;height:min(34vh,270px)!important;max-height:270px!important;margin:8px auto 16px!important}
+.vinyl-disc-wrap.is-lyrics .music-lyrics-status{display:none!important}
+.music-lyrics-content{padding:55px 0!important}
+@media(max-height:720px){
+ .vinyl-disc-wrap.is-lyrics{height:min(30vh,220px)!important;max-height:220px!important}
+}
+
 /* Felicity immersive music player redesign */
 .vinyl-overlay{
   padding:0!important;align-items:stretch!important;justify-content:stretch!important;
@@ -1883,6 +1902,13 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
       </div>
       <div class="music-settings-actions"><button class="music-glass-btn primary-glass" id="musicLoginBtn">获取登录二维码</button><button class="music-glass-btn" id="musicRefreshQrBtn">刷新二维码</button><button class="music-glass-btn danger-glass" id="musicLogoutBtn" style="display:none">退出网易云账号</button></div>
       <button class="music-sync-btn" id="musicSyncPlaylistsBtn" style="display:none">同步我的歌单</button>
+      <div class="music-preference-group">
+        <label for="musicDistanceInput">一起听距离</label>
+        <div class="music-distance-setting"><input id="musicDistanceInput" type="text" value="12 km" aria-label="一起听距离"><button type="button" class="music-glass-btn" id="saveMusicDistance">保存距离</button></div>
+        <label for="musicAvatarOrder">头像左右位置</label>
+        <select id="musicAvatarOrder" class="music-preference-select"><option value="me-left">我在左侧，对方在右侧</option><option value="them-left">对方在左侧，我在右侧</option></select>
+      </div>
+
     </div>
   </div>
 
@@ -1923,6 +1949,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
       <div class="together-link-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12.5 6.8 14.2a3.2 3.2 0 0 1-4.5-4.5l3-3a3.2 3.2 0 0 1 4.5 0M15.5 11.5l1.7-1.7a3.2 3.2 0 0 1 4.5 4.5l-3 3a3.2 3.2 0 0 1-4.5 0M8 16l8-8"/></svg></div>
       <div class="together-person"><img id="togetherGAvatar" src="" alt="G 的头像"><span id="togetherGName">G</span></div>
     </div>
+    <div class="vinyl-distance-row" id="vinylDistanceRow">已一起听 <b id="musicTogetherTime">00:00</b><span>· 距离</span><b id="musicDistanceValue">12 km</b></div>
 
     <div class="vinyl-disc-wrap" id="vinylStage">
       <div class="vinyl-disc" id="musicCover" role="button" tabindex="0" aria-label="切换到歌词">
@@ -1968,7 +1995,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
       <strong><i class="nc-session-dot"></i><span id="musicWaitingLabel">对方正在等你播放音乐</span></strong>
       <span>邀请后，对方会随机切歌、暂停或把喜欢的歌曲加入共享歌单。</span>
     </div>
-    <div class="vinyl-distance-row">已一起听 <b id="musicTogetherTime">00:00</b><span>· 距离</span><input id="musicDistanceInput" type="text" value="12 km" aria-label="距离"><button id="saveMusicDistance" class="pill">修改</button></div>
+
   </div>
 </div>
 
@@ -3473,7 +3500,7 @@ async function loadNeteasePlaylistTracks(pl){
     toast("已获取全部 "+tracks.length+" 首歌曲");
   }catch(e){toast("读取歌单歌曲失败，请检查 API 接口")}
 }
-function syncTogetherAvatars(){const mine=$("#togetherMyAvatar"),theirs=$("#togetherGAvatar");if(mine)mine.src=data.profile.myAvatarImage||svgFlower;if(theirs)theirs.src=data.profile.avatarImage||$("#chatAvatar img")?.src||svgCat;$("#togetherMyName").textContent=data.profile.myName||"我";$("#togetherGName").textContent=companionName()}
+function syncTogetherAvatars(){const mine=$("#togetherMyAvatar"),theirs=$("#togetherGAvatar"),wrap=$("#togetherAvatars");if(mine)mine.src=data.profile.myAvatarImage||svgFlower;if(theirs)theirs.src=data.profile.avatarImage||$("#chatAvatar img")?.src||svgCat;$("#togetherMyName").textContent=data.profile.myName||"我";$("#togetherGName").textContent=companionName();if(wrap)wrap.classList.toggle("order-them-left",data.musicAvatarOrder==="them-left");const order=$("#musicAvatarOrder");if(order)order.value=data.musicAvatarOrder||"me-left";const dist=$("#musicDistanceValue");if(dist)dist.textContent=data.musicDistance||"12 km"}
 function exitTogetherSession(){if(!togetherSessionActive)return; togetherSessionActive=false;clearTimeout(companionTimer);clearInterval(musicTimer);musicSessionStart=0;$("#musicSessionStatus").textContent="已退出一起听";$("#exitTogetherBtn").style.display="none";setCompanionDetail("已退出一起听","音乐仍可继续播放，共享歌单已保留。");toast("已退出一起听")}
 $("#openVinylTop").onclick=openMusicSettings;
 $("#closeMusicSettings").onclick=closeMusicSettings;
@@ -3543,7 +3570,7 @@ function parseMusicLrc(raw){
   String(raw||"").split(/\r?\n/).forEach(line=>{
     const matches=[...line.matchAll(/\[(\d{1,2}):(\d{1,2})(?:\.(\d{1,3}))?\]/g)];
     const content=line.replace(/\[[^\]]+\]/g,"").trim();
-    if(!matches.length||!content)return;
+    if(!matches.length||!content||/^(作词|作曲|编曲|制作人|演唱|词曲|监制|出品|录音|混音|母带)\s*[:：]/.test(content))return;
     matches.forEach(m=>out.push({time:Number(m[1])*60+Number(m[2])+Number("0."+(m[3]||"0")),text:content}));
   });
   return out.sort((a,b)=>a.time-b.time);
@@ -3562,7 +3589,7 @@ async function loadMusicLyrics(){
       musicLyricsCache.set(String(id),result);
     }
     if(!result.lines.length){status.textContent="暂无歌词";return}
-    status.textContent=result.translations.length?"已显示歌词与中文翻译":"当前歌曲暂无翻译歌词";
+    status.textContent="";
     const translationAt=time=>{let found=null;for(const line of result.translations){if(line.time<=time+.25)found=line;else break}return found?.text||""};
     content.innerHTML=result.lines.map(line=>'<div class="music-lyric-row"><div class="music-lyrics-line" data-time="'+line.time+'">'+esc(line.text)+'</div>'+(translationAt(line.time)?'<div class="music-lyrics-translation">'+esc(translationAt(line.time))+'</div>':'')+'</div>').join("");
     syncActiveMusicLyric(musicAudio.currentTime||0,true);
@@ -3577,7 +3604,8 @@ function syncActiveMusicLyric(time,force=false){
   const target=rows[active];
   if(target&&(force||content.dataset.activeLyric!==String(active))){
     content.dataset.activeLyric=String(active);
-    target.scrollIntoView({block:"center",behavior:force?"auto":"smooth"});
+    const top=Math.max(0,target.offsetTop-content.clientHeight/2+target.offsetHeight/2);
+    content.scrollTo({top,behavior:force?"auto":"smooth"});
   }
 }
 let musicLyricsRequestId=0;
@@ -3745,8 +3773,10 @@ function startTogetherSession(){
   if(!musicSessionStart)musicSessionStart=Date.now();
   startMusicSession();scheduleCompanionAction();
 }
-$("#saveMusicDistance").onclick=()=>{data.musicDistance=$("#musicDistanceInput").value.trim()||"未知";$("#musicDistanceInput").value=data.musicDistance;save();toast("距离已更新")};
-if(data.musicDistance)$("#musicDistanceInput").value=data.musicDistance;
+$("#saveMusicDistance").onclick=()=>{data.musicDistance=$("#musicDistanceInput").value.trim()||"未知";$("#musicDistanceInput").value=data.musicDistance;const value=$("#musicDistanceValue");if(value)value.textContent=data.musicDistance;save();toast("距离已更新")};
+$("#musicDistanceInput").value=data.musicDistance||"12 km";
+$("#musicAvatarOrder").value=data.musicAvatarOrder||"me-left";
+$("#musicAvatarOrder").onchange=e=>{data.musicAvatarOrder=e.target.value;save();syncTogetherAvatars()};
 $$('[data-music-tab]').forEach(tab=>tab.onclick=()=>{$$('[data-music-tab]').forEach(x=>x.classList.toggle('active',x===tab));$('#playlistList').classList.remove('hidden');$('#musicResults').textContent=''});
 
 $("#createPlaylist").onclick=()=>{
