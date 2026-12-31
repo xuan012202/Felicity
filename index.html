@@ -1802,7 +1802,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
   <div id="playlistDetailPanel" class="playlist-detail-backdrop hidden" role="dialog" aria-modal="true" aria-label="歌单详情">
     <section class="playlist-detail-sheet">
       <div class="playlist-detail-head"><div><b id="playlistDetailTitle">歌单</b><small id="playlistDetailCount">0 首歌曲</small></div><button type="button" id="closePlaylistDetail" aria-label="关闭歌单详情">×</button></div>
-      <div class="playlist-detail-tools"><button type="button" id="playlistDetailPlay">▶ 播放全部</button><button type="button" id="playlistDetailAdd">＋ 添加歌曲</button></div>
+      <div class="playlist-detail-tools"><button type="button" id="playlistDetailPlay">▶ 播放全部</button><button type="button" id="playlistDetailAdd">＋ 添加歌曲</button><button type="button" id="playlistDetailEdit">编辑信息</button><button type="button" id="playlistDetailTogether">设为一起听歌单</button></div>
       <div id="playlistDetailSongs" class="playlist-detail-songs"></div>
     </section>
   </div>
@@ -2806,14 +2806,17 @@ $("#savePoll").onclick=()=>{
 function renderPolls(){
   $("#pollList").innerHTML=data.polls.slice().reverse().map((p,ri)=>{
     const i=data.polls.length-1-ri;
-    return `<div class="card"><b>${esc(p.question)}</b><div class="muted">${p.multi?"可多选":"单选"}</div>${p.options.map((o,j)=>`<label class="listitem row"><span>${esc(o)}</span><input type="${p.multi?"checkbox":"radio"}" name="poll${i}" value="${j}"></label>`).join("")}<button class="primary poll-send" data-poll="${i}">发送问卷</button></div>`;
+    return `<div class="card"><b>${esc(p.question)}</b><div class="muted">${p.multi?"可多选":"单选"} · 等待对方作答</div>${p.options.map(o=>`<div class="listitem">${esc(o)}</div>`).join("")}<button class="primary poll-send" data-poll="${i}">发送给对方</button></div>`;
   }).join("")||'<div class="muted" style="padding:12px">还没有问卷</div>';
   $$(".poll-send").forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.poll,p=data.polls[i];
-    const selected=$$(`#pollList input[name="poll${i}"]:checked`).map(x=>p.options[+x.value]);
-    if(!selected.length)return toast("请选择选项");
-    addMessage("问卷："+p.question+"\n"+selected.join("、"),"me");
-    toast("已发送问卷");
+    const i=+b.dataset.poll,p=data.polls[i];if(!p)return;
+    addMessage("问卷："+p.question+"\\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\\n"),"me");
+    toast("问卷已发送");
+    setTimeout(()=>{
+      const answers=p.multi?p.options.filter(()=>Math.random()<.5):[p.options[Math.floor(Math.random()*p.options.length)]];
+      const chosen=answers.length?answers:[p.options[Math.floor(Math.random()*p.options.length)]];
+      addMessage("我选："+chosen.join("、"),"them");
+    },1200+Math.random()*1800);
   });
 }
 
@@ -3284,7 +3287,25 @@ async function syncNeteasePlaylists(){
   data.playlists=(data.playlists||[]).filter(p=>p.source!=="netease").concat(remote);save();renderPlaylistList();toast("已同步 "+remote.length+" 个网易云歌单");
 }
 async function loadNeteasePlaylistTracks(pl){
-  if(!pl?.ncmId)return;try{const j=await ncmGet("/playlist/track/all",{id:pl.ncmId,limit:100,offset:0});const tracks=j.songs||j.data?.songs||[];pl.songs=tracks.map(t=>({id:t.id,name:t.name,artists:t.ar||t.artists||[],album:t.al||t.album||{},picUrl:(t.al||t.album||{}).picUrl||svgSky}));pl.count=pl.songs.length;save();renderPlaylistList()}catch(e){toast("读取歌单歌曲失败，请检查 API 接口")}
+  if(!pl?.ncmId)return;
+  try{
+    const tracks=[],seen=new Set(),limit=100;
+    let offset=0,total=Infinity;
+    while(offset<total){
+      const j=await ncmGet("/playlist/track/all",{id:pl.ncmId,limit,offset});
+      const batch=j.songs||j.data?.songs||[];
+      const reported=Number(j.total??j.data?.total??j.playlist?.trackCount??pl.count);
+      if(Number.isFinite(reported)&&reported>=0)total=reported;
+      if(!Array.isArray(batch)||!batch.length)break;
+      for(const t of batch){if(t?.id&&!seen.has(String(t.id))){seen.add(String(t.id));tracks.push({id:t.id,name:t.name,artists:t.ar||t.artists||[],album:t.al||t.album||{},picUrl:(t.al||t.album||{}).picUrl||svgSky});}}
+      offset+=batch.length;
+      if(batch.length<limit)break;
+      if(offset>200000)throw new Error("歌单歌曲数量异常");
+    }
+    pl.songs=tracks;pl.count=tracks.length;save();renderPlaylistList();
+    if(openedPlaylistIndex>=0&&data.playlists[openedPlaylistIndex]===pl)openPlaylistDetail(openedPlaylistIndex);
+    toast("已获取全部 "+tracks.length+" 首歌曲");
+  }catch(e){toast("读取歌单歌曲失败，请检查 API 接口")}
 }
 function syncTogetherAvatars(){const mine=$("#togetherMyAvatar"),theirs=$("#togetherGAvatar");if(mine)mine.src=data.profile.myAvatarImage||svgFlower;if(theirs)theirs.src=data.profile.avatarImage||$("#chatAvatar img")?.src||svgCat;$("#togetherMyName").textContent=data.profile.myName||"我";$("#togetherGName").textContent=companionName()}
 function exitTogetherSession(){if(!togetherSessionActive)return; togetherSessionActive=false;clearTimeout(companionTimer);clearInterval(musicTimer);musicSessionStart=0;$("#musicSessionStatus").textContent="已退出一起听";$("#exitTogetherBtn").style.display="none";setCompanionDetail("已退出一起听","音乐仍可继续播放，共享歌单已保留。");toast("已退出一起听")}
@@ -3397,10 +3418,9 @@ function addSongToPlaylist(index,song){
   save();renderPlaylistList();toast("歌曲已加入歌单");
 }
 function getActiveSharedPlaylist(){
-  let pl=data.playlists.find(x=>x.id&&x.id===activeSharedPlaylistId);
+  let pl=data.playlists.find(x=>x.shared&&x.id&&x.id===activeSharedPlaylistId);
   if(!pl)pl=data.playlists.find(x=>x.shared);
-  if(!pl){pl={id:crypto.randomUUID(),name:`和 ${companionName()} 一起听`,songs:[],count:0,cover:svgSky,by:"me",shared:true};data.playlists.unshift(pl);activeSharedPlaylistId=pl.id;save();renderPlaylistList();}
-  pl.shared=true;return pl;
+  return pl||null;
 }
 renderPlaylistList();
 let openedPlaylistIndex=-1;
@@ -3410,10 +3430,21 @@ function openPlaylistDetail(index){
   const songs=playlistSongs(pl);$('#playlistDetailCount').textContent=`${songs.length} 首歌曲`;
   const root=$('#playlistDetailSongs');root.innerHTML='';
   if(!songs.length){root.innerHTML='<div class="playlist-detail-empty">这个歌单还没有歌曲</div>';}
-  songs.forEach((song,i)=>{const item=typeof song==='string'?{name:song}:song;const btn=document.createElement('button');btn.type='button';btn.className='playlist-detail-song';const artist=(item.artists||item.ar||[]).map(a=>a.name||'').filter(Boolean).join(' / ');btn.innerHTML=`<span class="song-no">${String(i+1).padStart(2,'0')}</span><span class="song-info"><b>${esc(playlistSongName(song))}</b><small>${esc(artist||'')}</small></span><span style="color:#918a9e;font-size:12px">▶</span>`;btn.onclick=()=>{musicQueue=songs.map(x=>typeof x==='string'?{name:x,artists:[{name:''}]}:x);musicIndex=i;playMusic(musicQueue[i]);};root.append(btn);});
+  songs.forEach((song,i)=>{
+    const item=typeof song==='string'?{name:song}:song;
+    const row=document.createElement('div');row.className='playlist-detail-song';
+    const artist=(item.artists||item.ar||[]).map(a=>a.name||'').filter(Boolean).join(' / ');
+    row.innerHTML=`<span class="song-no">${String(i+1).padStart(2,'0')}</span><button type="button" class="song-info"><b>${esc(playlistSongName(song))}</b><small>${esc(artist||'')}</small></button><button type="button" class="song-delete" aria-label="删除歌曲">×</button>`;
+    row.querySelector('.song-info').onclick=()=>{musicQueue=songs.map(x=>typeof x==='string'?{name:x,artists:[{name:''}]}:x);musicIndex=i;playMusic(musicQueue[i]);};
+    row.querySelector('.song-delete').onclick=()=>{if(!confirm('确定从歌单中删除这首歌吗？'))return;pl.songs.splice(i,1);pl.count=pl.songs.length;save();openPlaylistDetail(openedPlaylistIndex);renderPlaylistList();};
+    root.append(row);
+  });
+  $('#playlistDetailTogether').textContent=pl.shared?'✓ 一起听歌单':'设为一起听歌单';
   $('#playlistDetailPanel').classList.remove('hidden');
 }
 function closePlaylistDetail(){$('#playlistDetailPanel').classList.add('hidden');openedPlaylistIndex=-1;}
+$('#playlistDetailEdit').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(!pl)return;const name=prompt('修改歌单名称',pl.name||'');if(name===null)return;const next=name.trim();if(!next)return toast('歌单名称不能为空');pl.name=next;save();renderPlaylistList();openPlaylistDetail(openedPlaylistIndex);toast('歌单信息已更新');};
+$('#playlistDetailTogether').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(!pl)return;pl.shared=!pl.shared;if(pl.shared)activeSharedPlaylistId=pl.id||null;else if(activeSharedPlaylistId===pl.id)activeSharedPlaylistId=null;save();renderPlaylistList();openPlaylistDetail(openedPlaylistIndex);toast(pl.shared?'已设为一起听歌单':'已改为普通歌单');};
 $('#closePlaylistDetail').onclick=closePlaylistDetail;
 $('#playlistDetailPanel').addEventListener('click',e=>{if(e.target===$('#playlistDetailPanel'))closePlaylistDetail();});
 $('#playlistDetailPlay').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(!pl)return;const songs=playlistSongs(pl);if(!songs.length){toast('这个歌单还没有歌曲');return;}musicQueue=songs.map(x=>typeof x==='string'?{name:x,artists:[{name:''}]}:x);musicIndex=0;playMusic(musicQueue[0]);};
@@ -3422,8 +3453,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlaylistDetail(
 $("#themCreatePlaylist").onclick=()=>{
   const pools=["夜晚散步","循环播放","想你时听","雨天收藏","周末歌单"];
   const name=pools[Math.floor(Math.random()*pools.length)];
-  const songs=companionSongIdeas.slice().sort(()=>Math.random()-.5).slice(0,2);
-  data.playlists.push({id:crypto.randomUUID(),name:companionName()+"的"+name,count:songs.length,songs,cover:svgSky,by:"them"});
+  const songs=[];
+  data.playlists.push({id:crypto.randomUUID(),name:companionName()+"的"+name,count:0,songs,cover:svgSky,by:"them"});
   save();renderPlaylistList();toast(`${companionName()} 创建了一个新歌单`);
 };
 function pickRecommendedSong(){
@@ -3448,11 +3479,10 @@ function setCompanionDetail(action,detail){
   if(el)el.innerHTML=`<strong><i class="nc-session-dot"></i>${esc(action)}</strong><span>${esc(detail||"")}</span>`;
 }
 function companionAddSong(){
-  const pl=getActiveSharedPlaylist();
-  const realCandidates=musicQueue.filter(song=>song?.id&&!playlistSongs(pl).some(s=>s?.id===song.id||playlistSongName(s)===song.name));
-  const fallbackCandidates=companionSongIdeas.filter(name=>!playlistSongs(pl).some(s=>playlistSongName(s)===name));
-  const song=realCandidates.length?realCandidates[Math.floor(Math.random()*realCandidates.length)]:fallbackCandidates[Math.floor(Math.random()*fallbackCandidates.length)];
-  if(!song)return false;
+  const pl=getActiveSharedPlaylist();if(!pl)return false;
+  const realCandidates=musicQueue.filter(song=>song?.id&&!playlistSongs(pl).some(s=>s?.id===song.id));
+  if(!realCandidates.length)return false;
+  const song=realCandidates[Math.floor(Math.random()*realCandidates.length)];
   pl.songs.push(song);pl.count=pl.songs.length;save();renderPlaylistList();
   const name=playlistSongName(song);
   addMessage(`我刚刚把「${name}」加进我们一起听的歌单了。`,"them");
@@ -3488,10 +3518,9 @@ function scheduleCompanionAction(){
 function startTogetherSession(){
   togetherSessionActive=true;syncTogetherAvatars();$("#exitTogetherBtn").style.display="inline-flex";
   const pl=getActiveSharedPlaylist();
-  pl.shared=true;save();renderPlaylistList();
   $("#musicSessionStatus").textContent=`一起听歌 · 你和 ${companionName()}`;
   const waitingLabel=$("#musicWaitingLabel");if(waitingLabel)waitingLabel.textContent=`${companionName()} 正在等你播放音乐`;
-  setCompanionDetail(`${companionName()} 已加入一起听`,`共享歌单「${pl.name}」已准备好，${companionName()} 会不定时切歌、暂停或添加歌曲。`);
+  setCompanionDetail(`${companionName()} 已加入一起听`,pl?`共享歌单「${pl.name}」已启用，${companionName()} 会不定时切歌、暂停或添加歌曲。`:"当前没有启用的一起听歌单，对方不会向普通歌单收藏歌曲。");
   if(!musicSessionStart)musicSessionStart=Date.now();
   startMusicSession();scheduleCompanionAction();
 }
@@ -3594,6 +3623,7 @@ $("#searchMusic").onclick=async()=>{
       row.querySelectorAll("button")[0].onclick=()=>playMusic(s);
       row.querySelectorAll("button")[1].onclick=()=>addMessage("这首歌想和你一起听："+s.name,"me");
       row.querySelectorAll("button")[2].onclick=()=>{
+        if(!s?.id)return toast("这首歌缺少网易云歌曲 ID，无法收藏");
         if(!data.playlists.length){const name=prompt("先创建一个歌单");if(!name)return;data.playlists.push({id:crypto.randomUUID(),name,songs:[],count:0,cover:svgFlower});}
         const choices=data.playlists.map((p,i)=>`${i+1}. ${p.name}`).join("\n");
         const pick=Number(prompt("添加到哪个歌单？输入序号\n"+choices))-1;
