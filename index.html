@@ -221,12 +221,19 @@ img{display:block}
 .music-thumb-svg{display:grid;place-items:center;overflow:hidden}
 .music-thumb-svg svg{width:100%;height:100%;display:block}
 .music-thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.music-lyrics-toggle{display:block;margin:8px auto 2px;padding:5px 14px}
-.music-lyrics-panel{max-height:34vh;overflow-y:auto;margin:8px 0 12px;padding:12px 10px;border:1px solid rgba(255,255,255,.8);border-radius:16px;background:rgba(255,255,255,.5);text-align:center;scrollbar-width:thin}
-.music-lyrics-status{font-size:11px;color:var(--muted);padding:5px}
-.music-lyrics-line{font-size:12px;line-height:1.7;color:#514d5c;padding:4px 0;white-space:pre-wrap}
-.music-lyrics-translation{font-size:11px;line-height:1.5;color:#96909f;padding:0 0 5px;white-space:pre-wrap}
-.music-lyrics-line.active{font-weight:650;color:#292633}
+.vinyl-disc-wrap{position:relative;transition:width .25s ease,height .25s ease,border-radius .25s ease,background .25s ease}
+.vinyl-disc{cursor:pointer;transition:opacity .2s ease}
+.vinyl-disc:focus-visible{outline:2px solid #777184;outline-offset:5px}
+.vinyl-disc-wrap.is-lyrics{width:min(100%,280px);height:216px;border-radius:24px;padding:12px;background:rgba(255,255,255,.48);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 12px 30px rgba(55,50,70,.1)}
+.vinyl-lyrics-view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 15px 10px;overflow:hidden;text-align:center}
+.vinyl-lyrics-view.hidden{display:none}
+.vinyl-lyrics-view .music-lyrics-status{position:absolute;top:7px;left:0;right:0;font-size:9px;color:#a09baa}
+.music-lyrics-content{width:100%;height:100%;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);padding:72px 0}
+.music-lyrics-content::-webkit-scrollbar{display:none}
+.music-lyrics-line{font-size:13px;line-height:1.65;color:#aaa6b1;padding:10px 4px;white-space:pre-wrap;transition:color .25s ease,font-size .25s ease,opacity .25s ease}
+.music-lyrics-translation{font-size:10px;line-height:1.45;color:#b9b5bf;padding:0 4px 8px;white-space:pre-wrap}
+.music-lyrics-line.active{font-size:15px;font-weight:650;color:#393642}
+.music-lyrics-line.active+.music-lyrics-translation{color:#827d8c}
 .music-bar-controls button{display:grid;place-items:center;width:21px;height:24px}
 .music-bar-controls svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Sub Views */
@@ -1832,18 +1839,21 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
       <div class="together-person"><img id="togetherGAvatar" src="" alt="G 的头像"><span id="togetherGName">G</span></div>
     </div>
 
-    <div class="vinyl-disc-wrap">
-      <div class="vinyl-disc" id="musicCover">
+    <div class="vinyl-disc-wrap" id="vinylStage">
+      <div class="vinyl-disc" id="musicCover" role="button" tabindex="0" aria-label="切换到歌词">
+
         <div class="vinyl-center-art">
           <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='v' x2='0' y2='1'%3E%3Cstop stop-color='%239da6bd'/%3E%3Cstop offset='1' stop-color='%23dfe3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23v)'/%3E%3Cg fill='%23fff' opacity='.68'%3E%3Cellipse cx='80' cy='115' rx='55' ry='20'/%3E%3Cellipse cx='130' cy='85' rx='45' ry='18'/%3E%3Cellipse cx='110' cy='140' rx='40' ry='14'/%3E%3C/g%3E%3C/svg%3E" alt="">
         </div>
+      </div>
+      <div class="vinyl-lyrics-view hidden" id="musicLyricsPanel" aria-live="polite">
+        <div class="music-lyrics-status" id="musicLyricsStatus">歌词加载中…</div>
+        <div class="music-lyrics-content" id="musicLyricsContent"></div>
       </div>
     </div>
 
     <div class="vinyl-title" id="currentSongTitle">he is by your side</div>
     <div class="vinyl-artist" id="currentSongArtist">Felicity</div>
-    <button type="button" class="pill music-lyrics-toggle" id="toggleMusicLyrics" aria-expanded="false">歌词</button>
-    <div class="music-lyrics-panel hidden" id="musicLyricsPanel"><div class="music-lyrics-status" id="musicLyricsStatus">点击歌词加载当前歌曲</div><div class="music-lyrics-content" id="musicLyricsContent"></div></div>
 
     <div class="vinyl-progress">
       <div class="vinyl-bar" id="vinylBar">
@@ -3468,15 +3478,32 @@ async function loadMusicLyrics(){
     if(!result.lines.length){status.textContent="暂无歌词";return}
     status.textContent=result.translations.length?"已显示歌词与中文翻译":"当前歌曲暂无翻译歌词";
     const translationAt=time=>{let found=null;for(const line of result.translations){if(line.time<=time+.25)found=line;else break}return found?.text||""};
-    content.innerHTML=result.lines.map(line=>'<div class="music-lyrics-line">'+esc(line.text)+'</div>'+(translationAt(line.time)?'<div class="music-lyrics-translation">'+esc(translationAt(line.time))+'</div>':'')).join("");
+    content.innerHTML=result.lines.map(line=>'<div class="music-lyric-row"><div class="music-lyrics-line" data-time="'+line.time+'">'+esc(line.text)+'</div>'+(translationAt(line.time)?'<div class="music-lyrics-translation">'+esc(translationAt(line.time))+'</div>':'')+'</div>').join("");
+    syncActiveMusicLyric(musicAudio.currentTime||0,true);
   }catch(e){status.textContent="歌词获取失败，请检查网易云 API 是否支持 /lyric 接口"}
 }
-$("#toggleMusicLyrics").onclick=()=>{
-  const panel=$("#musicLyricsPanel"),button=$("#toggleMusicLyrics");
+function syncActiveMusicLyric(time,force=false){
+  const content=$("#musicLyricsContent");if(!content||$("#musicLyricsPanel").classList.contains("hidden"))return;
+  const rows=$(".music-lyric-row",content);if(!rows.length)return;
+  let active=0;
+  rows.forEach((row,i)=>{if(Number(row.querySelector(".music-lyrics-line")?.dataset.time||0)<=time+.15)active=i});
+  rows.forEach((row,i)=>row.querySelector(".music-lyrics-line")?.classList.toggle("active",i===active));
+  const target=rows[active];
+  if(target&&(force||content.dataset.activeLyric!==String(active))){
+    content.dataset.activeLyric=String(active);
+    target.scrollIntoView({block:"center",behavior:force?"auto":"smooth"});
+  }
+}
+let musicLyricsRequestId=0;
+async function toggleMusicLyricsView(){
+  const stage=$("#vinylStage"),panel=$("#musicLyricsPanel");
   const opening=panel.classList.contains("hidden");
-  panel.classList.toggle("hidden",!opening);button.setAttribute("aria-expanded",String(opening));
-  if(opening)loadMusicLyrics();
-};
+  panel.classList.toggle("hidden",!opening);
+  stage.classList.toggle("is-lyrics",opening);
+  if(opening){if(!$("#musicLyricsContent").children.length)await loadMusicLyrics();syncActiveMusicLyric(musicAudio.currentTime||0,true)}
+}
+$("#musicCover").onclick=toggleMusicLyricsView;
+$("#musicCover").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleMusicLyricsView()}};
 
 function toggleMusicPlayback(){
   if(!musicAudio.src){$("#musicPlay").click();syncMusicWidget();return}
@@ -3681,6 +3708,7 @@ musicAudio.ontimeupdate=()=>{
   $("#musicElapsed").textContent=fmtMusicTime(t);
   $("#musicDuration").textContent=fmtMusicTime(d||216);
   $("#musicProgress").style.width=(d?t/d*100:38)+"%";
+  syncActiveMusicLyric(t);
 };
 musicAudio.onended=()=>{
   musicPlaying=false;$("#musicPlay").innerHTML='<svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>';
