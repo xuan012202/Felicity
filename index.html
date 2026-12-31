@@ -2332,7 +2332,7 @@ $$("[data-ptab]").forEach(tab=>tab.onclick=()=>{
   $("#phoneRecent").style.display="block";$("#phoneDayTotal").style.display="block";renderPhoneApps();
 });
 // Refresh the simulated daily app log after midnight, including when the page stays open.
-setInterval(()=>{const day=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`})();if(data.phoneUsage?.date!==day&&currentViewId()==="phone")renderPhoneApps();},60000);
+setInterval(()=>{const day=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`})();if(data.phoneUsage?.date!==day&&currentViewId()==="phone")renderPhoneApps();},30000);
 
 // Messages
 let longPressTimer=null, longPressTriggered=false, actionMessageId=null;
@@ -2879,12 +2879,28 @@ const PHONE_APP_POOL=[
 ];
 if(!Array.isArray(data.phoneAppLibrary)) data.phoneAppLibrary=PHONE_APP_POOL.slice(0,9);
 function makeDailyPhoneUsage(){
- const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
- if(data.phoneUsage?.date===day&&Array.isArray(data.phoneUsage.apps))return;
+ const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ if(data.phoneUsage?.date===day&&Array.isArray(data.phoneUsage.sessions))return;
  const library=Array.isArray(data.phoneAppLibrary)?data.phoneAppLibrary:PHONE_APP_POOL;
- const apps=library.filter(a=>Math.random()<({wechat:.98,telegram:.48,browser:.95,bilibili:.68,douyin:.6,xiaohongshu:.5,wangzhe:.55,pubg:.32,genshin:.4,youtube:.4,netflix:.25}[a.id]??.5)).map(a=>({...a,minutes:Math.floor(5+Math.random()*105),lastUsed:`${String(8+Math.floor(Math.random()*14)).padStart(2,"0")}:${String(Math.floor(Math.random()*60)).padStart(2,"0")}`}));
- if(!apps.length&&library.length)apps.push({...library[Math.floor(Math.random()*library.length)],minutes:Math.floor(8+Math.random()*35),lastUsed:"21:16"});
- data.phoneUsage={date:day,apps};save();
+ const sessions=[];let cursor=0;
+ while(cursor<1440&&sessions.length<42){
+   cursor+=Math.floor(12+Math.random()*88);if(cursor>=1440)break;
+   const duration=Math.min(Math.floor(3+Math.random()*34),1440-cursor);
+   const app=library[Math.floor(Math.random()*library.length)];
+   if(app)sessions.push({appId:app.id,start:cursor,end:cursor+duration});
+   cursor+=duration;
+ }
+ data.phoneUsage={date:day,sessions};save();
+}
+function getLivePhoneApps(){
+ makeDailyPhoneUsage();
+ const now=new Date(),minuteNow=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+ const library=Array.isArray(data.phoneAppLibrary)?data.phoneAppLibrary:PHONE_APP_POOL,totals=new Map();
+ (data.phoneUsage.sessions||[]).forEach(session=>{
+   const elapsed=Math.max(0,Math.min(minuteNow,session.end)-session.start);if(elapsed<=0)return;
+   const item=totals.get(session.appId)||{minutes:0};item.minutes+=elapsed;totals.set(session.appId,item);
+ });
+ return library.map(app=>{const stat=totals.get(app.id);return stat?{...app,minutes:Math.floor(stat.minutes)}:null;}).filter(Boolean).sort((x,y)=>y.minutes-x.minutes);
 }
 function phoneIconMarkup(src){
  const safe=String(src||"").trim();
@@ -2928,23 +2944,11 @@ $("#addCustomPhoneApp").onclick=async()=>{
  $("#customPhoneAppName").value="";clearPhoneIconInputs();save();renderPhoneApps();renderPhoneAppManager();
 };
 function renderPhoneApps(){
-  makeDailyPhoneUsage();
-  const apps=data.phoneUsage.apps;
-  const total=apps.reduce((n,a)=>n+a.minutes,0);
-  const fmt=n=>n>=60?`${Math.floor(n/60)}小时${n%60}分钟`:`${n}分钟`;
-  $("#phoneDayTotal").innerHTML=`<div class="phone-total-label">今日屏幕使用时间</div><strong>${fmt(total)}</strong><span>统计至 23:00 · 每日 00:00 刷新</span>`;
-  $("#phoneRecent").innerHTML=apps.length?apps.map(a=>`
-    <button class="app-usage-row" data-phone-app="${a.id}">
-      <span class="usage-icon app-svg-icon" style="background:${a.color}">${a.icon}</span>
-      <span class="usage-meta"><span class="usage-name">${esc(a.name)}</span><span class="usage-time">${esc(a.kind)} · 使用 ${fmt(a.minutes)}</span></span>
-      <span class="muted">›</span>
-    </button>`).join(""):'<div class="muted" style="padding:12px 2px">今天没有应用使用记录</div>';
-  $$('[data-phone-app]').forEach(row=>row.onclick=()=>{
-    const a=apps.find(x=>x.id===row.dataset.phoneApp);if(!a)return;
-    if(a.target==="appDetail"){
-      window.currentPhoneApp=a;$("#appDetailTitle").textContent=a.name;$("#appDetailIcon").innerHTML=a.icon;$("#appDetailMeta").textContent=`今日使用 ${fmt(a.minutes)}`;openView("appDetail");
-    }else openView(a.target);
-  });
+ const apps=getLivePhoneApps(),total=apps.reduce((n,x)=>n+x.minutes,0);
+ const fmt=n=>n>=60?Math.floor(n/60)+'小时'+(n%60)+'分钟':n+'分钟';
+ $('#phoneDayTotal').innerHTML='<div class="phone-total-label">今日屏幕使用时间</div><strong>'+fmt(total)+'</strong><span>从 00:00 开始累计 · 实时更新</span>';
+ $('#phoneRecent').innerHTML=apps.length?apps.map(a=>'<button class="app-usage-row" data-phone-app="'+a.id+'"><span class="usage-icon app-svg-icon" style="background:'+a.color+'">'+a.icon+'</span><span class="usage-meta"><span class="usage-name">'+esc(a.name)+'</span><span class="usage-time">'+esc(a.kind)+' · 使用 '+fmt(a.minutes)+'</span></span><span class="muted">›</span></button>').join(''):'<div class="muted" style="padding:12px 2px">今天暂时没有应用使用记录</div>';
+ $$('[data-phone-app]').forEach(row=>row.onclick=()=>{const app=apps.find(x=>x.id===row.dataset.phoneApp);if(!app)return;if(app.target==='appDetail'){window.currentPhoneApp=app;$('#appDetailTitle').textContent=app.name;$('#appDetailIcon').innerHTML=app.icon;$('#appDetailMeta').textContent='今日使用 '+fmt(app.minutes);openView('appDetail')}else openView(app.target)});
 }
 function ensureDailySearches(){
  const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
