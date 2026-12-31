@@ -1468,7 +1468,8 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
 .vinyl-card .together-avatars{gap:7px!important;margin:0 auto 4px!important;padding:0!important}
 .vinyl-card .together-person{min-width:48px!important}
 .vinyl-card .together-link-mark{margin:0 0 12px!important}
-.vinyl-card .vinyl-distance-row{margin:0 auto 8px!important;padding:2px 0 8px!important;border:0!important;font-size:10px!important}
+.vinyl-card .vinyl-distance-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin:0 auto 8px!important;padding:2px 0 8px!important;border:0!important;font-size:9px!important;white-space:nowrap}
+.vinyl-card .vinyl-distance-row b{font-size:10px!important;font-weight:600!important}
 .vinyl-card .vinyl-disc-wrap.is-lyrics{width:min(84vw,320px)!important;height:min(34vh,270px)!important;max-height:270px!important;margin:8px auto 16px!important}
 .vinyl-card .vinyl-disc-wrap.is-lyrics .music-lyrics-status{display:none!important}
 .vinyl-card .music-lyrics-content{padding:55px 0!important}
@@ -1961,7 +1962,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
       <div class="together-link-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12.5 6.8 14.2a3.2 3.2 0 0 1-4.5-4.5l3-3a3.2 3.2 0 0 1 4.5 0M15.5 11.5l1.7-1.7a3.2 3.2 0 0 1 4.5 4.5l-3 3a3.2 3.2 0 0 1-4.5 0M8 16l8-8"/></svg></div>
       <div class="together-person"><img id="togetherGAvatar" src="" alt="G 的头像"><span id="togetherGName">G</span></div>
     </div>
-    <div class="vinyl-distance-row" id="vinylDistanceRow">已一起听 <b id="musicTogetherTime">00:00</b><span>· 距离</span><b id="musicDistanceValue">12 km</b></div>
+    <div class="vinyl-distance-row" id="vinylDistanceRow"><span>本次</span><b id="musicTogetherTime">00:00</b><span>· 累计</span><b id="musicTogetherTotal">00:00</b><span>· 距离</span><b id="musicDistanceValue">12 km</b></div>
 
     <div class="vinyl-disc-wrap" id="vinylStage">
       <div class="vinyl-disc" id="musicCover" role="button" tabindex="0" aria-label="切换到歌词">
@@ -3439,6 +3440,8 @@ function renderCalls(){
 
 // Music Library + Vinyl Player
 let musicSessionStart=0,musicTimer=null,currentMusic=null,musicQueue=[],musicIndex=0,musicPlaying=false;
+data.musicTogetherTotalSeconds=Math.max(0,Number(data.musicTogetherTotalSeconds)||0);
+let musicSessionBaseTotal=data.musicTogetherTotalSeconds,musicLastSavedElapsed=0;
 const musicAudio=$("#musicAudio");
 function companionName(){return String(data.profile?.name||"对方").trim()||"对方"}
 const vinylOverlay=$("#vinylOverlay");
@@ -3513,7 +3516,7 @@ async function loadNeteasePlaylistTracks(pl){
   }catch(e){toast("读取歌单歌曲失败，请检查 API 接口")}
 }
 function syncTogetherAvatars(){const mine=$("#togetherMyAvatar"),theirs=$("#togetherGAvatar"),wrap=$("#togetherAvatars");if(mine)mine.src=data.profile.myAvatarImage||svgFlower;if(theirs)theirs.src=data.profile.avatarImage||$("#chatAvatar img")?.src||svgCat;$("#togetherMyName").textContent=data.profile.myName||"我";$("#togetherGName").textContent=companionName();if(wrap)wrap.classList.toggle("order-them-left",data.musicAvatarOrder==="them-left");const order=$("#musicAvatarOrder");if(order)order.value=data.musicAvatarOrder||"me-left";const dist=$("#musicDistanceValue");if(dist)dist.textContent=data.musicDistance||"12 km"}
-function exitTogetherSession(){if(!togetherSessionActive)return; togetherSessionActive=false;clearTimeout(companionTimer);clearInterval(musicTimer);musicSessionStart=0;$("#musicSessionStatus").textContent="已退出一起听";$("#exitTogetherBtn").style.display="none";setCompanionDetail("已退出一起听","音乐仍可继续播放，共享歌单已保留。");toast("已退出一起听")}
+function exitTogetherSession(){if(!togetherSessionActive)return;const elapsed=musicSessionStart?Math.max(0,Math.floor((Date.now()-musicSessionStart)/1000)):0;data.musicTogetherTotalSeconds=musicSessionBaseTotal+elapsed;save();const total=$("#musicTogetherTotal");if(total)total.textContent=fmtListenDuration(data.musicTogetherTotalSeconds);togetherSessionActive=false;clearTimeout(companionTimer);clearInterval(musicTimer);musicSessionStart=0;$("#musicTogetherTime").textContent="00:00";$("#musicSessionStatus").textContent="已退出一起听";$("#exitTogetherBtn").style.display="none";setCompanionDetail("已退出一起听","音乐仍可继续播放，共享歌单已保留。");toast("已退出一起听")}
 $("#openVinylTop").onclick=openMusicSettings;
 $("#closeMusicSettings").onclick=closeMusicSettings;
 $("[data-close-music-settings]").onclick=closeMusicSettings;
@@ -3533,6 +3536,11 @@ if(getNeteaseCookie()){
 function fmtMusicTime(sec){
   sec=Math.max(0,Math.floor(sec||0));
   return [Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,"0")).join(":");
+}
+function fmtListenDuration(sec){
+  sec=Math.max(0,Math.floor(Number(sec)||0));
+  const hours=Math.floor(sec/3600),minutes=Math.floor(sec%3600/60);
+  return hours?hours+"小时"+String(minutes).padStart(2,"0")+"分":fmtMusicTime(sec);
 }
 function openVinyl(){
   vinylOverlay.classList.add("open");
@@ -3777,6 +3785,7 @@ function scheduleCompanionAction(){
   companionTimer=setTimeout(companionAction,(35+Math.random()*245)*1000);
 }
 function startTogetherSession(){
+  if(!togetherSessionActive){musicSessionBaseTotal=Math.max(0,Number(data.musicTogetherTotalSeconds)||0);musicLastSavedElapsed=0}
   togetherSessionActive=true;syncTogetherAvatars();$("#exitTogetherBtn").style.display="inline-flex";
   const pl=getActiveSharedPlaylist();
   $("#musicSessionStatus").textContent=`一起听歌 · 你和 ${companionName()}`;
@@ -3823,13 +3832,16 @@ $("#miniPlayToggle").onclick=e=>{
 };
 
 function startMusicSession(){
-  if(!musicSessionStart) musicSessionStart=Date.now();
+  if(!musicSessionStart)musicSessionStart=Date.now();
   clearInterval(musicTimer);
-  musicTimer=setInterval(()=>{
-    const elapsed=Math.floor((Date.now()-musicSessionStart)/1000);
-    if($("#musicTogetherTime"))$("#musicTogetherTime").textContent=fmtMusicTime(elapsed);
-    $("#musicElapsed").textContent=fmtMusicTime((84+elapsed)%216);
-  },1000);
+  const update=()=>{
+    const elapsed=Math.max(0,Math.floor((Date.now()-musicSessionStart)/1000));
+    const total=musicSessionBaseTotal+elapsed;
+    if($("#musicTogetherTime"))$("#musicTogetherTime").textContent=fmtListenDuration(elapsed);
+    if($("#musicTogetherTotal"))$("#musicTogetherTotal").textContent=fmtListenDuration(total);
+    if(elapsed-musicLastSavedElapsed>=15){data.musicTogetherTotalSeconds=total;musicLastSavedElapsed=elapsed;save()}
+  };
+  update();musicTimer=setInterval(update,1000);
 }
 
 musicAudio.ontimeupdate=()=>{
