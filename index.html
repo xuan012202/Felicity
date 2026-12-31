@@ -3414,7 +3414,6 @@ function addSongToPlaylist(index,song){
   pl.songs=playlistSongs(pl);
   pl.songs.push(song||String(name).trim());
   pl.count=pl.songs.length;
-  if(togetherSessionActive){pl.shared=true;activeSharedPlaylistId=pl.id||null;}
   save();renderPlaylistList();toast("歌曲已加入歌单");
 }
 function getActiveSharedPlaylist(){
@@ -3443,7 +3442,7 @@ function openPlaylistDetail(index){
   $('#playlistDetailPanel').classList.remove('hidden');
 }
 function closePlaylistDetail(){$('#playlistDetailPanel').classList.add('hidden');openedPlaylistIndex=-1;}
-$('#playlistDetailEdit').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(!pl)return;const name=prompt('修改歌单名称',pl.name||'');if(name===null)return;const next=name.trim();if(!next)return toast('歌单名称不能为空');pl.name=next;save();renderPlaylistList();openPlaylistDetail(openedPlaylistIndex);toast('歌单信息已更新');};
+$('#playlistDetailEdit').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(!pl)return;const name=prompt('修改歌单名称',pl.name||'');if(name===null)return;const next=name.trim();if(!next)return toast('歌单名称不能为空');const cover=prompt('修改封面图片 URL，留空则保留当前封面',pl.cover||'');if(cover===null)return;pl.name=next;if(cover.trim())pl.cover=cover.trim();save();renderPlaylistList();openPlaylistDetail(openedPlaylistIndex);toast('歌单信息已更新');};
 $('#playlistDetailTogether').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(!pl)return;pl.shared=!pl.shared;if(pl.shared)activeSharedPlaylistId=pl.id||null;else if(activeSharedPlaylistId===pl.id)activeSharedPlaylistId=null;save();renderPlaylistList();openPlaylistDetail(openedPlaylistIndex);toast(pl.shared?'已设为一起听歌单':'已改为普通歌单');};
 $('#closePlaylistDetail').onclick=closePlaylistDetail;
 $('#playlistDetailPanel').addEventListener('click',e=>{if(e.target===$('#playlistDetailPanel'))closePlaylistDetail();});
