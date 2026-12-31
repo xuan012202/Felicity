@@ -2463,13 +2463,15 @@ function humanPinyinMistake(syllable){
   return chars.join("");
 }
 function typeReply(text,quote=""){
+  const presence=$("#presence");
+  if(presence)presence.textContent="对方正在输入";
   const box=$("#messages"),node=document.createElement("div");node.className="msg them typing-msg";
   const av=document.createElement("div");av.className="msg-avatar";av.innerHTML=`<img src="${esc(data.profile.avatarImage||svgFlower)}" alt="">`;
   const content=document.createElement("div"),bubble=document.createElement("div");bubble.className="bubble";bubble.innerHTML='<span class="typing-dots"><i></i><i></i><i></i></span>';
   content.append(bubble);node.append(av,content);box.append(node);box.scrollTop=box.scrollHeight;
   const syllables=pinyinText(text).split(/\s+/).filter(Boolean);let idx=0,typed="";
   const next=()=>{
-    if(idx>=syllables.length){setTimeout(()=>{node.remove();addMessage(text,"them",quote)},180+Math.random()*240);return}
+    if(idx>=syllables.length){setTimeout(()=>{node.remove();addMessage(text,"them",quote);if(presence)presence.textContent=data.currentPresence||"在线"},180+Math.random()*240);return}
     const good=syllables[idx],bad=humanPinyinMistake(good);
     typed+=(idx?" ":"")+bad;bubble.textContent=typed;box.scrollTop=box.scrollHeight;
     const correction=bad!==good;
@@ -2853,7 +2855,7 @@ function renderPolls(){
   const i=+b.dataset.poll,p=data.polls[i];if(!p)return;
   addMessage("问卷："+p.question+"\\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\\n"),"me");
   toast("问卷已发送");
-  setTimeout(()=>{const answers=p.multi?p.options.filter(()=>Math.random()<.5):[p.options[Math.floor(Math.random()*p.options.length)]];const chosen=answers.length?answers:[p.options[Math.floor(Math.random()*p.options.length)]];addMessage("我选："+chosen.join("、"),"them")},1200+Math.random()*1800);
+  setTimeout(()=>{const answers=p.multi?p.options.filter(()=>Math.random()<.5):[p.options[Math.floor(Math.random()*p.options.length)]];const chosen=answers.length?answers:[p.options[Math.floor(Math.random()*p.options.length)]];typeReply("我选："+chosen.join("、"))},30000+Math.random()*40000);
  });
 }
 // Personal Phone Modules
