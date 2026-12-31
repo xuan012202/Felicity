@@ -3632,11 +3632,27 @@ const defaultTrack={
   picUrl:svgSky
 };
 currentMusic=defaultTrack;
+function musicCoverOf(song){
+  const raw=song?.picUrl||song?.coverImgUrl||song?.album?.picUrl||song?.album?.blurPicUrl||song?.al?.picUrl||song?.al?.blurPicUrl||song?.song?.al?.picUrl||song?.artists?.[0]?.img1v1Url||song?.ar?.[0]?.img1v1Url||"";
+  return String(raw||"").replace(/^http:\/\//i,"https://");
+}
+async function resolveMusicCover(song){
+  let cover=musicCoverOf(song);
+  if(cover)return cover;
+  if(!song?.id)return svgSky;
+  try{
+    const detail=await ncmGet("/song/detail",{ids:song.id});
+    const full=detail.songs?.[0]||detail.data?.songs?.[0]||detail.data?.[0]||{};
+    cover=musicCoverOf(full);
+    if(cover){song.picUrl=cover;song.al=full.al||song.al;song.album=full.album||song.album;return cover}
+  }catch(e){console.warn("NetEase cover lookup failed",e)}
+  return svgSky;
+}
 function renderCurrentMusic(){
   if(!currentMusic)return;
   const title=currentMusic.name||"he is by your side";
   const artist=(currentMusic.artists||currentMusic.ar||[]).map(a=>a.name||a).join(" / ")||currentMusic.artist||"Felicity";
-  const cover=currentMusic.picUrl||currentMusic.album?.picUrl||currentMusic.al?.picUrl||currentMusic.album?.blurPicUrl||currentMusic.cover||svgSky;
+  const cover=musicCoverOf(currentMusic)||svgSky;
   $("#currentSongTitle").textContent=title;
   $("#currentSongArtist").textContent=artist;
   $("#widgetSong").textContent=title;
@@ -3982,8 +3998,10 @@ $("#searchMusic").onclick=async()=>{
     }
     musicQueue.slice(0,10).forEach((s,i)=>{
       const row=document.createElement("div");row.className="music-result";
-      const cover=s.picUrl||s.album?.picUrl||s.al?.picUrl||s.album?.blurPicUrl||s.cover||s.artists?.[0]?.img1v1Url||s.ar?.[0]?.img1v1Url||svgSky;
+      const cover=musicCoverOf(s)||svgSky;
       row.innerHTML=`<img class="result-cover" src="${esc(cover)}" alt=""><div class="result-info"><b>${esc(s.name)}</b><small>${esc((s.artists||s.ar||[]).map(a=>a.name||a).join(" / "))}</small></div><button>播放</button><button>分享</button><button class="nc-song-add">收藏</button>`;
+      const coverImg=row.querySelector(".result-cover");
+      coverImg.onerror=async()=>{if(coverImg.dataset.retried)return;coverImg.dataset.retried="1";const resolved=await resolveMusicCover(s);if(resolved!==svgSky)coverImg.src=resolved;else coverImg.src=svgSky;};
       row.querySelectorAll("button")[0].onclick=()=>playMusic(s);
       row.querySelectorAll("button")[1].onclick=()=>addMessage("这首歌想和你一起听："+s.name,"me");
       row.querySelectorAll("button")[2].onclick=()=>{
@@ -4001,6 +4019,7 @@ $("#searchMusic").onclick=async()=>{
 async function playMusic(song,options={}){
   if(!song){toast("没有可播放的歌曲");return}
   currentMusic=song;renderCurrentMusic();openVinyl();
+  if(!musicCoverOf(song)){resolveMusicCover(song).then(cover=>{if(currentMusic===song){const img=$("#musicCover .vinyl-center-art img");if(img)img.src=cover;const thumb=$("#musicThumb img");if(thumb)thumb.src=cover;const banner=$("#musicBannerCover");if(banner)banner.src=cover;const mini=$("#miniCover");if(mini)mini.src=cover;syncMusicWidget()}})}
   const id=song.id;
   if(!id){musicPlaying=false;syncMusicWidget();$("#musicCover").classList.remove("spinning");toast("当前歌曲缺少网易云歌曲 ID，无法获取播放地址");return}
   const levels=["standard","higher","exhigh"];
