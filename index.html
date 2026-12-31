@@ -2394,12 +2394,21 @@ function renderMessages(){
       clearTimeout(longPressTimer);
       longPressTimer=setTimeout(()=>{longPressTriggered=true;showMessageActions(m.id)},520);
     });
-    ["pointerup","pointercancel","pointerleave"].forEach(ev=>d.addEventListener(ev,()=>clearTimeout(longPressTimer)));
+    d.addEventListener("pointerup",e=>{
+      clearTimeout(longPressTimer);
+      if(!multiSelectMode||e.target.closest("a"))return;
+      e.preventDefault();
+      e.stopPropagation();
+      if(selectedMessageIds.has(m.id))selectedMessageIds.delete(m.id);else selectedMessageIds.add(m.id);
+      d.classList.toggle("selected",selectedMessageIds.has(m.id));
+      updateSelectedCount();
+    });
+    ["pointercancel","pointerleave"].forEach(ev=>d.addEventListener(ev,()=>clearTimeout(longPressTimer)));
     d.addEventListener("click",e=>{
       if(e.target.closest("a"))return;
       if(longPressTriggered){e.preventDefault();return}
-      if(multiSelectMode){if(selectedMessageIds.has(m.id))selectedMessageIds.delete(m.id);else selectedMessageIds.add(m.id);d.classList.toggle("selected",selectedMessageIds.has(m.id));updateSelectedCount();}
-      else d.classList.toggle("showstamp");
+      if(multiSelectMode){e.preventDefault();e.stopPropagation();return}
+      d.classList.toggle("showstamp");
     });
     box.append(d);
   });
