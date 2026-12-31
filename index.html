@@ -1996,8 +1996,8 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
 
   <div class="card" style="padding:14px 12px">
     <div class="cal-month-bar">
-      <span>2026年12月</span>
-      <div class="cal-month-nav"><span>‹</span><span>›</span></div>
+      <span id="calMonthLabel"></span>
+      <div class="cal-month-nav"><button type="button" id="calPrev">‹</button><button type="button" id="calNext">›</button></div>
     </div>
     <div class="cal-weekdays">
       <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
@@ -3105,37 +3105,42 @@ $("#albumFiles").onchange=e=>{
     r.readAsDataURL(f);
   });
 };
+function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0")}
+function dateFromKey(value){const p=String(value||"").split("-").map(Number);return new Date(p[0]||2000,(p[1]||1)-1,p[2]||1)}
+function dayNumber(date){return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)}
 function renderAnniversary(){
- const a=data.anniversary||{name:"与他的相遇",date:"2026-09-15"};
- const date=a.date?new Date(a.date+"T00:00:00"):new Date();
- const now=new Date();now.setHours(0,0,0,0);
- let days=Math.floor((now-date)/86400000);
+ const a=data.anniversary||{name:"与他的相遇",date:"2026-12-24"};
+ const date=a.date?dateFromKey(a.date):null,today=new Date();today.setHours(0,0,0,0);
+ const elapsed=date?dayNumber(today)-dayNumber(date):0;
  $("#memorialTitle").textContent=a.name||"纪念日";
- $("#memorialDateLabel").textContent=a.date?`${date.getMonth()+1}月${date.getDate()}日`:"未设置日期";
- $("#homeAnniversary").textContent=Math.max(0,days);
+ $("#memorialDateLabel").textContent=date?date.getFullYear()+"年"+(date.getMonth()+1)+"月"+date.getDate()+"日":"未设置日期";
+ $("#homeAnniversary").textContent=date?(elapsed>=0?elapsed+1:"还有"+(-elapsed)+"天"):"—";
  if($("#anniversaryName")){$("#anniversaryName").value=a.name||"";$("#anniversaryDate").value=a.date||""}
+ const hd=$("#homeDate"),hw=$("#homeWeekday");
+ if(hd)hd.textContent=(today.getMonth()+1)+" / "+String(today.getDate()).padStart(2,"0");
+ if(hw)hw.textContent=["周日","周一","周二","周三","周四","周五","周六"][today.getDay()];
 }
 $("#saveAnniversary").onclick=()=>{const name=$("#anniversaryName").value.trim(),date=$("#anniversaryDate").value;if(!name||!date)return toast("请填写纪念日名称和日期");data.anniversary={name,date};save();renderAnniversary();toast("纪念日已更新")};
-// Calendar Grid
-$("#calendarMonthBtn").onclick=()=>{ $("#calendarMonthBtn").classList.add("active");$("#calendarWeekBtn").classList.remove("active");$("#calDays").classList.remove("week-view");renderCalendarGrid()};
-$("#calendarWeekBtn").onclick=()=>{ $("#calendarWeekBtn").classList.add("active");$("#calendarMonthBtn").classList.remove("active");$("#calDays").classList.add("week-view");renderCalendarGrid()};
+// Calendar Grid uses the device local date and actual month lengths.
+let calendarCursor=new Date();calendarCursor.setDate(1);
+let calendarSelected=new Date();calendarSelected.setHours(0,0,0,0);
+function shiftCalendarMonth(n){calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+n,1);renderCalendarGrid()}
+$("#calPrev").onclick=()=>shiftCalendarMonth(-1);$("#calNext").onclick=()=>shiftCalendarMonth(1);
+$("#calendarMonthBtn").onclick=()=>{$("#calendarMonthBtn").classList.add("active");$("#calendarWeekBtn").classList.remove("active");$("#calDays").classList.remove("week-view");renderCalendarGrid()};
+$("#calendarWeekBtn").onclick=()=>{$("#calendarWeekBtn").classList.add("active");$("#calendarMonthBtn").classList.remove("active");$("#calDays").classList.add("week-view");renderCalendarGrid()};
 function renderCalendarGrid(){
-  const root=$("#calDays");
-  if(!root)return;
-  // 2026年12月: Dec 1 is Tuesday (列 index 1 in Mon-Sun)
-  const startOffset=1;
-  const totalDays=31;
-  let html="";
-  for(let i=0;i<startOffset;i++) html+=`<div class="cal-day other">${30-startOffset+1+i}</div>`;
-  for(let d=1;d<=totalDays;d++){
-    html+=`<div class="cal-day ${d===24?"today":""}" onclick="selectCalDay(${d})">${d}</div>`;
-  }
-  root.innerHTML=html;
+ const root=$("#calDays");if(!root)return;
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),today=new Date();today.setHours(0,0,0,0);
+ $("#calMonthLabel").textContent=y+"年"+(m+1)+"月";
+ const week=$("#calendarWeekBtn").classList.contains("active");let start,total;
+ if(week){start=new Date(calendarSelected);start.setDate(start.getDate()-((start.getDay()+6)%7));total=7}
+ else{const offset=(new Date(y,m,1).getDay()+6)%7;start=new Date(y,m,1-offset);total=Math.ceil((offset+new Date(y,m+1,0).getDate())/7)*7}
+ let html="";
+ for(let i=0;i<total;i++){const date=new Date(start);date.setDate(start.getDate()+i);const key=localDateKey(date);const classes=["cal-day"];if(key===localDateKey(today))classes.push("today");if(!week&&date.getMonth()!==m)classes.push("other");if(key===localDateKey(calendarSelected))classes.push("selected");html+='<div class="'+classes.join(" ")+'" data-date="'+key+'">'+date.getDate()+"</div>"}
+ root.innerHTML=html;
+ root.querySelectorAll("[data-date]").forEach(el=>el.onclick=()=>selectCalDay(el.dataset.date));
 }
-function selectCalDay(d){
-  toast("已选择 12月"+d+"日");
-}
-
+function selectCalDay(key){calendarSelected=dateFromKey(key);calendarCursor=new Date(calendarSelected.getFullYear(),calendarSelected.getMonth(),1);renderCalendarGrid();toast("已选择 "+calendarSelected.getFullYear()+"年"+(calendarSelected.getMonth()+1)+"月"+calendarSelected.getDate()+"日")}
 // Stickers
 function renderStickers(){
   const g=$("#stickerGrid");g.innerHTML="";
