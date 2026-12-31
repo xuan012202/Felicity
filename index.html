@@ -1529,6 +1529,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
         <button class="composer-send" id="speakBtn" aria-label="发送">
           <svg viewBox="0 0 24 24"><path d="m21 3-9.5 9.5"/><path d="M21 3 14.5 21l-3-8.5L3 9.5z"/></svg>
         </button>
+        <button class="composer-send" id="companionReplyBtn" type="button" aria-label="让对方回复" title="让对方回复">↩</button>
       </div>
     </div>
 
@@ -1677,6 +1678,7 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
     <div class="set-row prob-row"><div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M6 4 18 20M18 4 6 20"/></svg></span>对方主动挂断电话概率</div><span class="set-val"><input id="callHangupRate" class="prob-input" type="number" min="0" max="100" value="10">%</span></div>
 
     <div class="prob-section-title">消息发送概率</div>
+    <div class="set-row prob-row"><div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M4 8h16v9H4zM8 8V5h8v3M8 13h8"/></svg></span>对方打电话不接概率</div><span class="set-val"><input id="callMissRate" class="prob-input" type="number" min="0" max="100" value="10">%</span></div>
     <div class="set-row prob-row"><div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="9" r="1"/><circle cx="15.5" cy="9" r="1"/><path d="M8 14c2.5 3 5.5 3 8 0"/></svg></span>发送表情包概率</div><span class="set-val"><input id="stickerRate" class="prob-input" type="number" min="0" max="100" value="15">%</span></div>
     <div class="set-row prob-row"><div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M4 12c0-5 3-8 8-8s8 3 8 8-3 8-8 8-8-3-8-8Z"/><path d="M8 10h.01M16 10h.01M8 14c2 2 6 2 8 0"/></svg></span>发送颜文字概率</div><span class="set-val"><input id="kaomojiRate" class="prob-input" type="number" min="0" max="100" value="20">%</span></div>
     <div class="set-row prob-row"><div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>颜文字与字卡混合输入概率</div><span class="set-val"><input id="mixedRate" class="prob-input" type="number" min="0" max="100" value="15">%</span></div>
@@ -1919,11 +1921,6 @@ html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!import
     <div class="head-right">
       <label class="icon-btn" style="cursor:pointer">＋<input id="albumFiles" type="file" accept="image/*" multiple hidden></label>
     </div>
-  </div>
-  <div class="album-tabs">
-    <span class="album-tab active">全部</span>
-    <span class="album-tab">照片</span>
-    <span class="album-tab">视频</span>
   </div>
   <div class="card stack" style="margin:8px 0">
     <label class="glass-upload">导入相册 JSON<input id="importAlbumJson" type="file" accept=".json,application/json"></label>
@@ -2480,32 +2477,28 @@ function sendMediaFollowups(){
   const next=()=>{if(sent>=lines)return;const wait=1800+Math.random()*8500;setTimeout(()=>{typeReply(pickReply());sent++;next()},wait)};
   next();
 }
-function speak(){
-  const v=$("#sayInput").value.trim();
-  if(!v)return;
-  $("#sayInput").value="";
-  $("#emojiPicker").classList.remove("open");
-  const quote=pendingReplyMessage||"";
-  pendingReplyMessage=null;$("#replyQuotePreview")?.remove();
-  addMessage(v,"me",quote);
+let pendingCompanionMessages=[];
+function replyToPendingMessages(){
+  if(!pendingCompanionMessages.length)return toast("还没有等待回复的消息");
+  const queued=pendingCompanionMessages.splice(0);
   const s=data.settings;
-  if(s.ghost&&Math.random()*100<Number(s.ghostRate))return;
+  if(s.ghost&&Math.random()*100<Number(s.ghostRate)){toast("对方暂时没有回复");return;}
   const replyMin=Math.max(0,Number(s.replyDelayMinMinutes??s.replyDelayMinutes??s.delay)||0);
   const replyMax=Math.max(replyMin,Number(s.replyDelayMaxMinutes??s.replyDelayMinutes??s.delay)||replyMin);
   const delay=(replyMin+Math.random()*(replyMax-replyMin))*1000;
+  toast("对方正在回复");
   setTimeout(()=>{
-    const count=1+Math.floor(Math.random()*2);
-    const chosen=[];
+    const source=queued.map(id=>data.messages.find(m=>m.id===id)).filter(Boolean);
+    const count=1+Math.floor(Math.random()*2),chosen=[];
     for(let i=0;i<count;i++)chosen.push(pickReply());
     const text=chosen.join(s.multi?[" / "," · "," 〜 "][Math.floor(Math.random()*3)]:"\n");
-    let quote="";
-    if(s.quote){
-      const recent=data.messages.filter(m=>m.from==="me").slice(-10);
-      if(recent.length&&Math.random()<.42)quote=recent[Math.floor(Math.random()*recent.length)].text;
-    }
+    const latest=source[source.length-1];
+    const quote=s.quote&&latest&&Math.random()<.42?latest.text:"";
     const roll=Math.random()*100;
     if(data.stickers.length&&roll<Number(s.stickerRate??15)){
-      const st=data.stickers[Math.floor(Math.random()*data.stickers.length)];data.messages.push({id:crypto.randomUUID(),text:"",from:"them",quote,stickerUrl:st.data||st.url,time:Date.now()});save();renderMessages();sendMediaFollowups();return;
+      const st=data.stickers[Math.floor(Math.random()*data.stickers.length)];
+      data.messages.push({id:crypto.randomUUID(),text:"",from:"them",quote,stickerUrl:st.data||st.url,time:Date.now()});
+      save();renderMessages();sendMediaFollowups();return;
     }
     const faceGroup=data.groups.find(g=>String(g.name||"").includes("颜文字"));
     const faces=faceGroup?.replies||[];
@@ -2514,12 +2507,26 @@ function speak(){
     if(faces.length&&Math.random()*100<Number(s.kaomojiRate??20)){typeReply(face,quote);return;}
     if(data.album?.length&&Math.random()*100<Number(s.imageRate??8)){
       const photo=data.album[Math.floor(Math.random()*data.album.length)];
-      data.messages.push({id:crypto.randomUUID(),text:"",from:"them",quote,imageUrl:photo.data||photo.url,time:Date.now()});save();renderMessages();sendMediaFollowups();return;
+      data.messages.push({id:crypto.randomUUID(),text:"",from:"them",quote,imageUrl:photo.data||photo.url,time:Date.now()});
+      save();renderMessages();sendMediaFollowups();return;
     }
     typeReply(text,quote);
   },delay);
 }
+function speak(){
+  const v=$("#sayInput").value.trim();
+  if(!v)return;
+  $("#sayInput").value="";
+  $("#emojiPicker").classList.remove("open");
+  const quote=pendingReplyMessage||"";
+  pendingReplyMessage=null;$("#replyQuotePreview")?.remove();
+  const message={id:crypto.randomUUID(),text:v,from:"me",quote,time:Date.now()};
+  data.messages.push(message);
+  pendingCompanionMessages.push(message.id);
+  save();renderMessages();
+}
 $("#speakBtn").onclick=speak;
+$("#companionReplyBtn").onclick=replyToPendingMessages;
 $("#chatSettingsBtn").onclick=()=>openView("settings");
 let activeEmojiTab="stickers";
 function setEmojiTab(tab){activeEmojiTab=tab;$$('[data-emoji-tab]').forEach(b=>b.classList.toggle('active',b.dataset.emojiTab===tab));$('#emojiStickerGrid').style.display=tab==='stickers'?'grid':'none';$('#emojiPickerGrid').style.display=tab==='faces'?'grid':'none';}
@@ -2681,6 +2688,8 @@ function saveCallAnswerRange(){let min=Math.max(0,Number($("#callAnswerMinMinute
 $("#callAnswerMinMinutes").onchange=saveCallAnswerRange;$("#callAnswerMaxMinutes").onchange=saveCallAnswerRange;
 $("#callHangupRate").value=data.settings.callHangupRate??10;
 $("#callHangupRate").onchange=e=>{data.settings.callHangupRate=Math.max(0,Math.min(100,Number(e.target.value)||0));e.target.value=data.settings.callHangupRate;save()};
+$("#callMissRate").value=data.settings.callMissRate??10;
+$("#callMissRate").onchange=e=>{data.settings.callMissRate=Math.max(0,Math.min(100,Number(e.target.value)||0));e.target.value=data.settings.callMissRate;save()};
 for(const [id,key,def] of [["kaomojiRate","kaomojiRate",20],["mixedRate","mixedRate",15],["imageRate","imageRate",8]]){$("#"+id).value=data.settings[key]??def;$("#"+id).onchange=e=>{data.settings[key]=Math.max(0,Math.min(100,Number(e.target.value)||0));e.target.value=data.settings[key];save()}}
 $("#activeInterval").value=data.settings.activeInterval??60;
 $("#momentIntervalHours").value=Number((data.settings.momentInterval??180)/60).toFixed(1).replace(/\.0$/,'');
@@ -2717,7 +2726,9 @@ function applyProfileVisuals(){
   if($("#callBackgroundUrl"))$("#callBackgroundUrl").value=data.callBackground||"";
   if(data.callBackground&&$(".call-card"))$(".call-card").style.backgroundImage=`linear-gradient(#08080b88,#08080b88),url("${data.callBackground}")`;
   if($(".call-card"))$(".call-card").style.backgroundSize="cover";
-
+  if(typeof renderMessages==="function")renderMessages();
+  if(typeof renderMoments==="function")renderMoments();
+  if(typeof syncTogetherAvatars==="function")syncTogetherAvatars();
 }
 function bindImageFile(inputId,apply){const el=$("#"+inputId);if(!el)return;el.onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{apply(r.result);save();applyProfileVisuals()};r.readAsDataURL(f)}}
 $("#nameSet").onchange=e=>{data.profile.name=e.target.value.trim()||"对方";save();applyProfileVisuals();renderMessages();syncTogetherAvatars();renderPlaylistList();const waitingLabel=$("#musicWaitingLabel");if(waitingLabel)waitingLabel.textContent=`${companionName()} 正在等你播放音乐`;if(togetherSessionActive)$("#musicSessionStatus").textContent=`一起听歌 · 你和 ${companionName()}`};
@@ -3009,7 +3020,7 @@ function renderMoments(){
  root.innerHTML=list.map((x,ri)=>{
   const i=data.moments.length-1-ri,own=x.from==="me";
   return `<article class="card moment-card">
-   <div class="moment-head"><img class="moment-avatar" src="${svgFlower}" alt=""><div><div class="moment-name">${own?"我":esc(data.profile.name||"G")}</div><div class="moment-time">${esc(x.time||"刚刚")}</div></div><div style="margin-left:auto;display:flex;gap:6px"><button class="pill" data-edit-moment="${i}">编辑</button><button class="pill danger" data-delete-moment="${i}">删除</button></div></div>
+   <div class="moment-head"><img class="moment-avatar" src="${own?esc(data.profile.myAvatarImage||svgFlower):esc(data.profile.avatarImage||svgFlower)}" alt=""><div><div class="moment-name">${own?"我":esc(data.profile.name||"G")}</div><div class="moment-time">${esc(x.time||"刚刚")}</div></div><div style="margin-left:auto;display:flex;gap:6px"><button class="pill" data-edit-moment="${i}">编辑</button><button class="pill danger" data-delete-moment="${i}">删除</button></div></div>
    <p class="moment-text">${esc(x.text||"")}</p>${x.image?`<img class="moment-img" src="${esc(x.image)}" alt="">`:""}
    <div class="moment-foot"><span class="moment-comment-mark" aria-label="评论"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span>评论</span></span></div>
    ${(x.commentsList||[]).map(c=>`<div class="diary-response"><b>${c.from==="me"?"我":esc(data.profile.name||"G")}：</b>${esc(c.text)}</div>`).join("")}
@@ -3160,8 +3171,16 @@ function startCall(type="视频通话"){
   const answerMin=Math.max(0,Number(data.settings.callAnswerMinMinutes??data.settings.callAnswerMinutes??1)||0);
   const answerMax=Math.max(answerMin,Number(data.settings.callAnswerMaxMinutes??data.settings.callAnswerMinutes??answerMin)||answerMin);
   const answerDelay=(answerMin+Math.random()*(answerMax-answerMin))*60000;
+  const willMiss=Math.random()*100<Math.max(0,Math.min(100,Number(data.settings.callMissRate??10)||0));
   window.callAnswerTimer=setTimeout(()=>{
     if(!callActive)return;
+    if(willMiss){
+      $("#callState").textContent="对方未接听";
+      $("#callCenterStatus").textContent="未接听";
+      data.calls.unshift({time:Date.now(),status:"未接听",type});save();renderCalls();
+      window.callAnswerTimer=setTimeout(()=>endCall("对方未接听"),1800);
+      return;
+    }
     callStarted=Date.now();
     $("#callState").textContent=type+"中";
     $("#callCenterStatus").textContent=type+"中";
@@ -3190,7 +3209,7 @@ function restoreCall(){
   $("#callMiniWindow").classList.remove("show");
   openView("calls");
 }
-function endCall(){
+function endCall(finalState="通话已结束"){
   if(!callActive)return;
   callActive=false;
   clearInterval(callClock);
@@ -3199,7 +3218,7 @@ function endCall(){
   callClock=null;
   window.callAutoHangupTimer=null;
   window.callAnswerTimer=null;
-  $("#callState").textContent="通话已结束";
+  $("#callState").textContent=finalState;
   $("#callMiniWindow").classList.remove("show");
   // Replace the call screen directly instead of pushing it onto viewHistory.
   // This prevents Android/browser Back from reopening the finished call.
@@ -3208,7 +3227,7 @@ function endCall(){
   $("#home").style.display="none";
   $("#chat").classList.add("active");
   renderMessages();
-  toast("通话已结束");
+  toast(finalState);
 }
 $("#callBtn").onclick=()=>callActive?endCall():startCall(activeCallType);
 $("#callExpand").onclick=minimizeCall;
