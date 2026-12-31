@@ -2810,7 +2810,7 @@ function renderPolls(){
   }).join("")||'<div class="muted" style="padding:12px">还没有问卷</div>';
   $$(".poll-send").forEach(b=>b.onclick=()=>{
     const i=+b.dataset.poll,p=data.polls[i];if(!p)return;
-    addMessage("问卷："+p.question+"\\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\\n"),"me");
+    addMessage("问卷："+p.question+"\n"+p.options.map((o,j)=>(j+1)+". "+o).join("\n"),"me");
     toast("问卷已发送");
     setTimeout(()=>{
       const answers=p.multi?p.options.filter(()=>Math.random()<.5):[p.options[Math.floor(Math.random()*p.options.length)]];
@@ -3291,15 +3291,16 @@ async function loadNeteasePlaylistTracks(pl){
   try{
     const tracks=[],seen=new Set(),limit=100;
     let offset=0,total=Infinity;
-    while(offset<total){
+    while(true){
       const j=await ncmGet("/playlist/track/all",{id:pl.ncmId,limit,offset});
       const batch=j.songs||j.data?.songs||[];
-      const reported=Number(j.total??j.data?.total??j.playlist?.trackCount??pl.count);
-      if(Number.isFinite(reported)&&reported>=0)total=reported;
+      const reportedValue=j.total??j.data?.total??j.playlist?.trackCount??pl.count;
+      const reported=Number(reportedValue);
+      if(Number.isFinite(reported)&&reported>0)total=reported;
       if(!Array.isArray(batch)||!batch.length)break;
       for(const t of batch){if(t?.id&&!seen.has(String(t.id))){seen.add(String(t.id));tracks.push({id:t.id,name:t.name,artists:t.ar||t.artists||[],album:t.al||t.album||{},picUrl:(t.al||t.album||{}).picUrl||svgSky});}}
       offset+=batch.length;
-      if(batch.length<limit)break;
+      if(batch.length<limit||offset>=total)break;
       if(offset>200000)throw new Error("歌单歌曲数量异常");
     }
     pl.songs=tracks;pl.count=tracks.length;save();renderPlaylistList();
