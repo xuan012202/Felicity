@@ -3683,10 +3683,12 @@ function parseMusicLrc(raw){
   });
   return out.sort((a,b)=>a.time-b.time);
 }
-async function loadMusicLyrics(){
-  const id=currentMusic?.id,status=$("#musicLyricsStatus"),content=$("#musicLyricsContent");
+async function loadMusicLyrics(songId=currentMusic?.id){
+  const id=songId,status=$("#musicLyricsStatus"),content=$("#musicLyricsContent");
+  const requestId=++musicLyricsRequestId;
+  content.innerHTML="";content.scrollTop=0;delete content.dataset.activeLyric;
   if(!id){status.textContent="当前歌曲暂无网易云歌曲 ID";return}
-  status.textContent="正在获取歌词…";content.innerHTML="";
+  status.textContent="正在获取歌词…";
   try{
     let result=musicLyricsCache.get(String(id));
     if(!result){
@@ -3696,12 +3698,13 @@ async function loadMusicLyrics(){
       result={lines:parseMusicLrc(lyric),translations:parseMusicLrc(translated)};
       musicLyricsCache.set(String(id),result);
     }
+    if(requestId!==musicLyricsRequestId||String(currentMusic?.id||"")!==String(id))return;
     if(!result.lines.length){status.textContent="暂无歌词";return}
     status.textContent="";
     const translationAt=time=>{let found=null;for(const line of result.translations){if(line.time<=time+.25)found=line;else break}return found?.text||""};
     content.innerHTML=result.lines.map(line=>'<div class="music-lyric-row"><div class="music-lyrics-line" data-time="'+line.time+'">'+esc(line.text)+'</div>'+(translationAt(line.time)?'<div class="music-lyrics-translation">'+esc(translationAt(line.time))+'</div>':'')+'</div>').join("");
     syncActiveMusicLyric(musicAudio.currentTime||0,true);
-  }catch(e){status.textContent="歌词获取失败，请检查网易云 API 是否支持 /lyric 接口"}
+  }catch(e){if(requestId===musicLyricsRequestId&&String(currentMusic?.id||"")===String(id))status.textContent="歌词获取失败，请检查网易云 API 是否支持 /lyric 接口"}
 }
 function syncActiveMusicLyric(time,force=false){
   const content=$("#musicLyricsContent"),panel=$("#musicLyricsPanel");
@@ -4025,6 +4028,8 @@ $("#searchMusic").onclick=async()=>{
 async function playMusic(song,options={}){
   if(!song){toast("没有可播放的歌曲");return}
   currentMusic=song;renderCurrentMusic();openVinyl();
+  musicAudio.pause();musicAudio.currentTime=0;
+  loadMusicLyrics(song.id);
   if(!musicCoverOf(song)){resolveMusicCover(song).then(cover=>{if(currentMusic===song){const img=$("#musicCover .vinyl-center-art img");if(img)img.src=cover;const thumb=$("#musicThumb img");if(thumb)thumb.src=cover;const banner=$("#musicBannerCover");if(banner)banner.src=cover;const mini=$("#miniCover");if(mini)mini.src=cover;syncMusicWidget()}})}
   const id=song.id;
   if(!id){musicPlaying=false;syncMusicWidget();$("#musicCover").classList.remove("spinning");toast("当前歌曲缺少网易云歌曲 ID，无法获取播放地址");return}
