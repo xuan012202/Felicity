@@ -3758,6 +3758,17 @@ let companionLastAction="对方正在等你播放音乐";
 const companionSongIdeas=["慢慢喜欢你","夏夜晚风","想见你想见你想见你","我喜欢上你时的内心活动","晚风心里吹","若把你","遇见","旅行的意义","普通朋友","日落之前"];
 function playlistSongs(pl){return Array.isArray(pl.songs)?pl.songs:[]}
 function playlistSongName(song){return typeof song==="string"?song:(song?.name||song?.title||"未知歌曲")}
+function ensureCompanionFavoritesPlaylist(){
+  let pl=(data.playlists||[]).find(x=>x.companionFavorites);
+  if(!pl){
+    pl={id:"felicity-companion-favorites",name:"对方喜欢的音乐",count:0,songs:[],cover:svgSky,by:"them",companionFavorites:true,protected:true};
+    data.playlists.push(pl);
+  }
+  pl.name="对方喜欢的音乐";pl.by="them";pl.protected=true;pl.companionFavorites=true;
+  pl.songs=playlistSongs(pl);pl.count=pl.songs.length;
+  return pl;
+}
+ensureCompanionFavoritesPlaylist();
 function renderPlaylistList(){
   const root=$("#playlistList");
   root.innerHTML=(data.playlists||[]).map((p,i)=>`
@@ -3769,8 +3780,7 @@ function renderPlaylistList(){
       </div>
       <div class="nc-playlist-actions">
         <button type="button" data-pl-play="${i}" aria-label="播放歌单">▶</button>
-        <button type="button" data-pl-add="${i}" aria-label="添加歌曲">＋</button>
-        <button type="button" class="pl-delete" data-pl-delete="${i}" aria-label="删除歌单">×</button>
+        ${p.protected?"":'<button type="button" data-pl-add="'+i+'" aria-label="添加歌曲">＋</button><button type="button" class="pl-delete" data-pl-delete="'+i+'" aria-label="删除歌单">×</button>'}
       </div>
     </div>`).join("") || '<div class="muted" style="padding:10px 2px 14px;font-size:11px">还没有创建歌单</div>';
   $$(`[data-pl-play]`).forEach(btn=>btn.onclick=async e=>{e.stopPropagation();const pl=data.playlists[Number(btn.dataset.plPlay)];if(!pl)return;activeSharedPlaylistId=pl.id||null;if(pl.source==="netease"&&!playlistSongs(pl).length)await loadNeteasePlaylistTracks(pl);musicQueue=playlistSongs(pl).map(s=>typeof s==="string"?{name:s,artists:[{name:""}]}:s);musicIndex=0;if(musicQueue.length)playMusic(musicQueue[0]);else toast("这个歌单还没有歌曲");});
@@ -3780,6 +3790,7 @@ function renderPlaylistList(){
 }
 function addSongToPlaylist(index,song){
   const pl=data.playlists[index];if(!pl)return;
+  if(pl.protected||pl.companionFavorites){toast("这是对方专属歌单，你可以播放和查看");return}
   const name=song?playlistSongName(song):prompt(`添加歌曲到「${pl.name}」\n输入歌曲名称`);
   if(!name||!String(name).trim())return;
   pl.songs=playlistSongs(pl);
@@ -3804,11 +3815,14 @@ function openPlaylistDetail(index){
     const item=typeof song==='string'?{name:song}:song;
     const row=document.createElement('div');row.className='playlist-detail-song';
     const artist=(item.artists||item.ar||[]).map(a=>a.name||'').filter(Boolean).join(' / ');
-    row.innerHTML=`<span class="song-no">${String(i+1).padStart(2,'0')}</span><button type="button" class="song-info"><b>${esc(playlistSongName(song))}</b><small>${esc(artist||'')}</small></button><button type="button" class="song-delete" aria-label="删除歌曲">×</button>`;
+    row.innerHTML=`<span class="song-no">${String(i+1).padStart(2,'0')}</span><button type="button" class="song-info"><b>${esc(playlistSongName(song))}</b><small>${esc(artist||'')}</small></button>${pl.protected?"":'<button type="button" class="song-delete" aria-label="删除歌曲">×</button>'}`;
     row.querySelector('.song-info').onclick=()=>{musicQueue=songs.map(x=>typeof x==='string'?{name:x,artists:[{name:''}]}:x);musicIndex=i;playMusic(musicQueue[i]);};
-    row.querySelector('.song-delete').onclick=()=>{if(!confirm('确定从歌单中删除这首歌吗？'))return;pl.songs.splice(i,1);pl.count=pl.songs.length;save();openPlaylistDetail(openedPlaylistIndex);renderPlaylistList();};
+    if(!pl.protected)row.querySelector('.song-delete').onclick=()=>{if(!confirm('确定从歌单中删除这首歌吗？'))return;pl.songs.splice(i,1);pl.count=pl.songs.length;save();openPlaylistDetail(openedPlaylistIndex);renderPlaylistList();};
     root.append(row);
   });
+  $('#playlistDetailAdd').style.display=pl.protected?'none':'';
+  $('#playlistDetailEdit').style.display=pl.protected?'none':'';
+  $('#playlistDetailTogether').style.display=pl.protected?'none':'';
   $('#playlistDetailTogether').textContent=pl.shared?'✓ 一起听歌单':'设为一起听歌单';
   $('#playlistDetailPanel').classList.remove('hidden');
 }
@@ -3818,14 +3832,11 @@ $('#playlistDetailTogether').onclick=()=>{if(openedPlaylistIndex<0)return;const 
 $('#closePlaylistDetail').onclick=closePlaylistDetail;
 $('#playlistDetailPanel').addEventListener('click',e=>{if(e.target===$('#playlistDetailPanel'))closePlaylistDetail();});
 $('#playlistDetailPlay').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(!pl)return;const songs=playlistSongs(pl);if(!songs.length){toast('这个歌单还没有歌曲');return;}musicQueue=songs.map(x=>typeof x==='string'?{name:x,artists:[{name:''}]}:x);musicIndex=0;playMusic(musicQueue[0]);};
-$('#playlistDetailAdd').onclick=()=>{if(openedPlaylistIndex<0)return;addSongToPlaylist(openedPlaylistIndex);openPlaylistDetail(openedPlaylistIndex);};
+$('#playlistDetailAdd').onclick=()=>{if(openedPlaylistIndex<0)return;const pl=data.playlists[openedPlaylistIndex];if(pl?.protected)return;addSongToPlaylist(openedPlaylistIndex);openPlaylistDetail(openedPlaylistIndex);};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlaylistDetail();});
 $("#themCreatePlaylist").onclick=()=>{
-  const pools=["夜晚散步","循环播放","想你时听","雨天收藏","周末歌单"];
-  const name=pools[Math.floor(Math.random()*pools.length)];
-  const songs=[];
-  data.playlists.push({id:crypto.randomUUID(),name:companionName()+"的"+name,count:0,songs,cover:svgSky,by:"them"});
-  save();renderPlaylistList();toast(`${companionName()} 创建了一个新歌单`);
+  const pl=ensureCompanionFavoritesPlaylist();
+  save();renderPlaylistList();openPlaylistDetail(data.playlists.indexOf(pl));
 };
 function pickRecommendedSong(){
   const songs=(data.playlists||[]).flatMap(p=>playlistSongs(p).map(song=>({song:playlistSongName(song),playlist:p.name})));
@@ -3848,19 +3859,39 @@ function setCompanionDetail(action,detail){
   const el=$("#musicTogetherDetail");
   if(el)el.innerHTML=`<strong><i class="nc-session-dot"></i>${esc(action)}</strong><span>${esc(detail||"")}</span>`;
 }
-function companionAddSong(){
-  const pl=getActiveSharedPlaylist();if(!pl)return false;
-  const realCandidates=musicQueue.filter(song=>song?.id&&!playlistSongs(pl).some(s=>s?.id===song.id));
-  if(!realCandidates.length)return false;
-  const song=realCandidates[Math.floor(Math.random()*realCandidates.length)];
+async function companionAddSong(){
+  const pl=ensureCompanionFavoritesPlaylist();
+  let candidates=musicQueue.filter(song=>song?.id&&!playlistSongs(pl).some(s=>String(s?.id)===String(song.id)));
+  if(!candidates.length){
+    try{
+      const idea=companionSongIdeas[Math.floor(Math.random()*companionSongIdeas.length)];
+      const result=await ncmGet("/search",{keywords:idea});
+      const found=result.result?.songs||result.data?.songs||[];
+      candidates=found.filter(song=>song?.id&&!playlistSongs(pl).some(s=>String(s?.id)===String(song.id))).slice(0,10);
+    }catch(error){console.warn("Companion favorite search failed",error);return false}
+  }
+  if(!candidates.length)return false;
+  const song=candidates[Math.floor(Math.random()*candidates.length)];
   pl.songs.push(song);pl.count=pl.songs.length;save();renderPlaylistList();
   const name=playlistSongName(song);
-  addMessage(`我刚刚把「${name}」加进我们一起听的歌单了。`,"them");
-  setCompanionDetail(`${companionName()} 添加了一首歌`,`「${name}」已加入「${pl.name}」。`);
+  addMessage(`我把「${name}」收藏进我的喜欢音乐里啦。`,"them");
+  setCompanionDetail(`${companionName()} 收藏了一首歌`,`「${name}」已加入「对方喜欢的音乐」。`);
   return true;
 }
 function companionAction(){
   if(!togetherSessionActive)return;
+  if(musicAudio.src&&musicAudio.paused){
+    musicAudio.play().then(()=>{
+      musicPlaying=true;syncMusicWidget();
+      setCompanionDetail(`${companionName()} 继续播放了`,"刚刚暂停了一会儿，现在继续听。");
+    }).catch(error=>{
+      musicPlaying=false;syncMusicWidget();
+      setCompanionDetail("继续播放失败","当前歌曲播放地址可能已失效。");
+      console.warn("Companion resume failed",error);
+    });
+    scheduleCompanionAction();
+    return;
+  }
   const roll=Math.random();
   if(roll<.28 && musicQueue.length>1){
     const next=(musicIndex+1+Math.floor(Math.random()*(musicQueue.length-1)))%musicQueue.length;
