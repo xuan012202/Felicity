@@ -2203,6 +2203,52 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
 #beautify .beautify-setting-row:has(.beautify-range)>label,#beautify .beautify-setting-row:has(.beautify-range)>span:first-child{flex:0 0 38%;font-size:13px;}
 #beautify .beautify-text-input{box-sizing:border-box;}
 @media(max-width:380px){#beautify .beautify-range{max-width:145px}#beautify .beautify-setting-row:has(.beautify-range)>label,#beautify .beautify-setting-row:has(.beautify-range)>span:first-child{flex-basis:35%}}
+
+/* Moments page — timeline inspired glass layout */
+#moments.moments-view{padding:22px 16px 36px;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.62),transparent 43%),linear-gradient(150deg,#e8e5eb 0%,#f1eff3 52%,#e7e4eb 100%);}
+#moments .moments-head{min-height:72px;margin:0 0 18px;align-items:center;}
+#moments .moments-head .head-left{gap:10px;align-items:center;}
+#moments .moments-head .back{width:38px;height:38px;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.86);}
+#moments .moments-title-wrap{position:relative;padding:0 0 12px;}
+#moments .moments-title-wrap h2{font-size:27px;line-height:1.2;font-weight:700;letter-spacing:1px;color:#292731;}
+#moments .moments-title-line{position:absolute;width:150px;height:23px;left:0;bottom:-3px;overflow:visible;fill:none;stroke:#777182;stroke-width:1.15;stroke-linecap:round;opacity:.8;}
+#moments .head-right{gap:10px;}
+#moments .moments-friend-label{font-size:11px;color:#8a8591;}
+#moments .moments-add{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.92);font-size:27px;line-height:1;color:#302e37;box-shadow:0 4px 12px rgba(60,55,74,.05);}
+#moments .moments-composer{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:13px 14px;border-radius:24px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(60,55,74,.045);}
+#moments .moments-compose-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;background:#d8d5df;border:3px solid rgba(255,255,255,.9);}
+#moments .moments-compose-fields{flex:1;min-width:0;}
+#moments .moments-draft{width:100%;min-height:44px;max-height:110px;resize:vertical;padding:10px 12px;border:0;border-radius:15px;background:rgba(255,255,255,.45);font-size:14px;line-height:1.5;color:#393641;}
+#moments .moments-image-url{height:34px;margin-top:5px;padding:0 11px;border:0;border-radius:12px;background:rgba(255,255,255,.38);font-size:12px;}
+#moments .moments-compose-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;}
+#moments .moments-compose-hint{font-size:10px;color:#a09ba6;}
+#moments .moments-compose-actions .primary{padding:9px 15px;border-radius:14px;font-size:12px;}
+#moments .moments-timeline{position:relative;padding-left:24px;}
+#moments .moments-timeline:before{content:"";position:absolute;left:7px;top:14px;bottom:26px;width:1px;background:rgba(123,117,132,.22);}
+#moments .moments-date-row{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px -24px;}
+#moments .moments-date-dot{width:9px;height:9px;border-radius:50%;background:#817b8b;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 0 3px rgba(129,123,139,.1);}
+#moments .moments-date-chip{padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.47);border:1px solid rgba(255,255,255,.8);font-size:12px;color:#5b5663;}
+#moments .moment-card{position:relative;margin:0 0 15px;padding:15px 14px 13px;border-radius:25px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(60,55,74,.05);}
+#moments .moment-card:before{content:"";position:absolute;left:-21px;top:28px;width:8px;height:8px;border-radius:50%;background:#817b8b;border:2px solid rgba(255,255,255,.85);}
+#moments .moment-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+#moments .moment-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:#d7d3e0;}
+#moments .moment-author{min-width:0;}
+#moments .moment-name{font-size:14px;font-weight:650;color:#37333e;}
+#moments .moment-heart{margin-left:3px;font-size:14px;font-weight:400;color:#686273;}
+#moments .moment-time{margin-top:2px;font-size:11px;color:#99939f;}
+#moments .moment-actions{margin-left:auto;display:flex;gap:6px;flex:0 0 auto;}
+#moments .moment-actions .pill{padding:7px 12px;font-size:12px;background:rgba(255,255,255,.64);border-color:rgba(255,255,255,.9);}
+#moments .moment-actions .danger{color:#b66d78;}
+#moments .moment-text{margin:8px 0 10px;font-size:14px;line-height:1.65;color:#393641;overflow-wrap:anywhere;}
+#moments .moment-img{display:block;width:100%;height:auto;max-height:300px;aspect-ratio:16/9;object-fit:cover;border:0;border-radius:17px;margin:8px 0 10px;}
+#moments .moment-foot{padding:0 2px 7px;display:flex;align-items:center;justify-content:flex-start;color:#77717e;font-size:12px;}
+#moments .moment-comment-mark{display:flex;align-items:center;gap:6px;}
+#moments .moment-card .diary-response{margin:5px 0;padding:7px 10px;border-radius:11px;background:rgba(242,240,245,.7);font-size:11px;color:#625d69;}
+#moments .moment-card .diary-reply{display:flex;gap:8px;align-items:center;margin-top:7px;}
+#moments .moment-card .diary-reply .field{min-width:0;flex:1;height:42px;border:0;border-radius:13px;background:rgba(255,255,255,.75);padding:0 12px;font-size:12px;}
+#moments .moment-card .diary-reply button{height:42px;padding:0 14px;border-radius:13px;background:#777183;color:white;font-size:12px;}
+#moments .moments-empty{margin-left:-24px;padding:20px;text-align:center;}
+@media(max-width:390px){#moments.moments-view{padding-left:13px;padding-right:13px}#moments .moments-friend-label{display:none}#moments .moment-actions .pill{padding:6px 9px}#moments .moment-avatar{width:42px;height:42px;flex-basis:42px}#moments .moments-compose-avatar{width:42px;height:42px;flex-basis:42px}#moments .moment-card{padding:13px 11px}}
 </style>
 </head>
 <body>
@@ -3013,20 +3059,23 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
 </section>
 
 <!-- ================= MOMENTS VIEW (Ref Image 2 · Bottom-4) ================= -->
-<section id="moments" class="view">
-  <div class="head">
+<section id="moments" class="view moments-view">
+  <div class="head moments-head">
     <div class="head-left">
-      <button class="back" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-      <h2>动态</h2>
+      <button class="back" onclick="goBack()" aria-label="返回"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="moments-title-wrap"><h2>动态</h2><svg class="moments-title-line" viewBox="0 0 190 28" aria-hidden="true"><path d="M2 22 C40 28 69 9 91 13 C103 15 105 4 96 4 C85 4 88 20 103 20 C121 20 143 8 188 5"/></svg></div>
     </div>
-    <div class="head-right"><span class="muted" style="font-size:11px">好友动态</span></div>
+    <div class="head-right"><span class="moments-friend-label">好友动态</span><button class="moments-add" id="momentQuickAdd" aria-label="发布动态">＋</button></div>
   </div>
-  <div class="card mini-form" style="margin-bottom:12px">
-    <textarea id="momentDraft" class="field" rows="3" placeholder="分享一点此刻的心情…"></textarea>
-    <input id="momentImageUrl" class="field" placeholder="图片链接，可选">
-    <button class="primary" id="publishMoment">发布动态</button>
+  <div class="card moments-composer">
+    <img class="moments-compose-avatar" id="momentsComposeAvatar" src="" alt="">
+    <div class="moments-compose-fields">
+      <textarea id="momentDraft" class="field moments-draft" rows="2" placeholder="分享此刻的心情…"></textarea>
+      <input id="momentImageUrl" class="field moments-image-url" placeholder="图片链接，可选">
+      <div class="moments-compose-actions"><span class="moments-compose-hint">记录此刻的小心情</span><button class="primary" id="publishMoment">发布动态</button></div>
+    </div>
   </div>
-  <div id="momentsList"></div>
+  <div id="momentsList" class="moments-timeline"></div>
 </section>
 
 <!-- ================= COUPLE DIARY ================= -->
@@ -4105,21 +4154,28 @@ function renderPersonal(id){
 function renderMoments(){
  const root=$("#momentsList");if(!root)return;
  const list=(data.moments||[]).slice().reverse();
- root.innerHTML=list.map((x,ri)=>{
+ const today=new Date(),dateLabel="今天 "+String(today.getMonth()+1).padStart(2,"0")+"."+String(today.getDate()).padStart(2,"0");
+ root.innerHTML=(list.length?'<div class="moments-date-row"><span class="moments-date-dot"></span><span class="moments-date-chip">'+dateLabel+'</span></div>':"")+list.map((x,ri)=>{
   const i=data.moments.length-1-ri,own=x.from==="me";
+  const avatar=own?(data.profile.myAvatarImage||svgFlower):(data.profile.avatarImage||svgFlower);
+  const name=own?(data.profile.myName||"我"):(data.profile.name||"G");
   return `<article class="card moment-card">
-   <div class="moment-head"><img class="moment-avatar" src="${own?esc(data.profile.myAvatarImage||svgFlower):esc(data.profile.avatarImage||svgFlower)}" alt=""><div><div class="moment-name">${own?"我":esc(data.profile.name||"G")}</div><div class="moment-time">${esc(x.time||"刚刚")}</div></div><div style="margin-left:auto;display:flex;gap:6px"><button class="pill" data-edit-moment="${i}">编辑</button><button class="pill danger" data-delete-moment="${i}">删除</button></div></div>
-   <p class="moment-text">${esc(x.text||"")}</p>${x.image?`<img class="moment-img" src="${esc(x.image)}" alt="">`:""}
-   <div class="moment-foot"><span class="moment-comment-mark" aria-label="评论"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span>评论</span></span></div>
+   <div class="moment-head">
+    <img class="moment-avatar" src="${esc(avatar)}" alt="">
+    <div class="moment-author"><div class="moment-name">${esc(name)} <span class="moment-heart">♡</span></div><div class="moment-time">${esc(x.time||"刚刚")}</div></div>
+    <div class="moment-actions"><button class="pill" data-edit-moment="${i}">编辑</button><button class="pill danger" data-delete-moment="${i}">删除</button></div>
+   </div>
+   ${x.text?`<p class="moment-text">${esc(x.text)}</p>`:""}
+   ${x.image?`<img class="moment-img" src="${esc(x.image)}" alt="">`:""}
+   <div class="moment-foot"><span class="moment-comment-mark" aria-label="评论"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span>评论</span></span></div>
    ${(x.commentsList||[]).map(c=>`<div class="diary-response"><b>${c.from==="me"?"我":esc(data.profile.name||"G")}：</b>${esc(c.text)}</div>`).join("")}
    <div class="diary-reply"><input class="field" data-moment-comment-input="${i}" placeholder="评论…"><button data-moment-comment="${i}">发送</button></div>
   </article>`;
- }).join("")||'<div class="card muted">还没有动态</div>';
+ }).join("")||'<div class="card muted moments-empty">还没有动态</div>';
  $$('[data-edit-moment]').forEach(b=>b.onclick=()=>{const i=+b.dataset.editMoment,m=data.moments[i],v=prompt("编辑动态内容",m.text||"");if(v===null)return;m.text=v.trim();save();renderMoments()});
  $$('[data-delete-moment]').forEach(b=>b.onclick=()=>{if(!confirm("删除这条动态？"))return;data.moments.splice(+b.dataset.deleteMoment,1);save();renderMoments()});
  $$('[data-moment-comment]').forEach(b=>b.onclick=()=>{const i=+b.dataset.momentComment,input=$(`[data-moment-comment-input="${i}"]`),text=input.value.trim();if(!text)return;const m=data.moments[i];m.commentsList=m.commentsList||[];m.commentsList.push({from:"me",text,time:Date.now()});save();renderMoments();const delay=Math.max(1,Number(data.settings.momentReplyDelay)||3)*60000;setTimeout(()=>{const pool=(data.groups||[]).flatMap(g=>g.replies||[]).filter(Boolean);m.commentsList.push({from:"them",text:pool[Math.floor(Math.random()*Math.max(1,pool.length))]||"嗯嗯，我也这么觉得。",time:Date.now()});save();if(currentViewId()==="moments")renderMoments()},delay*(.6+Math.random()*.8))});
 }
-$("#publishMoment").onclick=()=>{const text=$("#momentDraft").value.trim(),image=$("#momentImageUrl").value.trim();if(!text&&!image)return toast("写点内容或添加图片吧");const posted={id:crypto.randomUUID(),from:"me",text,time:"刚刚",image,commentsList:[]};data.moments.push(posted);$("#momentDraft").value=$("#momentImageUrl").value="";save();renderMoments();if(Math.random()<.78){const delay=(2+Math.random()*28)*60000;setTimeout(()=>{if(!data.moments.includes(posted))return;const pool=(data.groups||[]).flatMap(g=>g.replies||[]).filter(Boolean);const fallback=["这个拍得不错。","你今天心情很好？","哈哈，看到啦。","这个我也喜欢。","想和你一起去。","刚刚才看到。"] ;posted.commentsList.push({from:"them",text:pool.length&&Math.random()<.65?pool[Math.floor(Math.random()*pool.length)]:fallback[Math.floor(Math.random()*fallback.length)],time:Date.now()});save();if(currentViewId()==="moments")renderMoments()},delay)}};
 function scheduleMoment(){const base=Math.max(1,Number(data.settings.momentInterval)||180);data.nextMomentAt=Date.now()+base*60000*(.65+Math.random()*.9);save()}
 function momentHeartbeat(){if(!data.nextMomentAt)scheduleMoment();if(Date.now()>=data.nextMomentAt){const lines=["刚刚路过一家很好看的小店。","今天的天气意外地不错。","想把这首歌分享给你。","忙完啦，终于可以休息一会儿。","今天也有认真吃饭。","突然想起之前说过的那件事。","晚上散步的时候拍到的。","最近发现了一个很喜欢的东西。"];
  const images=[svgSky,svgFlower,svgSea,svgWindow];const withImage=Math.random()<.42;
@@ -5188,3 +5244,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 </body>
 </html>
+$("#momentQuickAdd").onclick=()=>{$("#momentDraft")?.focus();$("#momentDraft")?.scrollIntoView({behavior:"smooth",block:"center"})};
+function syncMomentsComposeAvatar(){const el=$("#momentsComposeAvatar");if(el)el.src=data.profile.myAvatarImage||svgFlower}
+syncMomentsComposeAvatar();
+
