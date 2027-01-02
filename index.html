@@ -5593,12 +5593,13 @@ if(data.settings.lock&&data.settings.lockPass){
 function applyDesktopWallpaper(url){
   const phone=$(".phone");
   if(!phone)return;
-  phone.style.backgroundImage=url
-    ? `linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url("${url}")`
-    : "";
-  phone.style.backgroundSize="cover";
-  phone.style.backgroundPosition="center";
-  phone.style.backgroundRepeat="no-repeat";
+  if(url){
+    phone.style.setProperty("--desktop-wallpaper",`url("${url}")`);
+    phone.classList.add("has-desktop-wallpaper");
+  }else{
+    phone.style.removeProperty("--desktop-wallpaper");
+    phone.classList.remove("has-desktop-wallpaper");
+  }
 }
 $("#beautifyWallpaper").onchange=e=>{
   const file=e.target.files&&e.target.files[0];
@@ -5802,6 +5803,27 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 }
 @media(prefers-reduced-motion:reduce){
   .cover{animation:splash-exit 7.2s ease-in-out forwards!important}
+}
+</style>
+
+
+<style>
+/* Desktop wallpaper layer: keep image behind all home-screen content */
+.phone.has-desktop-wallpaper{
+  background-image:none!important;
+  background-color:#e9e9e7!important;
+  isolation:isolate;
+}
+.phone.has-desktop-wallpaper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),var(--desktop-wallpaper);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
 }
 </style>
 
