@@ -2651,6 +2651,41 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
 #moments .moment-img{max-height:320px;border-radius:17px}
 #moments .moment-foot{padding:2px 3px 8px}
 @media(max-width:390px){#moments.moments-view{padding-left:16px;padding-right:16px}#moments .moments-composer{padding:9px 11px}#moments .moments-compose-avatar{width:48px;height:48px;flex-basis:48px}#moments .moment-avatar{width:46px;height:46px;flex-basis:46px}#moments .moment-card{padding:14px 12px}}
+
+/* Final spacing and header cleanup */
+#moments .moments-title-wrap::after{content:none!important;display:none!important}
+#phone .phone-dashboard-head #phoneRefresh{display:none!important}
+#diary .diary-app-head #diaryCalendarBtn{display:none!important}
+#diary .diary-entry-head .diary-delete{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;min-width:48px;padding:7px 12px;
+  border:1px solid rgba(255,255,255,.72);border-radius:12px;
+  background:rgba(255,255,255,.42);color:#817c8b;
+  font-size:12px;line-height:1.35;white-space:nowrap;
+}
+#phone .phone-two-column{gap:12px;align-items:stretch}
+#phone .phone-ranking-card,#phone .phone-search-card{min-width:0}
+#phone .phone-ranking-card .phone-card-heading,
+#phone .phone-search-card .phone-card-heading{
+  display:flex;align-items:center;justify-content:flex-start;
+  gap:8px;line-height:1.45;overflow-wrap:anywhere;
+}
+#phone .phone-ranked-app{gap:8px;min-width:0}
+#phone .phone-ranked-main{min-width:0}
+#phone .phone-ranked-app small{flex:0 1 auto;white-space:normal;text-align:right;line-height:1.35}
+#phone .phone-search-item{gap:10px;min-width:0}
+#phone .phone-search-item b{min-width:0;line-height:1.5}
+#phone .phone-info-grid>div{min-width:0;grid-template-columns:20px minmax(0,1fr);gap:5px 7px}
+#phone .phone-info-grid small,#phone .phone-info-grid b{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+@media(max-width:390px){
+  #phone .phone-two-column{grid-template-columns:minmax(0,1fr);gap:12px}
+  #phone .phone-ranking-card,#phone .phone-search-card{padding:15px 14px}
+  #phone .phone-ranked-app{gap:10px}
+  #phone .phone-ranked-main b{font-size:12px}
+  #phone .phone-ranked-app small{font-size:10px;white-space:nowrap}
+  #phone .phone-search-item b{font-size:12px}
+  #phone .phone-info-grid>div{grid-template-columns:20px minmax(0,1fr);gap:5px 6px;padding:5px 6px}
+}
 </style>
 </head>
 <body>
