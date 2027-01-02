@@ -2109,7 +2109,70 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
   min-height:var(--chat-message-avatar-size,48px)!important;
   flex:0 0 var(--chat-message-avatar-size,48px)!important;
 }
-/* Compact, centered music status pill */
+
+/* Reference layout: full-width frosted music strip under the chat header */
+#chat .chat-music-glass{
+  display:flex!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 36px)!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:62px!important;
+  height:62px!important;
+  flex:0 0 62px!important;
+  margin:8px 18px 10px!important;
+  padding:0 22px!important;
+  gap:18px!important;
+  border-radius:36px!important;
+  background:rgba(255,255,255,.28)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  box-shadow:0 4px 18px rgba(40,35,53,.055),inset 0 1px 0 rgba(255,255,255,.58)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(125%)!important;
+  backdrop-filter:blur(22px) saturate(125%)!important;
+  color:#17151b!important;
+  text-align:left!important;
+  font-size:16px!important;
+  font-weight:500!important;
+}
+#chat .chat-music-glass>svg{
+  width:23px!important;height:23px!important;flex:0 0 23px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#chat .chat-music-glass .chat-music-title{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font-size:16px!important;
+}
+#chat .chat-music-glass .music-chevron{
+  width:19px!important;height:19px!important;flex:0 0 19px!important;
+  color:rgba(25,23,30,.65)!important;
+}
+#chat .chat-music-glass .music-equalizer{
+  width:22px!important;height:22px!important;flex:0 0 22px!important;
+  stroke-width:2.5!important;
+}
+#chat .chat-statusbar{
+  background:rgba(255,255,255,.025)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(120%)!important;
+  backdrop-filter:blur(16px) saturate(120%)!important;
+}
+#chat .chathead{
+  background:rgba(255,255,255,.025)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(125%)!important;
+  backdrop-filter:blur(18px) saturate(125%)!important;
+}
+@media(max-width:420px){
+  #chat .chat-music-glass{width:calc(100% - 34px)!important;margin-left:17px!important;margin-right:17px!important;padding:0 17px!important;gap:13px!important}
+  #chat .chat-music-glass .chat-music-title{font-size:14px!important}
+}
+
 #chat .chat-music-glass{
   display:flex!important;
   align-self:center!important;
@@ -2369,7 +2432,12 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
       </div>
     </div>
 
-    <button class="chat-music-glass" id="chatMusicBar" style="display:none" type="button" aria-label="打开一起听歌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>一起听歌</span><span class="chat-music-sub">与你分享此刻的音乐</span><svg class="music-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="chat-music-glass" id="chatMusicBar" style="display:none" type="button" aria-label="打开一起听歌">
+      <svg class="music-note-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <span class="chat-music-title">一起听歌 · 正在播放音乐</span>
+      <svg class="music-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      <svg class="music-equalizer" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V8M12 20V4M19 16V8"/></svg>
+    </button>
     <div class="msg-select-bar" id="msgSelectBar"><span id="msgSelectCount">已选择 0 条</span><div><button id="msgSelectAll">全选</button> <button id="msgSelectCancel">取消</button> <button id="msgSelectDelete">删除</button></div></div>
     <div class="messages" id="messages"></div>
 
@@ -3668,11 +3736,9 @@ function syncChatMusicBar(){
   bar.style.display=playing?"flex":"none";
   if(playing){
     const name=currentMusic?.name||"正在播放音乐";
-    const label=bar.querySelector("span");
-    const detail=bar.querySelector(".chat-music-sub");
-    if(label)label.textContent=name;
-    if(detail)detail.textContent="正在听歌 · 点击打开播放器";
-    bar.setAttribute("aria-label","正在播放："+name+"，打开一起听歌");
+    const label=bar.querySelector(".chat-music-title");
+    if(label)label.textContent="一起听歌 · "+name;
+    bar.setAttribute("aria-label","一起听歌，正在播放："+name+"，打开一起听歌");
   }
 }
 function syncMusicInviteTitle(){
