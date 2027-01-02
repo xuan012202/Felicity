@@ -2193,6 +2193,16 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
 #beautify .icon-setting-row{min-width:0;}
 #beautify .beautify-reset-icons{margin:13px 0 3px!important;}
 @media(max-width:380px){#beautify.view{padding-left:12px;padding-right:12px}#beautify .beautify-card-title{padding-left:15px}#beautify .beautify-card-body{margin-left:8px;margin-right:8px;padding-left:10px;padding-right:10px}#beautify .beautify-setting-row{font-size:13px;gap:8px}#beautify .beautify-select{min-width:102px;width:48%}}
+
+/* Slider controls for the beauty settings */
+#beautify .beautify-range{appearance:none;-webkit-appearance:none;flex:1;min-width:70px;max-width:190px;height:5px;margin:0 3px;border-radius:99px;background:linear-gradient(90deg,#292730 0%,#292730 var(--range-progress,50%),rgba(80,76,88,.18) var(--range-progress,50%),rgba(80,76,88,.18) 100%);outline:none;touch-action:pan-y;}
+#beautify .beautify-range::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#292730;border:2px solid rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.16);}
+#beautify .beautify-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#292730;border:2px solid rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.16);}
+#beautify .beautify-range-value{width:43px;text-align:right;flex:0 0 43px;color:#77727f;font-size:13px;font-variant-numeric:tabular-nums;}
+#beautify .beautify-setting-row:has(.beautify-range){gap:9px;}
+#beautify .beautify-setting-row:has(.beautify-range)>label,#beautify .beautify-setting-row:has(.beautify-range)>span:first-child{flex:0 0 38%;font-size:13px;}
+#beautify .beautify-text-input{box-sizing:border-box;}
+@media(max-width:380px){#beautify .beautify-range{max-width:145px}#beautify .beautify-setting-row:has(.beautify-range)>label,#beautify .beautify-setting-row:has(.beautify-range)>span:first-child{flex-basis:35%}}
 </style>
 </head>
 <body>
@@ -2350,13 +2360,13 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     <div class="beautify-card-body">
       <label class="beautify-setting-row" for="fontSize">
         <span>字体大小</span>
-        <span class="beautify-value"><input id="fontSize" class="beautify-number" type="number" min="12" max="24" step="1" value="16" inputmode="numeric"><em>px</em></span>
+        <span class="beautify-value"><input id="fontSize" class="beautify-range" type="range" min="12" max="24" step="1" value="16"><output id="fontSizeValue" class="beautify-range-value">16px</output><em>px</em></span>
       </label>
       <label class="beautify-setting-row beautify-setting-column" for="fontFamily">
         <span>字体样式</span>
-        <input id="fontFamily" class="beautify-text-input" placeholder="系统字体 / 输入字体名称">
+        <input id="fontFamily" class="beautify-text-input" placeholder="系统字体名称，例如 sans-serif"><input id="fontFamilyUrl" class="beautify-text-input" type="url" placeholder="字体文件 URL，支持 .woff2 / .woff / .ttf">
       </label>
-      <p class="beautify-help">填写设备已安装的字体名称，也可以使用 sans-serif、serif 或 monospace。</p>
+      <p class="beautify-help">可以填写设备字体名称，也可以粘贴字体文件 URL。在线字体建议使用 woff2 格式。</p>
     </div>
   </div>
 
@@ -2380,36 +2390,27 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
       </div>
       <div class="beautify-setting-row">
         <label for="avatarSizeSet">顶栏头像大小</label>
-        <span class="beautify-value"><input id="avatarSizeSet" class="beautify-number" type="number" min="16" max="80" step="1" value="34" inputmode="numeric"><em>px</em></span>
+        <span class="beautify-value"><input id="avatarSizeSet" class="beautify-range" type="range" min="16" max="80" step="1" value="34"><output id="avatarSizeSetValue" class="beautify-range-value">34px</output><em>px</em></span>
       </div>
       <div class="beautify-setting-row">
         <label for="messageAvatarSizeSet">聊天消息头像大小</label>
-        <span class="beautify-value"><input id="messageAvatarSizeSet" class="beautify-number" type="number" min="20" max="90" step="1" value="48" inputmode="numeric"><em>px</em></span>
+        <span class="beautify-value"><input id="messageAvatarSizeSet" class="beautify-range" type="range" min="20" max="90" step="1" value="48"><output id="messageAvatarSizeSetValue" class="beautify-range-value">48px</output><em>px</em></span>
       </div>
       <div class="beautify-setting-row">
         <label for="chatNameSizeSet">聊天昵称字体大小</label>
-        <span class="beautify-value"><input id="chatNameSizeSet" class="beautify-number" type="number" min="12" max="30" step="1" value="17" inputmode="numeric"><em>px</em></span>
-      </div>
-      <div class="beautify-subheading">聊天气泡</div>
-      <div class="beautify-setting-row">
-        <label for="bubbleThemColorSet">对方消息气泡</label>
-        <input id="bubbleThemColorSet" class="beautify-color" type="color" value="#ffffff">
-      </div>
-      <div class="beautify-setting-row">
-        <label for="bubbleMeColorSet">我的消息气泡</label>
-        <input id="bubbleMeColorSet" class="beautify-color" type="color" value="#ffffff">
+        <span class="beautify-value"><input id="chatNameSizeSet" class="beautify-range" type="range" min="12" max="30" step="1" value="17"><output id="chatNameSizeSetValue" class="beautify-range-value">17px</output><em>px</em></span>
       </div>
       <div class="beautify-setting-row">
         <label for="bubbleWidthSet">聊天气泡最大宽度</label>
-        <span class="beautify-value"><input id="bubbleWidthSet" class="beautify-number" type="number" min="120" max="340" step="5" value="270" inputmode="numeric"><em>px</em></span>
+        <span class="beautify-value"><input id="bubbleWidthSet" class="beautify-range" type="range" min="120" max="340" step="1" value="270"><output id="bubbleWidthSetValue" class="beautify-range-value">270px</output><em>px</em></span>
       </div>
       <div class="beautify-setting-row">
         <label for="bubbleHeightSet">聊天气泡最小高度</label>
-        <span class="beautify-value"><input id="bubbleHeightSet" class="beautify-number" type="number" min="0" max="120" step="2" value="0" inputmode="numeric"><em>px</em></span>
+        <span class="beautify-value"><input id="bubbleHeightSet" class="beautify-range" type="range" min="0" max="120" step="1" value="0"><output id="bubbleHeightSetValue" class="beautify-range-value">0px</output><em>px</em></span>
       </div>
       <div class="beautify-setting-row">
         <label for="bubbleFontSizeSet">气泡字体大小</label>
-        <span class="beautify-value"><input id="bubbleFontSizeSet" class="beautify-number" type="number" min="10" max="24" step="1" value="14" inputmode="numeric"><em>px</em></span>
+        <span class="beautify-value"><input id="bubbleFontSizeSet" class="beautify-range" type="range" min="10" max="24" step="1" value="14"><output id="bubbleFontSizeSetValue" class="beautify-range-value">14px</output><em>px</em></span>
       </div>
       <div class="beautify-subheading">高级气泡样式</div>
       <textarea id="bubbleCssSet" class="field beautify-css-input" rows="4" placeholder="例如：border-radius: 18px;"></textarea>
@@ -3695,10 +3696,12 @@ $("#stickerRate").onchange=e=>{data.settings.stickerRate=Math.max(0,Math.min(100
 $("#quoteRate").value=data.settings.quoteRate??30;
 $("#quoteRate").onchange=e=>{data.settings.quoteRate=Number(e.target.value)||0;save()};
 $("#fontSize").value=data.settings.fontSize??16;
-$("#fontSize").onchange=e=>{data.settings.fontSize=Number(e.target.value)||16;applyGlobalFont();save()};
-$("#bubbleWidthSet").onchange=e=>{data.settings.bubbleWidth=Number(e.target.value)||270;applyBubbleGeometry();save()};
-$("#bubbleHeightSet").onchange=e=>{data.settings.bubbleHeight=Number(e.target.value)||0;applyBubbleGeometry();save()};
-$("#bubbleFontSizeSet").onchange=e=>{data.settings.bubbleFontSize=Number(e.target.value)||14;applyBubbleGeometry();save()};
+$("#fontSize").oninput=e=>{data.settings.fontSize=Number(e.target.value)||16;applyGlobalFont();save()};
+$("#fontFamilyUrl").value=data.settings.fontFamilyUrl||"";
+$("#fontFamilyUrl").onchange=e=>{data.settings.fontFamilyUrl=e.target.value.trim();applyGlobalFont();save()};
+$("#bubbleWidthSet").oninput=e=>{data.settings.bubbleWidth=Number(e.target.value)||270;applyBubbleGeometry();save()};
+$("#bubbleHeightSet").oninput=e=>{data.settings.bubbleHeight=Number(e.target.value)||0;applyBubbleGeometry();save()};
+$("#bubbleFontSizeSet").oninput=e=>{data.settings.bubbleFontSize=Number(e.target.value)||14;applyBubbleGeometry();save()};
 $("#nameSet").value=data.profile.name;
 $("#nameSet").onchange=e=>{data.profile.name=e.target.value;save();renderMessages();$("#settingsName").textContent=data.profile.name||"Felicity";syncMusicInviteTitle()};
 // Editable profile identities and call background
@@ -3735,15 +3738,27 @@ $("#fontFamily").value=data.settings.fontFamily||"";
 $("#fontFamily").onchange=e=>{data.settings.fontFamily=e.target.value.trim();applyGlobalFont();save()};
 
 // Avatar shape and user-authored bubble CSS customization.
+
+function syncBeautyRangeProgress(input){
+  if(!input)return;
+  const min=Number(input.min)||0,max=Number(input.max)||100,value=Number(input.value)||0;
+  const pct=max===min?0:((value-min)/(max-min))*100;
+  input.style.setProperty("--range-progress",pct+"%");
+}
+function syncAllBeautyRangeProgress(){
+  ["fontSize","avatarSizeSet","messageAvatarSizeSet","chatNameSizeSet","bubbleWidthSet","bubbleHeightSet","bubbleFontSizeSet"].forEach(id=>syncBeautyRangeProgress($("#"+id)));
+}
 function applyAvatarShape(){document.documentElement.dataset.avatarShape=data.settings.avatarShape||"circle"}
 function applyAvatarSize(){
   const size=Math.max(16,Math.min(80,Number(data.settings.avatarSize)||34));
   data.settings.avatarSize=size;
   document.documentElement.style.setProperty("--chat-avatar-size",size+"px");
   document.documentElement.dataset.avatarSize=String(size);
+  const avatarOutput=$("#avatarSizeSetValue");if(avatarOutput)avatarOutput.textContent=size+"px";syncBeautyRangeProgress($("#avatarSizeSet"));
   if($("#avatarSizeSet"))$("#avatarSizeSet").value=size;
   const messageSize=Math.max(20,Math.min(90,Number(data.settings.messageAvatarSize)||48));
   document.documentElement.style.setProperty("--chat-message-avatar-size",messageSize+"px");
+  const messageOutput=$("#messageAvatarSizeSetValue");if(messageOutput)messageOutput.textContent=messageSize+"px";syncBeautyRangeProgress($("#messageAvatarSizeSet"));
 }
 function applyChatHeaderSettings(){
   const avatarSize=Math.max(20,Math.min(90,Number(data.settings.messageAvatarSize)||48));
@@ -3775,6 +3790,7 @@ function applyBubbleGeometry(){
   if($("#bubbleWidthSet"))$("#bubbleWidthSet").value=width;
   if($("#bubbleHeightSet"))$("#bubbleHeightSet").value=height;
   if($("#bubbleFontSizeSet"))$("#bubbleFontSizeSet").value=font;
+  [["bubbleWidthSet",width],["bubbleHeightSet",height],["bubbleFontSizeSet",font]].forEach(([id,value])=>{const out=$("#"+id+"Value");if(out)out.textContent=value+"px";syncBeautyRangeProgress($("#"+id))});
 }
 function applyGlobalFont(){
   const size=Math.max(12,Math.min(24,Number(data.settings.fontSize)||16));
@@ -3782,8 +3798,15 @@ function applyGlobalFont(){
   document.documentElement.style.fontSize=size+"px";
   if($("#fontSize"))$("#fontSize").value=size;
   const family=String(data.settings.fontFamily||"").trim();
-  document.body.style.fontFamily=family||"";
+  const fontUrl=String(data.settings.fontFamilyUrl||"").trim();
+  let fontStyle=document.getElementById("customRemoteFont");
+  if(!fontStyle){fontStyle=document.createElement("style");fontStyle.id="customRemoteFont";document.head.append(fontStyle)}
+  fontStyle.textContent=fontUrl?`@font-face{font-family:"FelicityRemoteFont";src:url("${fontUrl.replace(/["\\]/g,"")}");font-display:swap;}`:"";
+  document.body.style.fontFamily=fontUrl?`"FelicityRemoteFont", ${family||"sans-serif"}`:(family||"");
   if($("#fontFamily"))$("#fontFamily").value=family;
+  if($("#fontFamilyUrl"))$("#fontFamilyUrl").value=fontUrl;
+  const sizeOutput=$("#fontSizeValue");if(sizeOutput)sizeOutput.textContent=size+"px";
+  syncBeautyRangeProgress($("#fontSize"));
 }
 function syncChatMusicBar(){
   const bar=$("#chatMusicBar");
@@ -3802,20 +3825,17 @@ function syncMusicInviteTitle(){
   if(title)title.textContent=`邀请 ${companionName()} 一起听`;
 }
 function applyBubbleCss(){const css=String(data.settings.bubbleCss||"");let style=document.getElementById("userBubbleCss");if(!style){style=document.createElement("style");style.id="userBubbleCss";document.head.append(style)}style.textContent=css?`.bubble{${css}}`:""}
-$("#bubbleMeColorSet").value=data.settings.bubbleColor||"#ffffff";
-$("#bubbleMeColorSet").oninput=e=>{data.settings.bubbleColor=e.target.value;applyBubbleColors();save()};
-$("#bubbleThemColorSet").value=data.settings.bubbleThemColor||"#ffffff";
-$("#bubbleThemColorSet").oninput=e=>{data.settings.bubbleThemColor=e.target.value;applyBubbleColors();save()};
+
 $("#messageAvatarSizeSet").value=data.settings.messageAvatarSize||48;
-$("#messageAvatarSizeSet").onchange=e=>{data.settings.messageAvatarSize=Math.max(20,Math.min(90,Number(e.target.value)||48));applyChatHeaderSettings();save()};
+$("#messageAvatarSizeSet").oninput=e=>{data.settings.messageAvatarSize=Math.max(20,Math.min(90,Number(e.target.value)||48));applyChatHeaderSettings();const o=$("#messageAvatarSizeSetValue");if(o)o.textContent=data.settings.messageAvatarSize+"px";save()};
 $("#chatNameSizeSet").value=data.settings.chatNameSize||17;
-$("#chatNameSizeSet").onchange=e=>{data.settings.chatNameSize=Math.max(12,Math.min(30,Number(e.target.value)||17));applyChatHeaderSettings();save()};
+$("#chatNameSizeSet").oninput=e=>{data.settings.chatNameSize=Math.max(12,Math.min(30,Number(e.target.value)||17));applyChatHeaderSettings();const o=$("#chatNameSizeSetValue");if(o)o.textContent=data.settings.chatNameSize+"px";save()};
 $("#avatarShapeSet").value=data.settings.avatarShape||"circle";
 $("#avatarShapeSet").onchange=e=>{data.settings.avatarShape=e.target.value;applyAvatarShape();save()};
 $("#avatarSizeSet").value=data.settings.avatarSize||34;
-$("#avatarSizeSet").onchange=e=>{
+$("#avatarSizeSet").oninput=e=>{
   const size=Math.max(16,Math.min(80,Number(e.target.value)||34));
-  data.settings.avatarSize=size;applyAvatarSize();save();
+  data.settings.avatarSize=size;applyAvatarSize();const o=$("#avatarSizeSetValue");if(o)o.textContent=size+"px";save();
 };
 $("#bubbleCssSet").value=data.settings.bubbleCss||"";
 $("#applyBubbleCss").onclick=()=>{data.settings.bubbleCss=$("#bubbleCssSet").value;applyBubbleCss();save();toast("气泡样式已应用")};
