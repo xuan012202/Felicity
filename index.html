@@ -2612,7 +2612,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
 #moments .moment-name{font-size:14px}
 #moments .moment-time{font-size:11px}
 #moments .moment-actions{position:relative;margin-left:auto;align-self:flex-start}
-#moments .moment-more{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#77727f;font-size:22px;letter-spacing:1px;background:rgba(255,255,255,.24)}
+#moments .moment-more{width:27px;height:27px;min-width:27px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#77727f;background:transparent;cursor:pointer}#moments .moment-more svg{display:block;width:17px;height:17px;fill:currentColor;stroke:none}#moments .moment-more:active{background:rgba(125,118,139,.1)}
 #moments .moment-action-menu{position:absolute;z-index:4;right:0;top:34px;min-width:92px;padding:5px;border:1px solid rgba(255,255,255,.9);border-radius:14px;background:rgba(250,249,252,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 22px rgba(50,46,60,.12)}
 #moments .moment-action-menu[hidden]{display:none!important}
 #moments .moment-action-menu .pill{display:block;width:100%;padding:8px 11px;text-align:left;border:0;background:transparent;font-size:12px}
@@ -4512,7 +4512,7 @@ function renderMoments(){
    <div class="moment-head">
     <img class="moment-avatar" src="${esc(avatar)}" alt="">
     <div class="moment-author"><div class="moment-name">${esc(name)} <span class="moment-heart">♡</span></div><div class="moment-time">${esc((Number(x.time)||Number(x.createdAt))?new Date(Number(x.time)||Number(x.createdAt)).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false}):(x.time||""))}</div></div>
-    <div class="moment-actions"><button class="moment-more" type="button" aria-label="动态操作" aria-expanded="false">···</button><div class="moment-action-menu" hidden><button class="pill" data-edit-moment="${i}">编辑</button><button class="pill danger" data-delete-moment="${i}">删除</button></div></div>
+    <div class="moment-actions"><button class="moment-more" type="button" aria-label="动态操作" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.35"/><circle cx="10" cy="10" r="1.35"/><circle cx="16" cy="10" r="1.35"/></svg></button><div class="moment-action-menu" hidden><button class="pill" data-edit-moment="${i}">编辑</button><button class="pill danger" data-delete-moment="${i}">删除</button></div></div>
    </div>
    ${x.text?`<p class="moment-text">${esc(x.text)}</p>`:""}
    ${x.image?`<img class="moment-img" src="${esc(x.image)}" alt="">`:""}
