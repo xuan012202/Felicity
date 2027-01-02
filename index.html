@@ -2484,6 +2484,12 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   #settings .prob-range{padding-left:28px;gap:5px;}
   #settings .prob-input{width:51px;padding:0 4px;}
 }
+
+/* Remove decorative leading marks from settings and beauty accordion headings. */
+#settings .settings-accordion>.settings-accordion-title::before{content:none!important;display:none!important;}
+#settings .settings-accordion>.settings-accordion-title{gap:0;}
+#beautify .beautify-card-title{gap:0;}
+#beautify .beautify-symbol{display:none!important;}
 </style>
 </head>
 <body>
@@ -2637,7 +2643,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   </div>
 
   <details class="beautify-card beautify-accordion" id="beautifyFontSettings">
-    <summary class="beautify-card-title"><span class="beautify-symbol">Aa</span><b>字体设置</b></summary>
+    <summary class="beautify-card-title"><b>字体设置</b></summary>
     <div class="beautify-card-body">
       <label class="beautify-setting-row" for="fontSize">
         <span>字体大小</span>
@@ -2652,7 +2658,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   </details>
 
   <details class="beautify-card beautify-accordion" id="beautifyInterfaceSettings">
-    <summary class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.3-3.1 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="18" cy="11" r="1"/></svg></span><b>界面设置</b></summary>
+    <summary class="beautify-card-title"><b>界面设置</b></summary>
     <div class="beautify-card-body">
       <div class="beautify-setting-row">
         <label for="themeSet">界面模式</label>
@@ -2703,7 +2709,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   </details>
 
   <details class="beautify-card beautify-accordion" id="beautifyBackgroundSettings">
-    <summary class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><b>背景设置</b></summary>
+    <summary class="beautify-card-title"><b>背景设置</b></summary>
     <div class="beautify-card-body">
       <div class="beautify-upload-row">
         <label for="beautifyWallpaper">桌面壁纸</label>
@@ -2724,7 +2730,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   </details>
 
   <details class="beautify-card beautify-accordion icon-customizer">
-    <summary class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 15 3-3 2 2 4-5 2 3"/></svg></span><b>图标与照片自定义</b></summary>
+    <summary class="beautify-card-title"><b>图标与照片自定义</b></summary>
     <div class="beautify-card-body">
       <p class="beautify-help">上传图片或填写图片 URL，自定义各个位置的图标。</p>
       <div id="iconSettingsList" class="icon-settings-list"></div>
@@ -2869,10 +2875,6 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   <details class="card settings-group settings-accordion"><summary class="settings-accordion-title">聊天与功能<span class="accordion-chevron">⌄</span></summary>
   <div class="settings-accordion-body"><div class="card settings-group">
     <div class="settings-subtitle">时间与自动行为</div>
-    <div class="set-row" data-open="replies" style="cursor:pointer">
-      <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h6M9 14h4"/></svg></span>聊天设置</div>
-      <span class="set-val">字卡库 ›</span>
-    </div>
     <div class="set-row">
       <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M6 16V9a6 6 0 0 1 12 0v7l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>消息通知</div>
       <button class="switch" data-setting="notifications"></button>
@@ -2896,12 +2898,6 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
     </div>
   </div>
 
-  <div class="card settings-group">
-    <div class="set-row">
-      <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>功能管理</div>
-      <span class="set-val">字卡 / 表情 ›</span>
-    </div>
-  </div>
 
 
 
@@ -2936,14 +2932,23 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
     <summary class="settings-accordion-title">隐私与数据<span class="accordion-chevron">⌄</span></summary>
     <div class="settings-accordion-body">
   <div class="card settings-group settings-extra-group">
+    <div class="settings-subtitle">数据管理</div>
     <div class="set-row" id="exportAllRow" style="cursor:pointer">
       <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>数据备份与导出</div>
       <span class="set-val">JSON ›</span>
     </div>
-    <div class="row" style="margin-bottom:8px">
-      <b style="font-size:13px">聊天概率调整</b>
-      <span class="muted">展开/收起</span>
+    <div class="set-row" style="cursor:pointer">
+      <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg></span>数据导入</div>
+      <button class="pill" id="importAll" type="button">选择文件</button>
+      <input type="file" id="allFile" accept=".json" class="hidden">
     </div>
+    <div class="set-row" style="cursor:pointer">
+      <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13"/></svg></span>重置所有数据</div>
+      <button class="pill danger" id="resetAll" type="button">重置</button>
+    </div>
+  </div>
+  <div class="card settings-group settings-extra-group">
+    <div class="settings-subtitle">隐私设置</div>
     <div class="stack">
       <input id="lockPass" class="field" placeholder="自定义锁屏密码，留空不修改" maxlength="8">
       <label class="glass-toggle">启用锁屏密码 <button class="switch" data-setting="lock"></button></label>
@@ -2952,11 +2957,6 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
       <label class="glass-toggle">连句模式 <button class="switch" data-setting="multi"></button></label>
       <label class="glass-toggle">表情包回复 <button class="switch" data-setting="stickerReply"></button></label>
       <label class="glass-toggle">在线状态随机变化 <button class="switch on" data-setting="presence"></button></label>
-      <div class="row">
-        <button class="pill" id="importAll">导入全部数据</button>
-        <input type="file" id="allFile" accept=".json" class="hidden">
-        <button class="pill danger" id="resetAll">重置所有数据</button>
-      </div>
     </div>
   </div>
     </div>
