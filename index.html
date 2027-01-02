@@ -4470,7 +4470,8 @@ function renderPhoneApps(){
  const searches=(data.searches||[]).filter(x=>x.owner==="them").slice().reverse().slice(0,4);
  $("#phoneSearchPreview").innerHTML=searches.length?searches.map(x=>'<div class="phone-search-item"><span class="phone-search-glass">⌕</span><span><b>'+esc(x.term||x.text||x.query||"浏览记录")+'</b><small>'+esc(x.time||"最近")+'</small></span></div>').join(""):'<div class="muted phone-empty-search">暂无浏览记录</div>';
  const info=data.phoneDeviceInfo||(data.phoneDeviceInfo={model:"iPhone 18",battery:78,storageUsed:128,storageTotal:256,network:"已连接"});
- $("#phoneDeviceModel").textContent=info.model||"iPhone 18";$("#phoneBatteryValue").textContent=Math.max(0,Math.min(100,Number(info.battery??78)))+"%";$("#phoneStorageValue").textContent=Number(info.storageUsed??128)+"GB / "+Number(info.storageTotal??256)+"GB";$("#phoneNetworkValue").textContent=info.network||"已连接";
+ info.model="iPhone 18";
+ $("#phoneDeviceModel").textContent="iPhone 18";$("#phoneBatteryValue").textContent=Math.max(0,Math.min(100,Number(info.battery??78)))+"%";$("#phoneStorageValue").textContent=Number(info.storageUsed??128)+"GB / "+Number(info.storageTotal??256)+"GB";$("#phoneNetworkValue").textContent=info.network||"已连接";
  $('[data-phone-app]').forEach(row=>row.onclick=()=>{const app=apps.find(x=>x.id===row.dataset.phoneApp);if(!app)return;if(app.target==="appDetail"){window.currentPhoneApp=app;$("#appDetailTitle").textContent=app.name;$("#appDetailIcon").innerHTML=app.icon;$("#appDetailMeta").textContent="今日使用 "+fmt(app.minutes);openView("appDetail")}else openView(app.target)});
 }
 function ensureDailySearches(){
@@ -5776,5 +5777,32 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 @media(max-width:390px){
   #phone .phone-chart{padding-left:55px!important;gap:6px!important}
   #phone .phone-chart-axis{width:49px;font-size:7.5px!important}
+}
+</style>
+
+
+<style>
+/* Keep only the shared capsule behind the three bottom shortcuts */
+.home-library-grid .app,
+.home-library-grid .appicon,
+.home-library-grid .appicon::before,
+.home-library-grid .appicon::after{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border-color:transparent!important;
+}
+.home-library-grid .app{
+  border:0!important;
+  outline:0!important;
+}
+.home-library-grid .appicon{
+  border:0!important;
+  outline:0!important;
+}
+.home-library-grid .appicon svg{
+  background:transparent!important;
+  filter:none!important;
 }
 </style>
