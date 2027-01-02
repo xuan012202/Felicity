@@ -5590,38 +5590,54 @@ if(data.settings.lock&&data.settings.lockPass){
 }
 
 // Desktop wallpaper upload and restore
+const WALLPAPER_STORAGE_KEY="felicity-desktop-wallpaper-v1";
 function applyDesktopWallpaper(url){
   const phone=$(".phone");
   if(!phone)return;
   if(url){
-    phone.style.setProperty("--desktop-wallpaper",`url("${url}")`);
+    phone.style.setProperty("background-image",`linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.10)),url("${url}")`,"important");
+    phone.style.setProperty("background-size","cover","important");
+    phone.style.setProperty("background-position","center top","important");
+    phone.style.setProperty("background-repeat","no-repeat","important");
+    phone.style.setProperty("background-attachment","scroll","important");
     phone.classList.add("has-desktop-wallpaper");
   }else{
-    phone.style.removeProperty("--desktop-wallpaper");
+    phone.style.removeProperty("background-image");
+    phone.style.removeProperty("background-size");
+    phone.style.removeProperty("background-position");
+    phone.style.removeProperty("background-repeat");
+    phone.style.removeProperty("background-attachment");
     phone.classList.remove("has-desktop-wallpaper");
   }
+}
+function getSavedDesktopWallpaper(){
+  try{return localStorage.getItem(WALLPAPER_STORAGE_KEY)||data.settings.wallpaper||""}
+  catch{return data.settings.wallpaper||""}
 }
 $("#beautifyWallpaper").onchange=e=>{
   const file=e.target.files&&e.target.files[0];
   if(!file)return;
-  if(!file.type.startsWith("image/"))return toast("请选择图片文件");
+  if(!file.type.startsWith("image/")){toast("请选择图片文件");e.target.value="";return}
   const reader=new FileReader();
   reader.onload=()=>{
     const img=new Image();
     img.onload=()=>{
-      const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const max=1100,scale=Math.min(1,max/Math.max(img.width,img.height));
       const canvas=document.createElement("canvas");
       canvas.width=Math.max(1,Math.round(img.width*scale));
       canvas.height=Math.max(1,Math.round(img.height*scale));
       const ctx=canvas.getContext("2d");
+      if(!ctx){toast("图片处理失败，请重新选择");return}
       ctx.drawImage(img,0,0,canvas.width,canvas.height);
-      const compressed=canvas.toDataURL("image/jpeg",.82);
+      const compressed=canvas.toDataURL("image/jpeg",.7);
       try{
+        // Keep wallpaper in its own storage slot so other app data cannot evict it.
+        localStorage.setItem(WALLPAPER_STORAGE_KEY,compressed);
         data.settings.wallpaper=compressed;
-        save();
+        try{save()}catch(err){console.warn("Felicity main data save skipped; wallpaper is stored separately",err)}
         applyDesktopWallpaper(compressed);
         toast("桌面壁纸已应用");
-      }catch(err){toast("图片保存失败，请换一张较小的图片")}
+      }catch(err){toast("壁纸保存失败，设备存储空间可能已满")}
     };
     img.onerror=()=>toast("图片读取失败，请重新选择");
     img.src=reader.result;
@@ -5630,7 +5646,7 @@ $("#beautifyWallpaper").onchange=e=>{
   reader.readAsDataURL(file);
 };
 // Init visual defaults from saved data
-applyDesktopWallpaper(data.settings.wallpaper||"");
+applyDesktopWallpaper(getSavedDesktopWallpaper());
 if(data.settings.widgetPhoto) { $("#homePhoto").src=data.settings.widgetPhoto; if($("#widgetPhotoUrl"))$("#widgetPhotoUrl").value=/^https?:/i.test(data.settings.widgetPhoto)?data.settings.widgetPhoto:""; }
 renderAnniversary();ensureDailySearches();
 applyCustomIcons();
