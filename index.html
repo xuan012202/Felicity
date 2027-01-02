@@ -76,7 +76,8 @@ img{display:block}
   color:#393642;
   letter-spacing:.3px;
 }
-.view .app-statusbar{min-height:38px;padding:8px 22px 5px;margin:0 0 2px!important}
+.view:not(#chat){padding-top:calc(env(safe-area-inset-top) + 8px)!important}
+.view .app-statusbar{height:38px;min-height:38px;padding:8px 22px 5px;margin:0 0 2px!important;flex:0 0 38px}
 .view:not(#chat) > .head{margin-top:0!important}
 .status-icons{display:flex;align-items:center;gap:5px}
 .status-icons svg{width:15px;height:15px;fill:currentColor}
@@ -5650,13 +5651,13 @@ function applyDesktopWallpaper(url){
   const phone=$(".phone");
   if(!phone)return;
   if(url){
-    phone.style.setProperty("--desktop-wallpaper",`url("${url}")`);
+    phone.style.setProperty("background-image",`linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),url("${url}")`,"important");
     phone.style.setProperty("background-size","cover","important");
     phone.style.setProperty("background-position","center top","important");
     phone.style.setProperty("background-repeat","no-repeat","important");
     phone.classList.add("has-desktop-wallpaper");
   }else{
-    phone.style.removeProperty("--desktop-wallpaper");
+    phone.style.removeProperty("background-image");
     phone.style.removeProperty("background-size");
     phone.style.removeProperty("background-position");
     phone.style.removeProperty("background-repeat");
