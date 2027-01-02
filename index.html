@@ -68,12 +68,16 @@ img{display:block}
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:2px 6px 0;
+  min-height:38px;
+  padding:8px 22px 5px;
+  margin:0;
   font-size:12px;
   font-weight:600;
   color:#393642;
   letter-spacing:.3px;
 }
+.view .app-statusbar{min-height:38px;padding:8px 22px 5px;margin:0 0 2px!important}
+.view:not(#chat) > .head{margin-top:0!important}
 .status-icons{display:flex;align-items:center;gap:5px}
 .status-icons svg{width:15px;height:15px;fill:currentColor}
 
@@ -5576,11 +5580,27 @@ $("#resetIcons").onclick=()=>{data.iconImages={};save();renderIconSettings();app
 renderIconSettings();applyCustomIcons();
 $("#widgetPhotoUrl").onchange=()=>{const url=$("#widgetPhotoUrl").value.trim();if(url){data.settings.widgetPhoto=url;$("#homePhoto").src=url;save();toast("桌面照片已更新")}};
 $("#widgetPhoto").onchange=e=>{const f=e.target.files?.[0];if(!f)return;imageToDataURL(f,1600,.86).then(url=>{data.settings.widgetPhoto=url;$("#homePhoto").src=url;$("#widgetPhotoUrl").value="";save();toast("桌面照片已更新")}).catch(()=>toast("图片读取失败"))};
+// Add the same simulated phone status bar to every app view.
+(()=>{
+  const chatBar=document.querySelector("#chat .chat-statusbar");
+  if(!chatBar)return;
+  document.querySelectorAll(".view:not(#chat)").forEach(view=>{
+    if(view.querySelector(":scope > .app-statusbar"))return;
+    const bar=chatBar.cloneNode(true);
+    bar.classList.remove("chat-statusbar");
+    bar.classList.add("app-statusbar");
+    const clock=bar.querySelector("#chatClock");
+    if(clock){clock.removeAttribute("id");clock.className="app-status-clock";}
+    view.insertBefore(bar,view.firstChild);
+  });
+})();
+
 // Home & Status clock
 function tick(){
   const d=new Date();
   $("#clock").textContent=d.toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false});
   if($("#chatClock"))$("#chatClock").textContent=$("#clock").textContent;
+  $(".app-status-clock").forEach(el=>el.textContent=$("#clock").textContent);
   $("#homeDate").textContent=String(d.getMonth()+1).padStart(2,"0")+" / "+String(d.getDate()).padStart(2,"0");
   $("#homeWeekday").textContent=d.toLocaleDateString("en-US",{weekday:"short"});
 }
