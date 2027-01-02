@@ -5506,29 +5506,23 @@ function imageToDataURL(file,maxSide=1200,quality=.88){
  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,maxSide/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",quality))};img.src=reader.result};reader.readAsDataURL(file)})}
 // Image-based icon customization: each icon accepts a local image or a URL.
 const ICON_TARGETS = [
- ["桌面 · 聊天",'.home-app-grid .app:nth-child(1) .appicon'],
- ["桌面 · 网易云音乐",'.home-app-grid .app:nth-child(2) .appicon'],
- ["桌面 · 相册",'.home-app-grid .app:nth-child(3) .appicon'],
- ["桌面 · 日历",'.home-app-grid .app:nth-child(4) .appicon'],
- ["桌面 · 查看手机",'.home-app-grid .app:nth-child(5) .appicon'],
- ["桌面 · 纪念日",'.home-app-grid .app:nth-child(6) .appicon'],
- ["底部快捷 · 通话",'.dock .app:nth-child(1) .appicon'],
- ["底部快捷 · 浏览器",'.dock .app:nth-child(2) .appicon'],
- ["底部快捷 · 相册",'.dock .app:nth-child(3) .appicon'],
- ["聊天 · 返回", '#chat .chathead .back'],
- ["聊天 · 设置", '#chatSettingsBtn'],
- ["聊天 · 输入栏加号", '#drawerToggleBtn'],
- ["聊天 · 表情", '#emojiBtn'],
- ["聊天 · 发送", '#speakBtn'],
- ["加号菜单 · 问卷",'#drawer [data-drawer="question"] i'],
- ["加号菜单 · 视频通话",'#drawer [data-drawer="video"] i'],
- ["加号菜单 · 语音通话",'#drawer [data-drawer="voice"] i'],
- ["加号菜单 · 一起听歌",'#drawer [data-drawer="music"] i'],
- ["加号菜单 · 分享照片",'#drawer [data-drawer="album"] i'],
- ["加号菜单 · 查看手机",'#drawer [data-drawer="phone"] i'],
- ["加号菜单 · 字卡库",'#drawer [data-drawer="replies"] i']
+ ["桌面 · 聊天",'.home-app-grid .app[data-open="chat"] .appicon'],
+ ["桌面 · 网易云音乐",'.home-app-grid .app[data-open="music"] .appicon'],
+ ["桌面 · 美化",'.home-app-grid .app[data-open="beautify"] .appicon'],
+ ["桌面 · 相册",'.home-app-grid .app[data-open="album"] .appicon'],
+ ["桌面 · 日历",'.home-app-grid .app[data-open="calendar"] .appicon'],
+ ["桌面 · 查看手机",'.home-app-grid .app[data-open="phone"] .appicon'],
+ ["桌面 · 动态",'.home-app-grid .app[data-open="moments"] .appicon'],
+ ["桌面 · 交换日记",'.home-app-grid .app[data-open="diary"] .appicon'],
+ ["底部快捷 · 设置",'.home-library-grid .app[data-open="settings"] .appicon'],
+ ["底部快捷 · 字卡库",'.home-library-grid .app[data-open="replies"] .appicon'],
+ ["底部快捷 · 搜索记录库",'.home-library-grid .app[data-open="searchLibrary"] .appicon']
 ];
 if(!data.iconImages || typeof data.iconImages!=="object") data.iconImages={};
+/* Remove obsolete chat-control customizations; chat icons stay authored and unchanged. */
+Object.keys(data.iconImages).forEach(key=>{
+ if(key.startsWith("聊天 ·")||key.startsWith("加号菜单 ·"))delete data.iconImages[key];
+});
 function iconTarget(key){return ICON_TARGETS.find(x=>x[0]===key)?.[1]}
 function applyCustomIcons(){
  ICON_TARGETS.forEach(([name,selector])=>{
@@ -5845,6 +5839,53 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 </body>
 </html>
+<style>
+/* Monochrome palette for album, calendar, card library and search library */
+#album,
+#calendar,
+#replies,
+#searchLibrary{
+  --accent:#666;
+  --accent-deep:#444;
+  --ink:#333;
+  --muted:#858585;
+}
+#album .view,
+#calendar .view,
+#replies .view,
+#searchLibrary .view{color:#333}
+#album .primary,#calendar .primary,#replies .primary,#searchLibrary .primary{
+  background:#555!important;color:#fff!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.10)!important;
+}
+#album .pill,#calendar .pill,#replies .pill,#searchLibrary .pill,
+#album .glass-upload,#calendar .glass-upload,#replies .glass-upload,#searchLibrary .glass-upload{
+  color:#444!important;border-color:rgba(0,0,0,.12)!important;
+  background:rgba(255,255,255,.72)!important;
+}
+#calendar .cal-month-nav,#calendar .cal-weekdays,
+#calendar .cal-toggle button{color:#777!important}
+#calendar .cal-day.today{
+  background:#555!important;color:#fff!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.16)!important;
+}
+#calendar .cal-day.selected:not(.today){
+  background:#e5e5e5!important;color:#333!important;
+  box-shadow:inset 0 0 0 1px #aaa!important;
+}
+#calendar .memorial-spark{color:#555!important;background:#eee!important}
+#calendar .anniversary-editor .primary{background:#555!important}
+#album .photo-tile{background:#eee!important;border-color:#ddd!important}
+#searchLibrary .field,#album .field,#calendar .field,#replies .field{
+  color:#333!important;border-color:rgba(0,0,0,.13)!important;
+}
+#moments .moments-head .back{
+  width:38px!important;height:38px!important;min-width:38px!important;
+  flex:0 0 38px!important;border-radius:50%!important;
+  aspect-ratio:1/1!important;
+}
+</style>
+
 
 <style>
 /* Bottom shortcuts: compact shared glass dock, icons only */
