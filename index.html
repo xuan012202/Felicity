@@ -2110,7 +2110,8 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
   flex:0 0 var(--chat-message-avatar-size,48px)!important;
 }
 
-/* Reference layout: full-width frosted music strip under the chat header */
+
+/* Music listening strip only */
 #chat .chat-music-glass{
   display:flex!important;
   align-self:stretch!important;
@@ -2118,90 +2119,45 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
   width:calc(100% - 36px)!important;
   max-width:none!important;
   min-width:0!important;
-  min-height:62px!important;
-  height:62px!important;
-  flex:0 0 62px!important;
-  margin:8px 18px 10px!important;
-  padding:0 22px!important;
-  gap:18px!important;
-  border-radius:36px!important;
-  background:rgba(255,255,255,.28)!important;
-  border:1px solid rgba(255,255,255,.62)!important;
-  box-shadow:0 4px 18px rgba(40,35,53,.055),inset 0 1px 0 rgba(255,255,255,.58)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(125%)!important;
-  backdrop-filter:blur(22px) saturate(125%)!important;
+  min-height:44px!important;
+  height:44px!important;
+  flex:0 0 44px!important;
+  margin:6px 18px 8px!important;
+  padding:0 17px!important;
+  gap:13px!important;
+  border-radius:24px!important;
+  background:rgba(255,255,255,.27)!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  box-shadow:0 3px 14px rgba(40,35,53,.045),inset 0 1px 0 rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(120%)!important;
+  backdrop-filter:blur(20px) saturate(120%)!important;
   color:#17151b!important;
   text-align:left!important;
-  font-size:16px!important;
+  font-size:14px!important;
   font-weight:500!important;
 }
 #chat .chat-music-glass>svg{
-  width:23px!important;height:23px!important;flex:0 0 23px!important;
+  width:19px!important;height:19px!important;flex:0 0 19px!important;
   fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
   stroke-linecap:round!important;stroke-linejoin:round!important;
 }
 #chat .chat-music-glass .chat-music-title{
-  display:block!important;
-  flex:1 1 auto!important;
-  min-width:0!important;
-  max-width:none!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
-  white-space:nowrap!important;
-  font-size:16px!important;
+  display:block!important;flex:1 1 auto!important;min-width:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  font-size:14px!important;
 }
 #chat .chat-music-glass .music-chevron{
-  width:19px!important;height:19px!important;flex:0 0 19px!important;
+  width:16px!important;height:16px!important;flex:0 0 16px!important;
   color:rgba(25,23,30,.65)!important;
 }
 #chat .chat-music-glass .music-equalizer{
-  width:22px!important;height:22px!important;flex:0 0 22px!important;
+  width:18px!important;height:18px!important;flex:0 0 18px!important;
   stroke-width:2.5!important;
 }
-#chat .chat-statusbar{
-  background:rgba(255,255,255,.025)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(120%)!important;
-  backdrop-filter:blur(16px) saturate(120%)!important;
-}
-#chat .chathead{
-  background:rgba(255,255,255,.025)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(125%)!important;
-  backdrop-filter:blur(18px) saturate(125%)!important;
-}
 @media(max-width:420px){
-  #chat .chat-music-glass{width:calc(100% - 34px)!important;margin-left:17px!important;margin-right:17px!important;padding:0 17px!important;gap:13px!important}
-  #chat .chat-music-glass .chat-music-title{font-size:14px!important}
+  #chat .chat-music-glass{width:calc(100% - 34px)!important;margin-left:17px!important;margin-right:17px!important;padding:0 14px!important;gap:11px!important}
+  #chat .chat-music-glass .chat-music-title{font-size:13px!important}
 }
-
-#chat .chat-music-glass{
-  display:flex!important;
-  align-self:center!important;
-  width:auto!important;
-  max-width:calc(100% - 52px)!important;
-  min-width:0!important;
-  min-height:38px!important;
-  height:38px!important;
-  margin:5px auto 5px!important;
-  padding:0 13px!important;
-  gap:8px!important;
-  border-radius:22px!important;
-  background:rgba(255,255,255,.25)!important;
-  border:1px solid rgba(255,255,255,.48)!important;
-  box-shadow:0 3px 12px rgba(40,35,53,.045),inset 0 1px 0 rgba(255,255,255,.4)!important;
-  backdrop-filter:blur(18px)!important;
-  -webkit-backdrop-filter:blur(18px)!important;
-  font-size:12px!important;
-}
-#chat .chat-music-glass>svg{width:17px!important;height:17px!important}
-#chat .chat-music-glass>span:first-of-type{
-  min-width:0!important;
-  max-width:min(48vw,210px)!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
-  white-space:nowrap!important;
-}
-#chat .chat-music-glass .chat-music-sub{display:none!important}
-#chat .chat-music-glass .music-chevron{width:13px!important;height:13px!important}
 
 </style>
 </head>
