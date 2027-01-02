@@ -2574,6 +2574,36 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
  #beautify .icon-setting-fields input{font-size:11px}
 }
 
+
+/* Requested small header and spacing refinements */
+#moments .moments-title-wrap:before,
+#moments .moments-title-wrap:after{content:none!important;display:none!important}
+.phone-dashboard-head #phoneRefresh,
+.diary-journal #diaryCalendarBtn{display:none!important}
+.phone-two-column{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.phone-ranking-card,.phone-search-card{padding:16px 13px;min-width:0}
+.phone-ranking-card .phone-card-heading,.phone-search-card .phone-card-heading{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.45;white-space:normal}
+.phone-ranked-app{gap:8px;padding:8px 0}
+.phone-ranked-icon{width:30px;height:30px;flex-basis:30px}
+.phone-ranked-main{gap:6px}
+.phone-ranked-main b{font-size:11px;line-height:1.35}
+.phone-ranked-app small{font-size:9px;flex:0 0 auto}
+.phone-search-item{gap:10px;padding:9px 0;align-items:flex-start}
+.phone-search-item b{font-size:11px;line-height:1.5}
+.phone-search-item small{font-size:9px;line-height:1.35}
+.phone-info-grid>div{grid-template-columns:22px minmax(0,1fr);gap:5px 8px;padding:5px 8px}
+.phone-info-grid small{font-size:10px;line-height:1.4;white-space:normal}
+.phone-info-grid b{font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.diary-entry-head{gap:10px}
+.diary-delete{font-size:11px;padding:6px 11px;white-space:nowrap}
+@media(max-width:390px){
+ .phone-two-column{gap:11px}
+ .phone-ranking-card,.phone-search-card{padding:14px 10px}
+ .phone-ranked-app{gap:6px}
+ .phone-ranked-app small{font-size:8px}
+ .phone-info-grid>div{grid-template-columns:18px minmax(0,1fr);gap:4px;padding:4px 5px}
+}
+
 /* Soft iOS glass phone dashboard */
 .phone-dashboard{background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.8),transparent 42%),linear-gradient(145deg,#eeedf2,#e1e0e8)!important;color:#292832}.phone-dashboard-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 2px 17px!important}.phone-dashboard .icon-btn,.diary-journal .icon-btn{width:42px;height:42px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .phone-device-card,.phone-glass-card{border:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.48);backdrop-filter:blur(26px) saturate(1.18);-webkit-backdrop-filter:blur(26px) saturate(1.18);box-shadow:0 10px 28px rgba(66,62,82,.07),inset 0 1px rgba(255,255,255,.8);border-radius:25px}.phone-device-card{display:flex;align-items:center;gap:22px;padding:22px;margin:4px 0 16px;min-height:180px}.phone-device-art{width:92px;height:154px;flex:0 0 92px;border:3px solid #b8b8c2;border-radius:21px;background:linear-gradient(135deg,#f7f7fa,#c9cbd4 58%,#aeb1bc);box-shadow:inset 0 0 0 2px #ffffffb0,4px 7px 12px #77778924;position:relative}.phone-device-camera{position:absolute;top:10px;left:9px;display:grid;gap:5px}.phone-device-camera i{width:17px;height:17px;border:3px solid #8e909b;border-radius:50%;background:#272a35;box-shadow:inset 0 0 0 3px #515462}.phone-device-logo{position:absolute;left:0;right:0;top:58px;text-align:center;color:#777987;font-size:15px}.phone-device-copy{min-width:0;flex:1}.phone-device-copy h3{font-size:21px;margin:0 0 12px}.phone-online{color:#85838d;font-size:13px}.phone-online i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#42c77a;margin-right:8px}.phone-last-seen{border-top:1px solid #77748222;margin-top:17px;padding-top:12px;display:grid;gap:5px;font-size:12px}.phone-last-seen span{color:#96929e}.phone-last-seen b{font-size:13px}
@@ -4560,7 +4590,7 @@ function renderDiary(){
  if($("#diaryToday"))$("#diaryToday").textContent=today.toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
  root.innerHTML=(data.diaryEntries||[]).slice().reverse().map((entry,ri)=>{
   const i=data.diaryEntries.length-1-ri,stamp=Date.parse(entry.time)||Number(entry.createdAt)||Date.now(),date=new Date(stamp),dateLabel=String(date.getMonth()+1).padStart(2,"0")+" / "+String(date.getDate()).padStart(2,"0"),weekday=date.toLocaleDateString("en-US",{weekday:"short"}),mine=entry.from==="me",name=mine?(data.profile.myName||"我"):(data.profile.name||"对方"),avatar=mine?data.profile.myAvatarImage:data.profile.avatarImage;
-  return '<article class="diary-entry-card"><header class="diary-entry-head"><div class="diary-entry-date"><b>'+dateLabel+'</b><small>'+weekday+'</small></div><div class="diary-entry-author">'+(avatar?'<img src="'+esc(avatar)+'" alt="">':'<span class="diary-avatar-fallback">'+esc(name.slice(0,1))+'</span>')+'<b>'+esc(name)+'</b></div><button class="diary-delete" data-diary-delete="'+i+'" type="button" aria-label="删除这篇日记">···</button></header><div class="diary-entry-content">'+esc(entry.text||"")+'</div>'+(entry.image||entry.imageUrl?'<img class="diary-entry-photo" src="'+esc(entry.image||entry.imageUrl)+'" alt="日记照片">':"")+(entry.replies||[]).map(r=>'<div class="diary-response"><b>'+esc(r.from==="me"?(data.profile.myName||"我"):(data.profile.name||"对方"))+'：</b>'+esc(r.text)+'</div>').join("")+'<div class="diary-reply"><input class="field" data-diary-reply-input="'+i+'" placeholder="写下回复…"><button data-diary-reply="'+i+'" type="button">发送</button></div></article>';
+  return '<article class="diary-entry-card"><header class="diary-entry-head"><div class="diary-entry-date"><b>'+dateLabel+'</b><small>'+weekday+'</small></div><div class="diary-entry-author">'+(avatar?'<img src="'+esc(avatar)+'" alt="">':'<span class="diary-avatar-fallback">'+esc(name.slice(0,1))+'</span>')+'<b>'+esc(name)+'</b></div><button class="diary-delete" data-diary-delete="'+i+'" type="button" aria-label="删除这篇日记">删除</button></header><div class="diary-entry-content">'+esc(entry.text||"")+'</div>'+(entry.image||entry.imageUrl?'<img class="diary-entry-photo" src="'+esc(entry.image||entry.imageUrl)+'" alt="日记照片">':"")+(entry.replies||[]).map(r=>'<div class="diary-response"><b>'+esc(r.from==="me"?(data.profile.myName||"我"):(data.profile.name||"对方"))+'：</b>'+esc(r.text)+'</div>').join("")+'<div class="diary-reply"><input class="field" data-diary-reply-input="'+i+'" placeholder="写下回复…"><button data-diary-reply="'+i+'" type="button">发送</button></div></article>';
  }).join("")||'<div class="diary-empty">还没有日记，第一篇故事等你们来写。</div>';
  $$('[data-diary-delete]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.diaryDelete);if(!Number.isInteger(i)||!data.diaryEntries[i])return;if(!confirm("确定删除这篇日记及其回复吗？"))return;data.diaryEntries.splice(i,1);save();renderDiary()});
  $$('[data-diary-reply]').forEach(b=>b.onclick=()=>{const i=+b.dataset.diaryReply,input=$('[data-diary-reply-input="'+i+'"]'),text=input.value.trim();if(!text)return;const entry=data.diaryEntries[i];entry.replies=entry.replies||[];entry.replies.push({from:"me",text,time:Date.now()});save();renderDiary();if(Math.random()<.48){const pool=(data.groups||[]).flatMap(g=>g.replies||[]).filter(Boolean);setTimeout(()=>{entry.replies.push({from:"them",text:pool[Math.floor(Math.random()*Math.max(1,pool.length))]||"我看到了，想和你再多聊一会儿。",time:Date.now()});save();if(currentViewId()==="diary")renderDiary()},45000+Math.random()*240000)}});
