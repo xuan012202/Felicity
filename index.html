@@ -4344,6 +4344,7 @@ $("#addCustomPhoneApp").onclick=async()=>{
  $("#customPhoneAppName").value="";clearPhoneIconInputs();save();renderPhoneApps();renderPhoneAppManager();
 };
 function renderPhoneApps(){
+ ensureDailySearches();
  const apps=getLivePhoneApps(),total=apps.reduce((n,x)=>n+x.minutes,0),fmt=n=>n>=60?Math.floor(n/60)+"小时"+String(n%60).padStart(2,"0")+"分钟":Math.floor(n)+"分钟";
  const date=new Date();$("#phoneLastSeen").textContent="今天 "+date.toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false});
  const seed=localDateKey(date).split("-").reduce((a,v)=>a*31+Number(v),7),factors=[.55,.72,.48,.83,.94,.67,1],week=factors.map((f,i)=>Math.max(0,Math.round(total*f+((seed+i*19)%17)-8))),max=Math.max(60,...week),labels=["周一","周二","周三","周四","周五","周六","今天"];
