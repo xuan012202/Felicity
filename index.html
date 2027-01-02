@@ -3392,10 +3392,10 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
 <section id="phone" class="view phone-dashboard">
 <div class="head phone-dashboard-head"><div class="head-left"><button class="back" onclick="goBack()" aria-label="返回"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2>查看手机</h2></div><button class="icon-btn" id="phoneRefresh" type="button" aria-label="刷新手机信息">↻</button></div>
 <div class="phone-device-card"><div class="phone-device-art"><div class="phone-device-camera"><i></i><i></i></div><div class="phone-device-logo">●</div></div><div class="phone-device-copy"><h3 id="phoneDeviceModel">iPhone 16</h3><div class="phone-online"><i></i>在线 · 刚刚</div><div class="phone-last-seen"><span>上次查看</span><b id="phoneLastSeen">今天</b></div></div></div>
-<section class="phone-glass-card phone-screen-card"><div class="phone-card-heading"><span>◷　屏幕使用时间</span><span class="phone-period">今天⌄</span></div><div id="phoneDayTotal" class="phone-day-total"></div></section>
+<section class="phone-glass-card phone-screen-card"><div class="phone-card-heading"><span>◷　屏幕使用时间</span><span class="phone-period">今天</span></div><div id="phoneDayTotal" class="phone-day-total"></div></section>
 <div class="phone-two-column"><section class="phone-glass-card phone-ranking-card"><div class="phone-card-heading">▦　应用使用排行</div><div id="phoneRecent"></div></section><section class="phone-glass-card phone-search-card"><div class="phone-card-heading">◎　浏览记录</div><div id="phoneSearchPreview"></div><button class="phone-more-link" id="phoneOpenBrowser" type="button">查看全部记录 ›</button></section></div>
 <section class="phone-glass-card phone-info-card"><div class="phone-card-heading">ⓘ　其他信息</div><div class="phone-info-grid"><div><span class="phone-info-icon battery">▰</span><small>电池电量</small><b id="phoneBatteryValue">78%</b></div><div><span class="phone-info-icon">▤</span><small>存储空间</small><b id="phoneStorageValue">128GB / 256GB</b></div><div><span class="phone-info-icon">⌁</span><small>网络状态</small><b id="phoneNetworkValue">已连接</b></div></div></section>
-<details class="phone-glass-card phone-app-manager"><summary class="phone-card-heading">管理应用　⌄</summary><div class="manager-controls"><select id="phoneAppPicker" class="field"><option value="">选择要加入的应用</option></select><button id="addPhoneApp" class="pill">＋ 加入</button></div><div class="manager-controls" style="margin-top:8px"><input id="customPhoneAppName" class="field" placeholder="也可以添加自定义应用"><button id="addCustomPhoneApp" class="pill">添加</button></div><div class="phone-icon-customize"><input id="phoneAppIconUrl" class="field" type="url" placeholder="应用图标图片链接（可选）"><label class="pill phone-icon-upload">上传图标<input id="phoneAppIconFile" type="file" accept="image/*" hidden></label></div><div class="muted" style="font-size:10px;margin-top:5px">添加应用时可同时设置图标；上传图片优先于图片链接。</div><div id="phoneManagedApps" class="muted" style="font-size:10px;margin-top:9px"></div></details>
+<details class="phone-glass-card phone-app-manager"><summary class="phone-card-heading">管理应用</summary><div class="manager-controls"><select id="phoneAppPicker" class="field"><option value="">选择要加入的应用</option></select><button id="addPhoneApp" class="pill">＋ 加入</button></div><div class="manager-controls" style="margin-top:8px"><input id="customPhoneAppName" class="field" placeholder="也可以添加自定义应用"><button id="addCustomPhoneApp" class="pill">添加</button></div><div class="phone-icon-customize"><input id="phoneAppIconUrl" class="field" type="url" placeholder="应用图标图片链接（可选）"><label class="pill phone-icon-upload">上传图标<input id="phoneAppIconFile" type="file" accept="image/*" hidden></label></div><div class="muted" style="font-size:10px;margin-top:5px">添加应用时可同时设置图标；上传图片优先于图片链接。</div><div id="phoneManagedApps" class="muted" style="font-size:10px;margin-top:9px"></div></details>
 </section>
 
 <!-- ================= SHOPPING RECORDS APP ================= -->
@@ -5729,5 +5729,52 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   .home-library-grid{width:calc(100% - 30px)!important;padding:8px 10px!important;gap:5px!important}
   .home-library-grid .appicon{flex-basis:42px;width:42px!important;height:42px!important}
   .home-library-grid .appicon svg{width:20px!important;height:20px!important}
+}
+</style>
+
+
+<style>
+/* Phone dashboard chart labels and refined dropdown indicators */
+#phone .phone-chart{
+  padding-left:58px!important;
+  gap:8px!important;
+}
+#phone .phone-chart-axis{
+  width:52px;
+  align-items:flex-start;
+  font-size:8px!important;
+  line-height:1.25;
+  white-space:nowrap;
+  overflow:visible;
+}
+#phone .phone-period{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:#777480;
+}
+#phone .phone-period::after,
+#phone .phone-app-manager summary::after{
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-right:1.5px solid #85818e;
+  border-bottom:1.5px solid #85818e;
+  transform:rotate(45deg) translateY(-2px);
+  flex:0 0 auto;
+}
+#phone .phone-app-manager summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+#phone .phone-app-manager[open] summary::after{
+  transform:rotate(225deg) translateY(-1px);
+}
+@media(max-width:390px){
+  #phone .phone-chart{padding-left:55px!important;gap:6px!important}
+  #phone .phone-chart-axis{width:49px;font-size:7.5px!important}
 }
 </style>
