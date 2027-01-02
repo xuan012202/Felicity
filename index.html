@@ -2686,6 +2686,37 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   #phone .phone-search-item b{font-size:12px}
   #phone .phone-info-grid>div{grid-template-columns:20px minmax(0,1fr);gap:5px 6px;padding:5px 6px}
 }
+
+/* Unified monochrome glass system */
+:root{
+  --bg:#e5e5e7!important;
+  --panel:rgba(250,250,251,.72)!important;
+  --panel-soft:rgba(255,255,255,.5)!important;
+  --ink:#303034!important;
+  --muted:#85858a!important;
+  --line:rgba(255,255,255,.82)!important;
+  --accent:#77777c!important;
+  --accent-deep:#505055!important;
+  --bubble-them:rgba(255,255,255,.8)!important;
+  --bubble-me:#77777c!important;
+  --shadow:0 14px 40px rgba(40,40,44,.1)!important;
+}
+.phone{background:radial-gradient(ellipse at 15% 8%,rgba(255,255,255,.72),transparent 38%),linear-gradient(150deg,#e4e4e6 0%,#f0f0f1 48%,#dedee1 100%)!important}
+.back,.lyrics-back-to-disc{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+.back svg,.lyrics-back-to-disc svg{width:15px!important;height:15px!important}
+.view h2,.view .head h2{font-size:16px!important;line-height:1.35!important;font-weight:600!important;color:#333337!important}
+.head{min-height:36px!important}
+.primary,.diary-send-btn,.moment-publish-btn{background:#66666b!important;color:#fff!important;box-shadow:0 6px 16px rgba(45,45,50,.13)!important}
+.app{color:#444449!important}
+.appicon{background:rgba(255,255,255,.62)!important;border-color:rgba(255,255,255,.9)!important;color:#66666b!important;box-shadow:0 8px 20px rgba(45,45,50,.08),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.app span{color:#4b4b50!important}
+.home-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px 12px!important}
+.home-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:2px;padding:3px 6px 8px}
+.home-library-grid .app{min-width:0;padding:10px 6px;border:1px solid rgba(255,255,255,.8);border-radius:19px;background:rgba(255,255,255,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.home-library-grid .appicon{width:42px;height:42px;border-radius:14px;box-shadow:none!important}
+.home-library-grid .appicon svg{width:21px;height:21px}
+.home-library-grid .app span{font-size:11px!important}
+@media(max-width:360px){.home-app-grid{gap:11px 8px!important}.home-app-grid .appicon{width:56px;height:56px}.home-library-grid{gap:9px}.home-library-grid .app{padding:9px 4px}}
 </style>
 </head>
 <body>
@@ -2780,20 +2811,16 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
       </i>
       <span>动态</span>
     </button>
-    <button class="app" data-open="replies">
-      <i class="appicon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h5M9 14h7"/></svg>
-      </i>
-      <span>字卡库</span>
+
+    <button class="app" data-open="settings" aria-label="设置">
+      <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.7 3.4h4.6l.55 2.1a7 7 0 0 1 1.55.9l2.05-.65 2.3 4-1.5 1.55c.12.5.12 1 0 1.5l1.5 1.55-2.3 4-2.05-.65a7 7 0 0 1-1.55.9l-.55 2.1H9.7l-.55-2.1a7 7 0 0 1-1.55-.9l-2.05.65-2.3-4 1.5-1.55a6 6 0 0 1 0-1.5l-1.5-1.55 2.3-4 2.05.65a7 7 0 0 1 1.55-.9z"/><circle cx="12" cy="12" r="3"/></svg></i>
+      <span>设置</span>
     </button>
-    <button class="app" data-open="searchLibrary">
-      <i class="appicon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.6M10.8 8v5.6"/></svg>
-      </i>
-      <span>搜索记录库</span>
+    <button class="app" data-open="diary" aria-label="交换日记">
+      <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h7"/><path d="m14 14 1.2 1.2L18 12.5"/></svg></i>
+      <span>交换日记</span>
     </button>
   </div>
-
   <!-- Bottom Widgets -->
   <div class="home-bottom-widgets">
     <div class="widget widget-weather">
@@ -2810,24 +2837,17 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
     </label>
   </div>
 
-  <!-- Dock -->
-  <div class="dock">
-    <button class="app" data-open="settings" aria-label="设置">
-      <i class="appicon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.7 3.4h4.6l.55 2.1a7 7 0 0 1 1.55.9l2.05-.65 2.3 4-1.5 1.55c.12.5.12 1 0 1.5l1.5 1.55-2.3 4-2.05-.65a7 7 0 0 1-1.55.9l-.55 2.1H9.7l-.55-2.1a7 7 0 0 1-1.55-.9l-2.05.65-2.3-4 1.5-1.55a6 6 0 0 1 0-1.5l-1.5-1.55 2.3-4 2.05.65a7 7 0 0 1 1.55-.9z"/><circle cx="12" cy="12" r="3"/></svg>
-      </i>
+  <div class="home-library-grid" aria-label="资料工具">
+    <button class="app" data-open="replies">
+      <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h5M9 14h7"/></svg></i>
+      <span>字卡库</span>
     </button>
-    <button class="app" data-open="diary" aria-label="交换日记">
-      <i class="appicon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h7"/><path d="m14 14 1.2 1.2L18 12.5"/></svg>
-      </i>
-    </button>
-    <button class="app" data-open="album">
-      <i class="appicon">
-        <svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
-      </i>
+    <button class="app" data-open="searchLibrary">
+      <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.6M10.8 8v5.6"/></svg></i>
+      <span>搜索记录库</span>
     </button>
   </div>
+
 </main>
 
 <section id="beautify" class="view">
