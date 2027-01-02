@@ -3900,8 +3900,6 @@ function renderEmojiPicker(){
 }
 $$('[data-emoji-tab]').forEach(b=>b.onclick=()=>setEmojiTab(b.dataset.emojiTab));
 $("#emojiBtn").onclick=()=>{renderEmojiPicker();setEmojiTab(activeEmojiTab);$("#emojiPicker").classList.toggle("open")};
-$("#favoriteBtn").onclick=()=>{data.settings.favorite=!data.settings.favorite;save();$("#favoriteBtn").classList.toggle("on",!!data.settings.favorite);toast(data.settings.favorite?"已收藏设置页面":"已取消收藏")};
-$("#favoriteBtn").classList.toggle("on",!!data.settings.favorite);
 $("#sayInput").onkeydown=e=>{if(e.key==="Enter")speak()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMessageActions();$("#emojiPicker").classList.remove("open");if(multiSelectMode)exitMultiSelect()}});
 
@@ -5551,8 +5549,7 @@ save();
  });
  const music=document.getElementById("chatMusicBar");
  if(music)music.addEventListener("click",()=>openView("music"));
- $("#momentQuickAdd").onclick=()=>{$("#momentDraft")?.focus();$("#momentDraft")?.scrollIntoView({behavior:"smooth",block:"center"})};
- function syncMomentsComposeAvatar(){const el=$("#momentsComposeAvatar");if(el)el.src=data.profile.myAvatarImage||svgFlower}
+  function syncMomentsComposeAvatar(){const el=$("#momentsComposeAvatar");if(el)el.src=data.profile.myAvatarImage||svgFlower}
  syncMomentsComposeAvatar();
  $("#publishMoment").onclick=()=>{
    const draft=$("#momentDraft"),imageInput=$("#momentImageUrl");
