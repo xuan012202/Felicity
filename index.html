@@ -1914,6 +1914,89 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   #chat .msg .bubble{padding:9px 13px!important}
 }
 
+
+/* Mobile viewport fit: chat becomes a true edge-to-edge screen */
+@supports selector(body:has(#chat.view.active)){
+  body:has(#chat.view.active) .phone{
+    height:100dvh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+  }
+}
+#chat.view.active{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#chat .chat-shell{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  flex:1 1 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  padding:0!important;
+  margin:0!important;
+}
+#chat .chathead{
+  width:100%!important;
+  flex:0 0 auto!important;
+  min-height:68px!important;
+  padding:7px 15px 10px!important;
+  margin:0!important;
+  border-radius:0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.18)!important;
+  background:rgba(248,247,252,.13)!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(20px) saturate(115%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(115%)!important;
+}
+#chat .chat-music-glass{
+  flex:0 0 auto!important;
+  margin:8px 14px 4px!important;
+  width:calc(100% - 28px)!important;
+}
+#chat .messages{
+  flex:1 1 0!important;
+  width:100%!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding:12px 14px 18px!important;
+  margin:0!important;
+  gap:13px!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#chat .msg{max-width:88%!important}
+#chat .composer{
+  position:relative!important;
+  z-index:5!important;
+  flex:0 0 auto!important;
+  width:calc(100% - 24px)!important;
+  margin:7px 12px calc(9px + env(safe-area-inset-bottom))!important;
+}
+#chat .emoji-picker,
+#chat .chat-drawer-panel,
+#chat .msg-action-sheet{
+  z-index:20!important;
+}
+@media(max-width:380px){
+  #chat .chathead{padding-left:12px!important;padding-right:12px!important}
+  #chat .messages{padding-left:10px!important;padding-right:10px!important}
+  #chat .composer{width:calc(100% - 20px)!important;margin-left:10px!important;margin-right:10px!important}
+}
+
 </style>
 </head>
 <body>
