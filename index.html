@@ -2813,21 +2813,19 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
       </i>
       <span>查看手机</span>
     </button>
+<button class="app" data-open="moments" aria-label="动态">
+      <i class="appicon"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg></i>
+      <span>动态</span>
+    </button>
     <button class="app" data-open="diary" aria-label="交换日记">
       <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h7"/><path d="m14 14 1.2 1.2L18 12.5"/></svg></i>
       <span>交换日记</span>
-    </button>
-<button class="app" data-open="moments">
-      <i class="appicon">
-        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>
-      </i>
-      <span>动态</span>
     </button>
 
     
     
   </div>
-  <div class="home-library-grid" aria-label="桌面工具">
+  <div class="home-library-grid" aria-label="桌面快捷应用">
 <button class="app" data-open="settings" aria-label="设置">
       <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.7 3.4h4.6l.55 2.1a7 7 0 0 1 1.55.9l2.05-.65 2.3 4-1.5 1.55c.12.5.12 1 0 1.5l1.5 1.55-2.3 4-2.05-.65a7 7 0 0 1-1.55.9l-.55 2.1H9.7l-.55-2.1a7 7 0 0 1-1.55-.9l-2.05.65-2.3-4 1.5-1.55a6 6 0 0 1 0-1.5l-1.5-1.55 2.3-4 2.05.65a7 7 0 0 1 1.55-.9z"/><circle cx="12" cy="12" r="3"/></svg></i>
       <span>设置</span>
@@ -5680,3 +5678,48 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 </body>
 </html>
+
+<style>
+/* Bottom shortcuts: one shared glass dock, icons only */
+.home-library-grid{
+  display:flex!important;
+  align-items:center;
+  justify-content:space-evenly;
+  gap:0!important;
+  width:calc(100% - 12px);
+  margin:18px auto 8px!important;
+  padding:18px 12px!important;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:48px!important;
+  background:rgba(255,255,255,.66)!important;
+  box-shadow:0 12px 30px rgba(55,50,65,.07),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+}
+.home-library-grid .app{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.home-library-grid .app span{display:none!important}
+.home-library-grid .appicon{
+  width:62px!important;
+  height:62px!important;
+  border:0!important;
+  border-radius:20px!important;
+  background:rgba(255,255,255,.78)!important;
+  box-shadow:0 5px 14px rgba(55,50,65,.06),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.home-library-grid .appicon svg{width:27px!important;height:27px!important}
+@media(max-width:380px){
+  .home-library-grid{padding:14px 7px!important}
+  .home-library-grid .appicon{width:54px!important;height:54px!important}
+}
+</style>
