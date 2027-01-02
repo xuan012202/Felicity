@@ -2717,6 +2717,14 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
 .home-library-grid .appicon svg{width:21px;height:21px}
 .home-library-grid .app span{font-size:11px!important}
 @media(max-width:360px){.home-app-grid{gap:11px 8px!important}.home-app-grid .appicon{width:56px;height:56px}.home-library-grid{gap:9px}.home-library-grid .app{padding:9px 4px}}
+
+/* Desktop rows: 6 primary apps, 2 social apps, 3 utilities */
+.home-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:13px 12px!important}
+.home-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;padding:3px 4px 8px}
+.home-library-grid .app{min-width:0;padding:9px 3px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.home-library-grid .appicon{width:42px;height:42px;border-radius:14px}
+.home-library-grid .appicon svg{width:21px;height:21px}
+.home-library-grid .app span{font-size:10px!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2805,39 +2813,25 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
       </i>
       <span>查看手机</span>
     </button>
-    <button class="app" data-open="moments">
+    <button class="app" data-open="diary" aria-label="交换日记">
+      <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h7"/><path d="m14 14 1.2 1.2L18 12.5"/></svg></i>
+      <span>交换日记</span>
+    </button>
+<button class="app" data-open="moments">
       <i class="appicon">
         <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>
       </i>
       <span>动态</span>
     </button>
 
-    <button class="app" data-open="settings" aria-label="设置">
+    
+    
+  </div>
+  <div class="home-library-grid" aria-label="桌面工具">
+<button class="app" data-open="settings" aria-label="设置">
       <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.7 3.4h4.6l.55 2.1a7 7 0 0 1 1.55.9l2.05-.65 2.3 4-1.5 1.55c.12.5.12 1 0 1.5l1.5 1.55-2.3 4-2.05-.65a7 7 0 0 1-1.55.9l-.55 2.1H9.7l-.55-2.1a7 7 0 0 1-1.55-.9l-2.05.65-2.3-4 1.5-1.55a6 6 0 0 1 0-1.5l-1.5-1.55 2.3-4 2.05.65a7 7 0 0 1 1.55-.9z"/><circle cx="12" cy="12" r="3"/></svg></i>
       <span>设置</span>
     </button>
-    <button class="app" data-open="diary" aria-label="交换日记">
-      <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h7"/><path d="m14 14 1.2 1.2L18 12.5"/></svg></i>
-      <span>交换日记</span>
-    </button>
-  </div>
-  <!-- Bottom Widgets -->
-  <div class="home-bottom-widgets">
-    <div class="widget widget-weather">
-      <svg class="weather-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg>
-      <div>
-        <div class="weather-temp">3°C</div>
-        <div class="weather-desc">多云</div>
-      </div>
-    </div>
-    <label class="widget widget-image-card" aria-label="更换桌面图片">
-      <img id="homeMiniPhoto" alt="桌面小组件照片" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23c7c5d2'/%3E%3Cstop offset='1' stop-color='%23eeeaf2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='180' fill='url(%23g)'/%3E%3Cpath d='M0 145Q75 90 150 135T300 115V180H0Z' fill='%23aaa6b8' opacity='.5'/%3E%3C/svg%3E">
-      <span class="widget-image-edit"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      <input id="miniWidgetPhoto" type="file" accept="image/*" hidden>
-    </label>
-  </div>
-
-  <div class="home-library-grid" aria-label="资料工具">
     <button class="app" data-open="replies">
       <i class="appicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 10h5M9 14h7"/></svg></i>
       <span>字卡库</span>
@@ -2937,11 +2931,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
         <input id="widgetPhoto" type="file" accept="image/*" class="field beautify-file">
         <input id="widgetPhotoUrl" class="field beautify-url" placeholder="桌面照片 URL">
       </div>
-      <div class="beautify-upload-row">
-        <label for="miniWidgetPhotoSetting">小照片</label>
-        <input id="miniWidgetPhotoSetting" type="file" accept="image/*" class="field beautify-file">
-        <input id="miniWidgetPhotoUrl" class="field beautify-url" placeholder="小图片组件 URL">
-      </div>
+      
     </div>
   </details>
 
@@ -5560,10 +5550,6 @@ $("#resetIcons").onclick=()=>{data.iconImages={};save();renderIconSettings();app
 renderIconSettings();applyCustomIcons();
 $("#widgetPhotoUrl").onchange=()=>{const url=$("#widgetPhotoUrl").value.trim();if(url){data.settings.widgetPhoto=url;$("#homePhoto").src=url;save();toast("桌面照片已更新")}};
 $("#widgetPhoto").onchange=e=>{const f=e.target.files?.[0];if(!f)return;imageToDataURL(f,1600,.86).then(url=>{data.settings.widgetPhoto=url;$("#homePhoto").src=url;$("#widgetPhotoUrl").value="";save();toast("桌面照片已更新")}).catch(()=>toast("图片读取失败"))};
-$("#miniWidgetPhoto").onchange=e=>{const f=e.target.files?.[0];if(!f)return;imageToDataURL(f,1200,.86).then(url=>{data.settings.miniWidgetPhoto=url;$("#homeMiniPhoto").src=url;save();toast("小组件图片已更新")}).catch(()=>toast("图片读取失败"))};
-$("#miniWidgetPhotoSetting").onchange=e=>{const f=e.target.files?.[0];if(!f)return;imageToDataURL(f,1200,.86).then(url=>{data.settings.miniWidgetPhoto=url;$("#homeMiniPhoto").src=url;save();toast("小组件图片已更新")}).catch(()=>toast("图片读取失败"))};
-$("#miniWidgetPhotoUrl").onchange=()=>{const url=$("#miniWidgetPhotoUrl").value.trim();if(/^https?:\/\//i.test(url)){data.settings.miniWidgetPhoto=url;$("#homeMiniPhoto").src=url;save();toast("小组件图片已更新")}};
-
 // Home & Status clock
 function tick(){
   const d=new Date();
@@ -5635,7 +5621,6 @@ $("#beautifyWallpaper").onchange=e=>{
 // Init visual defaults from saved data
 applyDesktopWallpaper(data.settings.wallpaper||"");
 if(data.settings.widgetPhoto) { $("#homePhoto").src=data.settings.widgetPhoto; if($("#widgetPhotoUrl"))$("#widgetPhotoUrl").value=/^https?:/i.test(data.settings.widgetPhoto)?data.settings.widgetPhoto:""; }
-if(data.settings.miniWidgetPhoto){$("#homeMiniPhoto").src=data.settings.miniWidgetPhoto;if($("#miniWidgetPhotoUrl"))$("#miniWidgetPhotoUrl").value=/^https?:/i.test(data.settings.miniWidgetPhoto)?data.settings.miniWidgetPhoto:""}
 renderAnniversary();ensureDailySearches();
 applyCustomIcons();
 if(data.settings.chatBg) $("#messages").style.background=`center/cover fixed url(${data.settings.chatBg})`;
