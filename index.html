@@ -3950,6 +3950,12 @@ musicAudio.ontimeupdate=()=>{
   syncActiveMusicLyric(t);
 };
 musicAudio.onended=()=>{
+  if(musicQueue.length){
+    // Advance the active queue when a track finishes. stepMusic wraps to
+    // the first item after the last item, keeping playlist playback continuous.
+    stepMusic(1);
+    return;
+  }
   musicPlaying=false;$("#musicPlay").innerHTML='<svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>';
   $("#miniPlayToggle").innerHTML='<svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>';
   $("#musicCover").classList.remove("spinning");syncMusicWidget();
