@@ -2209,9 +2209,8 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
 #moments .moments-head{min-height:72px;margin:0 0 18px;align-items:center;}
 #moments .moments-head .head-left{gap:10px;align-items:center;}
 #moments .moments-head .back{width:38px;height:38px;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.86);}
-#moments .moments-title-wrap{position:relative;padding:0 0 12px;}
+#moments .moments-title-wrap{position:relative;padding:0;}
 #moments .moments-title-wrap h2{font-size:27px;line-height:1.2;font-weight:700;letter-spacing:1px;color:#292731;}
-#moments .moments-title-line{position:absolute;width:150px;height:23px;left:0;bottom:-3px;overflow:visible;fill:none;stroke:#777182;stroke-width:1.15;stroke-linecap:round;opacity:.8;}
 #moments .head-right{gap:10px;}
 #moments .moments-friend-label{font-size:11px;color:#8a8591;}
 #moments .moments-add{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.92);font-size:27px;line-height:1;color:#302e37;box-shadow:0 4px 12px rgba(60,55,74,.05);}
@@ -3063,7 +3062,7 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
   <div class="head moments-head">
     <div class="head-left">
       <button class="back" onclick="goBack()" aria-label="返回"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-      <div class="moments-title-wrap"><h2>动态</h2><svg class="moments-title-line" viewBox="0 0 190 28" aria-hidden="true"><path d="M2 22 C40 28 69 9 91 13 C103 15 105 4 96 4 C85 4 88 20 103 20 C121 20 143 8 188 5"/></svg></div>
+      <div class="moments-title-wrap"><h2>动态</h2></div>
     </div>
     <div class="head-right"><span class="moments-friend-label">好友动态</span><button class="moments-add" id="momentQuickAdd" aria-label="发布动态">＋</button></div>
   </div>
@@ -4162,7 +4161,7 @@ function renderMoments(){
   return `<article class="card moment-card">
    <div class="moment-head">
     <img class="moment-avatar" src="${esc(avatar)}" alt="">
-    <div class="moment-author"><div class="moment-name">${esc(name)} <span class="moment-heart">♡</span></div><div class="moment-time">${esc(x.time||"刚刚")}</div></div>
+    <div class="moment-author"><div class="moment-name">${esc(name)} <span class="moment-heart">♡</span></div><div class="moment-time">${esc((Number(x.time)||Number(x.createdAt))?new Date(Number(x.time)||Number(x.createdAt)).toLocaleString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}):(x.time||""))}</div></div>
     <div class="moment-actions"><button class="pill" data-edit-moment="${i}">编辑</button><button class="pill danger" data-delete-moment="${i}">删除</button></div>
    </div>
    ${x.text?`<p class="moment-text">${esc(x.text)}</p>`:""}
@@ -4179,7 +4178,7 @@ function renderMoments(){
 function scheduleMoment(){const base=Math.max(1,Number(data.settings.momentInterval)||180);data.nextMomentAt=Date.now()+base*60000*(.65+Math.random()*.9);save()}
 function momentHeartbeat(){if(!data.nextMomentAt)scheduleMoment();if(Date.now()>=data.nextMomentAt){const lines=["刚刚路过一家很好看的小店。","今天的天气意外地不错。","想把这首歌分享给你。","忙完啦，终于可以休息一会儿。","今天也有认真吃饭。","突然想起之前说过的那件事。","晚上散步的时候拍到的。","最近发现了一个很喜欢的东西。"];
  const images=[svgSky,svgFlower,svgSea,svgWindow];const withImage=Math.random()<.42;
- data.moments.push({id:crypto.randomUUID(),from:"them",text:lines[Math.floor(Math.random()*lines.length)],image:withImage?images[Math.floor(Math.random()*images.length)]:"",time:"刚刚",commentsList:[]});scheduleMoment();save();if(currentViewId()==="moments")renderMoments();}}
+ data.moments.push({id:crypto.randomUUID(),from:"them",text:lines[Math.floor(Math.random()*lines.length)],image:withImage?images[Math.floor(Math.random()*images.length)]:"",time:Date.now(),commentsList:[]});scheduleMoment();save();if(currentViewId()==="moments")renderMoments();}}
 setInterval(momentHeartbeat,60000);
 
 $("#addNote").onclick=()=>{
@@ -5231,6 +5230,18 @@ save();
  });
  const music=document.getElementById("chatMusicBar");
  if(music)music.addEventListener("click",()=>openView("music"));
+ $("#momentQuickAdd").onclick=()=>{$("#momentDraft")?.focus();$("#momentDraft")?.scrollIntoView({behavior:"smooth",block:"center"})};
+ function syncMomentsComposeAvatar(){const el=$("#momentsComposeAvatar");if(el)el.src=data.profile.myAvatarImage||svgFlower}
+ syncMomentsComposeAvatar();
+ $("#publishMoment").onclick=()=>{
+   const draft=$("#momentDraft"),imageInput=$("#momentImageUrl");
+   const text=(draft?.value||"").trim(),image=(imageInput?.value||"").trim();
+   if(!text&&!image){toast("写点内容再发布吧");return}
+   data.moments=data.moments||[];
+   data.moments.push({id:crypto.randomUUID(),from:"me",text,image,time:Date.now(),commentsList:[]});
+   if(draft)draft.value="";if(imageInput)imageInput.value="";
+   save();renderMoments();toast("动态已发布");
+ };
 })();
 </script>
 <script>
@@ -5244,7 +5255,3 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 </body>
 </html>
-$("#momentQuickAdd").onclick=()=>{$("#momentDraft")?.focus();$("#momentDraft")?.scrollIntoView({behavior:"smooth",block:"center"})};
-function syncMomentsComposeAvatar(){const el=$("#momentsComposeAvatar");if(el)el.src=data.profile.myAvatarImage||svgFlower}
-syncMomentsComposeAvatar();
-
