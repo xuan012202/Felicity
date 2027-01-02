@@ -1825,6 +1825,95 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   #chat .chat-actions button svg{width:22px;height:22px}
 }
 
+
+/* Final compact chat composition: remove the heavy header card */
+#chat .chathead{
+  min-height:68px!important;
+  padding:5px 3px 10px!important;
+  background:rgba(255,255,255,.075)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(18px) saturate(112%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(112%)!important;
+}
+#chat .chathead .person{gap:10px!important}
+#chat .chathead .avatar{
+  width:48px!important;height:48px!important;flex-basis:48px!important;
+  border-radius:50%!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 3px 12px rgba(35,30,45,.10)!important;
+}
+#chat #personName{font-size:var(--chat-name-font-size,17px)!important;font-weight:650;letter-spacing:0}
+#chat .presence-row{font-size:12px!important;margin-top:3px!important}
+#chat .presence-dot{width:8px!important;height:8px!important}
+#chat .chat-actions{gap:9px!important;height:40px!important}
+#chat .chat-actions button{
+  width:32px!important;height:36px!important;min-width:32px!important;min-height:36px!important;flex-basis:32px!important;
+}
+#chat .chat-actions button svg{width:23px!important;height:23px!important}
+#chat .chat-actions #chatSettingsBtn svg{width:24px!important;height:24px!important}
+#chat .messages{
+  padding:10px 1px 12px!important;
+  gap:12px!important;
+}
+#chat .msg{
+  max-width:88%!important;
+  gap:9px!important;
+  align-items:flex-end!important;
+}
+#chat .msg-avatar{
+  width:42px!important;height:42px!important;flex-basis:42px!important;
+  border-radius:50%!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 3px 11px rgba(40,35,53,.09)!important;
+}
+#chat .msg .bubble{
+  max-width:min(var(--chat-bubble-width,270px),100%)!important;
+  padding:10px 15px!important;
+  border-radius:23px!important;
+  border:1px solid rgba(255,255,255,.64)!important;
+  background:color-mix(in srgb,var(--chat-bubble-them-color,#ffffff) 34%,transparent)!important;
+  box-shadow:0 3px 13px rgba(40,35,53,.045),inset 0 1px 0 rgba(255,255,255,.45)!important;
+  backdrop-filter:blur(20px) saturate(115%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(115%)!important;
+  color:#17151b!important;
+  line-height:1.48!important;
+}
+#chat .msg.me .bubble{
+  background:color-mix(in srgb,var(--chat-bubble-me-color,#ffffff) 34%,transparent)!important;
+  border-bottom-right-radius:8px!important;
+}
+#chat .msg.them .bubble{border-bottom-left-radius:8px!important}
+#chat .time-divider{
+  margin:2px auto 4px!important;
+  padding:4px 11px!important;
+  background:rgba(85,81,99,.20)!important;
+  border:1px solid rgba(255,255,255,.36)!important;
+  font-size:11px!important;
+}
+#chat .composer{
+  min-height:56px!important;
+  padding:6px 9px!important;
+  background:rgba(255,255,255,.42)!important;
+  border:1px solid rgba(255,255,255,.68)!important;
+  border-radius:30px!important;
+  box-shadow:0 4px 15px rgba(45,40,58,.055),inset 0 1px 0 rgba(255,255,255,.58)!important;
+  backdrop-filter:blur(22px) saturate(115%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(115%)!important;
+}
+#chat .composer-plus{width:36px!important;height:36px!important;flex-basis:36px!important}
+#chat .composer-pill{min-height:38px!important}
+@media(max-width:380px){
+  #chat .chathead{padding-left:1px!important;padding-right:1px!important}
+  #chat .chat-actions{gap:5px!important}
+  #chat .chat-actions button{width:29px!important;height:34px!important;min-width:29px!important;min-height:34px!important;flex-basis:29px!important}
+  #chat .chat-actions button svg{width:21px!important;height:21px!important}
+  #chat .msg{max-width:91%!important;gap:7px!important}
+  #chat .msg-avatar{width:38px!important;height:38px!important;flex-basis:38px!important}
+  #chat .msg .bubble{padding:9px 13px!important}
+}
+
 </style>
 </head>
 <body>
