@@ -5680,29 +5680,34 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 </html>
 
 <style>
-/* Bottom shortcuts: one shared glass dock, icons only */
+/* Bottom shortcuts: compact shared glass dock, icons only */
 .home-library-grid{
+  box-sizing:border-box!important;
   display:flex!important;
   align-items:center;
   justify-content:space-evenly;
-  gap:0!important;
-  width:calc(100% - 12px);
-  margin:18px auto 8px!important;
-  padding:18px 12px!important;
+  gap:8px!important;
+  width:calc(100% - 36px)!important;
+  max-width:520px;
+  min-width:0;
+  margin:12px auto 6px!important;
+  padding:9px 14px!important;
   border:1px solid rgba(255,255,255,.88);
-  border-radius:48px!important;
+  border-radius:34px!important;
   background:rgba(255,255,255,.66)!important;
-  box-shadow:0 12px 30px rgba(55,50,65,.07),inset 0 1px 0 rgba(255,255,255,.95);
+  box-shadow:0 8px 22px rgba(55,50,65,.06),inset 0 1px 0 rgba(255,255,255,.95);
   backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);
+  overflow:hidden;
 }
 .home-library-grid .app{
+  box-sizing:border-box!important;
   flex:1 1 0;
   min-width:0;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:8px 0!important;
+  padding:4px 0!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
@@ -5710,16 +5715,19 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 }
 .home-library-grid .app span{display:none!important}
 .home-library-grid .appicon{
-  width:62px!important;
-  height:62px!important;
+  box-sizing:border-box!important;
+  flex:0 0 46px;
+  width:46px!important;
+  height:46px!important;
   border:0!important;
-  border-radius:20px!important;
+  border-radius:15px!important;
   background:rgba(255,255,255,.78)!important;
-  box-shadow:0 5px 14px rgba(55,50,65,.06),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  box-shadow:0 4px 11px rgba(55,50,65,.05),inset 0 1px 0 rgba(255,255,255,.95)!important;
 }
-.home-library-grid .appicon svg{width:27px!important;height:27px!important}
+.home-library-grid .appicon svg{width:22px!important;height:22px!important}
 @media(max-width:380px){
-  .home-library-grid{padding:14px 7px!important}
-  .home-library-grid .appicon{width:54px!important;height:54px!important}
+  .home-library-grid{width:calc(100% - 30px)!important;padding:8px 10px!important;gap:5px!important}
+  .home-library-grid .appicon{flex-basis:42px;width:42px!important;height:42px!important}
+  .home-library-grid .appicon svg{width:20px!important;height:20px!important}
 }
 </style>
