@@ -4407,16 +4407,7 @@ renderPhoneAppManager();
 diaryHeartbeat();
 momentHeartbeat();
 save();
-</script>
-<script>
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" })
-      .catch(error => console.warn("Felicity service worker registration failed:", error));
-  });
-}
-</script>
- 
+
 // Native device gallery picker for the current user's outgoing chat images.
 (()=>{
  const picker=document.getElementById("chatImageInput");
@@ -4437,6 +4428,15 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
  const music=document.getElementById("chatMusicBar");
  if(music)music.addEventListener("click",()=>openView("music"));
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(error => console.warn("Felicity service worker registration failed:", error));
+  });
+}
+</script>
 
 </body>
 </html>
