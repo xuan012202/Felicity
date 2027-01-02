@@ -2752,6 +2752,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
 /* Prevent the splash text from flashing before its animation styles load */
 .cover{visibility:hidden;opacity:0}
 </style>
+<style>.statusbar-hidden .statusbar{visibility:hidden!important}</style>
 </head>
 <body>
 <div class="phone">
@@ -2905,6 +2906,10 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
   <details class="beautify-card beautify-accordion" id="beautifyInterfaceSettings">
     <summary class="beautify-card-title"><b>界面设置</b></summary>
     <div class="beautify-card-body">
+      <div class="beautify-setting-row">
+        <span>模拟状态栏</span>
+        <button type="button" id="statusBarToggle" class="switch" role="switch" aria-checked="true" aria-label="显示模拟状态栏"></button>
+      </div>
       <div class="beautify-setting-row">
         <label for="themeSet">界面模式</label>
         <select id="themeSet" class="beautify-select">
@@ -3655,7 +3660,7 @@ const defaults={
   settings:{
     delay:60,replyDelayMinMinutes:60,replyDelayMaxMinutes:300,replyDelayUnit:"seconds",callAnswerMinMinutes:0.5,callAnswerMaxMinutes:3,callHangupRate:10,activeInterval:60,momentInterval:180,momentReplyDelay:3,diarySentences:3,ghostRate:20,stickerRate:15,kaomojiRate:20,mixedRate:15,imageRate:8,
     showName:true,showAvatar:true,quote:true,presence:true,
-    theme:"light",fontSize:16,showTimestamps:false
+    theme:"light",fontSize:16,showTimestamps:false,statusBarVisible:true
   },
   profile:{name:"G",avatar:"G",avatarImage:"",myName:"我",myAvatarImage:""},
   calls:[],
@@ -5594,6 +5599,20 @@ $("#widgetPhoto").onchange=e=>{const f=e.target.files?.[0];if(!f)return;imageToD
     view.insertBefore(bar,view.firstChild);
   });
 })();
+
+// Simulated status-bar visibility setting.
+function applyStatusBarVisibility(){
+  const visible=data.settings.statusBarVisible!==false;
+  document.documentElement.classList.toggle("statusbar-hidden",!visible);
+  const toggle=$("#statusBarToggle");
+  if(toggle){toggle.classList.toggle("on",visible);toggle.setAttribute("aria-checked",String(visible));}
+}
+applyStatusBarVisibility();
+$("#statusBarToggle").onclick=()=>{
+  data.settings.statusBarVisible=data.settings.statusBarVisible===false;
+  applyStatusBarVisibility();
+  save();
+};
 
 // Home & Status clock
 function tick(){
