@@ -4007,10 +4007,18 @@ $("#searchMusic").onclick=async()=>{
     }
     musicQueue.slice(0,10).forEach((s,i)=>{
       const row=document.createElement("div");row.className="music-result";
-      const cover=musicCoverOf(s)||svgSky;
-      row.innerHTML=`<img class="result-cover" src="${esc(cover)}" alt=""><div class="result-info"><b>${esc(s.name)}</b><small>${esc((s.artists||s.ar||[]).map(a=>a.name||a).join(" / "))}</small></div><button>播放</button><button>分享</button><button class="nc-song-add">收藏</button>`;
+      const initialCover=musicCoverOf(s);
+      row.innerHTML=`<img class="result-cover" src="${esc(initialCover||svgSky)}" alt=""><div class="result-info"><b>${esc(s.name)}</b><small>${esc((s.artists||s.ar||[]).map(a=>a.name||a).join(" / "))}</small></div><button>播放</button><button>分享</button><button class="nc-song-add">收藏</button>`;
       const coverImg=row.querySelector(".result-cover");
-      coverImg.onerror=async()=>{if(coverImg.dataset.retried)return;coverImg.dataset.retried="1";const resolved=await resolveMusicCover(s);if(resolved!==svgSky)coverImg.src=resolved;else coverImg.src=svgSky;};
+      let coverLookupStarted=false;
+      const lookupCover=async()=>{
+        if(coverLookupStarted||!s?.id)return;
+        coverLookupStarted=true;
+        const resolved=await resolveMusicCover(s);
+        if(resolved!==svgSky&&coverImg.isConnected)coverImg.src=resolved;
+      };
+      coverImg.onerror=()=>{if(coverImg.dataset.retried)return;coverImg.dataset.retried="1";lookupCover()};
+      if(!initialCover)lookupCover();
       row.querySelectorAll("button")[0].onclick=()=>playMusic(s);
       row.querySelectorAll("button")[1].onclick=()=>addMessage("这首歌想和你一起听："+s.name,"me");
       row.querySelectorAll("button")[2].onclick=()=>{
