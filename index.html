@@ -5751,6 +5751,60 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   border:0!important;box-shadow:none!important;
 }
 </style>
+
+<style>
+/* Neutral monochrome splash: longer, complete sequence */
+.cover{
+  background:linear-gradient(145deg,#f2f2f1 0%,#e6e6e4 48%,#f4f3f1 100%)!important;
+  animation:splash-exit 7.2s ease-in-out forwards!important;
+}
+.cover::before{
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.9),transparent 48%)!important;
+  animation:splash-light 6.5s ease-in-out forwards!important;
+}
+.splash-glow-one{background:rgba(205,205,202,.48)!important;animation:splash-glow-in 5.5s ease forwards!important}
+.splash-glow-two{background:rgba(255,255,255,.9)!important;animation:splash-glow-in 5.5s .25s ease forwards!important}
+.splash-orbit-one{border-color:rgba(255,255,255,.88)!important;animation:splash-orbit-in 3.2s .35s ease forwards,splash-orbit-drift 18s 3.2s linear infinite!important}
+.splash-orbit-two{border-color:rgba(125,125,125,.18)!important;animation:splash-orbit-in 3.2s .65s ease forwards,splash-orbit-drift 22s 3.2s linear infinite reverse!important}
+.cover .splash-content{
+  font-size:initial!important;
+  letter-spacing:normal!important;
+  font-family:inherit!important;
+  animation:splash-content-in 1.5s .65s cubic-bezier(.2,.7,.2,1) both!important;
+}
+.cover .splash-mark{animation:splash-mark-in 1.35s .8s ease forwards!important}
+.cover .splash-mark span{border-color:rgba(105,105,105,.55)!important}
+.cover .splash-mark i{background:#999!important}
+.cover .splash-wordmark{
+  color:#555!important;
+  animation:splash-word-in 1.8s 1.25s cubic-bezier(.2,.7,.2,1) forwards!important;
+}
+.cover .splash-caption{
+  color:rgba(80,80,80,.62)!important;
+  animation:splash-caption-in 1.2s 2.1s ease forwards!important;
+}
+.cover .splash-progress{
+  background:rgba(90,90,90,.13)!important;
+  animation:splash-caption-in .8s 2.4s ease forwards!important;
+}
+.cover .splash-progress i{
+  background:linear-gradient(90deg,transparent,#777,transparent)!important;
+  animation:splash-progress 3.3s 2.7s ease-in-out forwards!important;
+}
+@keyframes splash-exit{
+  0%,88%{opacity:1;visibility:visible}
+  100%{opacity:0;visibility:hidden;pointer-events:none}
+}
+@keyframes splash-light{
+  0%{opacity:0;transform:scale(.84)}
+  45%{opacity:1;transform:scale(1.05)}
+  100%{opacity:.78;transform:scale(1.14)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cover{animation:splash-exit 7.2s ease-in-out forwards!important}
+}
+</style>
+
 </body>
 </html>
 
