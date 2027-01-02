@@ -2248,6 +2248,49 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
 #moments .moment-card .diary-reply button{height:42px;padding:0 14px;border-radius:13px;background:#777183;color:white;font-size:12px;}
 #moments .moments-empty{margin-left:-24px;padding:20px;text-align:center;}
 @media(max-width:390px){#moments.moments-view{padding-left:13px;padding-right:13px}#moments .moments-friend-label{display:none}#moments .moment-actions .pill{padding:6px 9px}#moments .moment-avatar{width:42px;height:42px;flex-basis:42px}#moments .moments-compose-avatar{width:42px;height:42px;flex-basis:42px}#moments .moment-card{padding:13px 11px}}
+
+/* Settings page visual refresh — scoped to settings only */
+#settings.view{padding:18px 14px 34px;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55),transparent 42%),linear-gradient(155deg,#e9e7ed 0%,#f1eff3 55%,#e8e6ec 100%);}
+#settings>.head{min-height:48px;margin:0 0 18px;padding:0 2px;}
+#settings>.head h2{font-size:18px;font-weight:650;letter-spacing:.2px;color:#292731;}
+#settings>.head .back{width:36px;height:36px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.58);}
+#settings .icon-btn{width:36px;height:36px;border:1px solid rgba(255,255,255,.78);border-radius:50%;background:rgba(255,255,255,.42);}
+#settings .profile-card{min-height:94px;margin:0 0 15px;padding:15px 16px;border:1px solid rgba(255,255,255,.9);border-radius:25px;background:rgba(255,255,255,.58);box-shadow:0 8px 24px rgba(54,49,67,.045);}
+#settings .profile-card .avatar{width:54px;height:54px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.9);}
+#settings .profile-card .avatar img{width:100%;height:100%;object-fit:cover;}
+#settings .profile-name{font-size:16px;font-weight:700;color:#302d38;}
+#settings .profile-sub{font-size:12px;margin-top:5px;color:#918b99;}
+#settings .settings-section-label{padding:8px 4px 7px;font-size:14px;font-weight:700;letter-spacing:.2px;color:#393541;}
+#settings .settings-group{margin:0 0 13px;padding:13px 15px;border:1px solid rgba(255,255,255,.9);border-radius:24px;background:rgba(255,255,255,.57);box-shadow:0 7px 22px rgba(54,49,67,.04);}
+#settings .settings-subtitle{padding:2px 1px 9px;font-size:13px;font-weight:700;color:#393541;}
+#settings .settings-group .field{width:100%;min-width:0;min-height:44px;padding:0 13px;border:1px solid rgba(255,255,255,.9);border-radius:15px;background:rgba(255,255,255,.7);color:#45414d;font-size:13px;box-shadow:0 3px 10px rgba(54,49,67,.025);}
+#settings .profile-settings-grid{gap:9px;}
+#settings .glass-upload{min-height:44px;border:1px solid rgba(255,255,255,.9);border-radius:15px;background:rgba(255,255,255,.38);font-size:13px;color:#4d4856;}
+#settings .settings-group .set-row{min-height:48px;padding:11px 1px;border-bottom:1px solid rgba(105,99,117,.10);font-size:13px;color:#393541;}
+#settings .set-row:last-child{border-bottom:0;}
+#settings .set-icon{width:23px;height:23px;color:#716b7d;}
+#settings .set-icon svg{width:18px;height:18px;}
+#settings .set-val{font-size:12px;color:#928c99;}
+#settings .switch{flex:0 0 auto;}
+#settings .probability-settings{padding:13px 15px;}
+#settings .prob-section-title{margin-top:8px;padding:12px 1px 3px;border-top:1px solid rgba(105,99,117,.10);font-size:11px;font-weight:700;color:#8b8592;}
+#settings .prob-row{min-height:46px;padding:10px 1px;}
+#settings .prob-row .set-left,#settings .prob-label{font-size:12px;}
+#settings .prob-range-row{padding:11px 1px;border-bottom:1px solid rgba(105,99,117,.09);}
+#settings .prob-range{padding-left:29px;gap:7px;}
+#settings .prob-input{width:54px;max-width:25vw;min-height:34px;border:1px solid rgba(130,120,145,.16);border-radius:11px;background:rgba(255,255,255,.72);font-size:12px;}
+#settings .settings-extra-group .stack{gap:9px;}
+#settings .settings-extra-group .glass-toggle{min-height:42px;padding:7px 2px;border-bottom:1px solid rgba(105,99,117,.09);font-size:13px;color:#45414d;}
+#settings .settings-extra-group .row{flex-wrap:wrap;gap:8px;margin-top:10px;}
+#settings .settings-other-group{padding-top:2px;padding-bottom:2px;}
+#settings .logout-btn{min-height:48px;margin-top:8px;border:1px solid rgba(255,255,255,.92);border-radius:17px;background:rgba(255,255,255,.58);font-size:14px;font-weight:600;color:#45414d;box-shadow:0 5px 16px rgba(54,49,67,.04);}
+@media(max-width:390px){
+ #settings.view{padding-left:12px;padding-right:12px;}
+ #settings .settings-group{padding-left:13px;padding-right:13px;border-radius:21px;}
+ #settings .profile-card{padding:13px 14px;}
+ #settings .prob-range{padding-left:24px;gap:5px;}
+ #settings .prob-input{width:48px;}
+}
 </style>
 </head>
 <body>
@@ -2610,11 +2653,12 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
       <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23cbc7d8'/%3E%3Ccircle cx='38' cy='40' r='16' fill='%23f8f6fa'/%3E%3Ccircle cx='64' cy='50' r='18' fill='%23efebf5'/%3E%3Ccircle cx='50' cy='68' r='14' fill='%23e2ddeb'/%3E%3C/svg%3E" alt="">
     </div>
     <div class="profile-info">
-      <div class="profile-name"><span id="settingsName">Felicity</span> ♡</div>
+      <div class="profile-name"><span id="settingsName">Felicity</span></div>
       <div class="profile-sub">属于我们的空间 ›</div>
     </div>
   </div>
 
+  <div class="settings-section-label">个人设置</div>
   <div class="card settings-group profile-settings-grid">
     <div class="settings-subtitle">双方头像与昵称</div>
     <input id="myNameSet" class="field" placeholder="我的昵称">
@@ -2628,7 +2672,7 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     <label class="glass-upload"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3h16v-3"/></svg>上传通话背景<input id="callBackgroundFile" type="file" accept="image/*"></label>
   </div>
 
-  <!-- Group 1 -->
+  <div class="settings-section-label">聊天与功能</div>
   <div class="card settings-group">
     <div class="settings-subtitle">时间与自动行为</div>
     <div class="set-row" data-open="replies" style="cursor:pointer">
@@ -2658,7 +2702,6 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     </div>
   </div>
 
-  <!-- Group 2 -->
   <div class="card settings-group">
     <div class="set-row">
       <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>功能管理</div>
@@ -2672,7 +2715,6 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
 
 
 
-  <!-- Chat behavior settings -->
   <div class="card settings-group probability-settings">
     <div class="settings-subtitle">聊天概率调整</div>
     <div class="prob-section-title">主动行为</div>
@@ -2698,9 +2740,8 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     <div class="prob-note">对方推歌频率：纯随机</div>
   </div>
 
-  <!-- Other settings retained from the original page -->
-  <!-- Extra controls kept accessible in collapsible card for full functionality -->
-  <div class="card">
+  <div class="settings-section-label">隐私与数据</div>
+  <div class="card settings-group settings-extra-group">
     <div class="row" style="margin-bottom:8px">
       <b style="font-size:13px">聊天概率调整</b>
       <span class="muted">展开/收起</span>
@@ -2721,6 +2762,12 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     </div>
   </div>
 
+  <div class="settings-section-label">其他</div>
+  <div class="card settings-group settings-other-group">
+    <div class="set-row" data-open="beautify" style="cursor:pointer">
+      <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.3-3.1 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/></svg></span>界面与外观</div><span class="set-val">个性化设置 ›</span>
+    </div>
+  </div>
   <button class="logout-btn" id="logoutBtn">退出登录</button>
 </section>
 
