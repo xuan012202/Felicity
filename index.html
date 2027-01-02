@@ -1592,6 +1592,136 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
 #chat .msg .bubble img{max-width:100%}
 #chat .chat-music-glass{display:none}
 
+
+
+/* Chat visual alignment with the supplied frosted-glass reference */
+#chat{
+  padding:calc(env(safe-area-inset-top) + 9px) 13px calc(env(safe-area-inset-bottom) + 10px);
+}
+#chat .chathead{
+  min-height:70px;
+  padding:7px 5px 15px;
+  border-bottom:1px solid rgba(255,255,255,.24);
+}
+#chat .person{gap:12px}
+#chat .chathead .avatar{
+  width:52px;height:52px;flex:0 0 52px;
+  border:1.5px solid rgba(255,255,255,.82);
+  box-shadow:0 5px 18px rgba(45,39,59,.14);
+}
+#chat #personName{font-size:17px;letter-spacing:.1px}
+#chat .presence-row{font-size:12px;margin-top:4px}
+#chat .chat-actions{gap:10px}
+#chat .chat-actions button{
+  width:34px;height:36px;
+  font-size:22px;
+}
+#chat .chat-music-glass{
+  min-height:52px;
+  margin:9px 0 7px;
+  padding:0 17px;
+  border-radius:28px;
+  background:rgba(255,255,255,.42);
+  border-color:rgba(255,255,255,.72);
+  box-shadow:0 6px 20px rgba(48,42,62,.07),inset 0 1px 0 rgba(255,255,255,.7);
+  font-size:14px;
+}
+#chat .messages{
+  padding:16px 2px 18px;
+  gap:18px;
+}
+#chat .time-divider{
+  align-self:center;
+  margin:4px auto 7px;
+  padding:5px 13px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:18px;
+  background:rgba(90,86,104,.22);
+  color:rgba(255,255,255,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  font-size:11px;
+}
+#chat .msg{
+  max-width:88%;
+  gap:12px;
+}
+#chat .msg-avatar{
+  width:48px;height:48px;flex:0 0 48px;
+  border:1.5px solid rgba(255,255,255,.78);
+  box-shadow:0 4px 15px rgba(40,35,53,.12);
+}
+#chat .bubble{
+  padding:12px 17px;
+  border-radius:26px;
+  background:rgba(255,255,255,.48);
+  border:1px solid rgba(255,255,255,.72);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:0 5px 18px rgba(48,42,62,.055),inset 0 1px 0 rgba(255,255,255,.62);
+  color:#17151b;
+  line-height:1.55;
+}
+#chat .msg.me .bubble{
+  background:rgba(255,255,255,.48);
+  border-color:rgba(255,255,255,.72);
+  color:#17151b;
+  border-bottom-right-radius:10px;
+}
+#chat .msg.them .bubble{border-bottom-left-radius:10px}
+#chat .quote{color:#777180}
+#chat .stamp{color:#302d37}
+#chat .composer{
+  gap:0;
+  padding:8px 10px;
+  min-height:58px;
+  border:1px solid rgba(255,255,255,.78);
+  border-radius:32px;
+  background:rgba(255,255,255,.48);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  box-shadow:0 6px 20px rgba(45,40,58,.075),inset 0 1px 0 rgba(255,255,255,.7);
+}
+#chat .composer-plus{
+  width:38px;height:38px;flex:0 0 38px;
+  background:transparent;border:0;box-shadow:none;
+  color:#17151b;
+}
+#chat .composer-pill{
+  min-height:40px;
+  padding:2px 4px 2px 12px;
+  gap:7px;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+#chat .composer-pill:before{
+  content:"";
+  width:1px;height:27px;flex:0 0 1px;
+  margin-right:5px;
+  background:rgba(65,60,75,.28);
+}
+#chat .composer-pill input{font-size:14px}
+#chat .composer-emoji,#chat .composer-image{width:34px;height:36px;flex-basis:34px}
+#chat .composer-emoji svg,#chat .composer-image svg{width:23px;height:23px}
+#chat .composer-send{width:35px;height:36px;flex-basis:35px}
+#chat .composer-send svg{width:25px;height:25px}
+#chat .chat-drawer-panel{
+  border-radius:25px;
+  background:rgba(250,249,252,.78);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 10px 32px rgba(42,37,55,.12);
+}
+@media(max-width:380px){
+  #chat .msg{max-width:94%;gap:8px}
+  #chat .msg-avatar{width:40px;height:40px;flex-basis:40px}
+  #chat .chathead .avatar{width:46px;height:46px;flex-basis:46px}
+  #chat .bubble{padding:10px 14px}
+}
+
 </style>
 </head>
 <body>
