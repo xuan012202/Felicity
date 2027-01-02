@@ -6013,3 +6013,18 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   filter:none!important;
 }
 </style>
+
+<style>
+/* Remove the extra frosted white layer behind the bottom shortcuts; keep the capsule */
+.home-library-grid .app,
+.home-library-grid .appicon{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+.home-library-grid .app{
+  border:0!important;
+  box-shadow:none!important;
+}
+</style>
