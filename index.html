@@ -1839,8 +1839,9 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
 }
 #chat .chathead .person{gap:10px!important}
 #chat .chathead .avatar{
-  width:48px!important;height:48px!important;flex-basis:48px!important;
-  border-radius:50%!important;
+  width:var(--chat-avatar-size,34px)!important;
+  height:var(--chat-avatar-size,34px)!important;
+  flex-basis:var(--chat-avatar-size,34px)!important;
   border:1px solid rgba(255,255,255,.78)!important;
   box-shadow:0 3px 12px rgba(35,30,45,.10)!important;
 }
@@ -1863,8 +1864,9 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   align-items:flex-end!important;
 }
 #chat .msg-avatar{
-  width:42px!important;height:42px!important;flex-basis:42px!important;
-  border-radius:50%!important;
+  width:var(--chat-message-avatar-size,48px)!important;
+  height:var(--chat-message-avatar-size,48px)!important;
+  flex-basis:var(--chat-message-avatar-size,48px)!important;
   border:1px solid rgba(255,255,255,.82)!important;
   box-shadow:0 3px 11px rgba(40,35,53,.09)!important;
 }
