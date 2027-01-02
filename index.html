@@ -2723,6 +2723,27 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
 .home-library-grid .appicon svg{width:21px;height:21px}
 .home-library-grid .app span{font-size:10px!important;white-space:nowrap}
 </style>
+<style>
+/* Home layout: distribute the dashboard vertically on tall phone screens */
+#home.screen{
+  min-height:100dvh!important;
+  padding-top:clamp(28px,4.5dvh,76px)!important;
+  padding-bottom:max(24px,env(safe-area-inset-bottom))!important;
+  gap:clamp(14px,2.1dvh,30px)!important;
+}
+#home .home-app-grid{
+  margin-top:clamp(10px,2.2dvh,34px)!important;
+}
+#home .home-library-grid{
+  margin-top:auto!important;
+  margin-bottom:clamp(12px,3dvh,44px)!important;
+}
+@media(max-height:700px){
+  #home.screen{padding-top:22px!important;gap:12px!important}
+  #home .home-app-grid{margin-top:8px!important}
+  #home .home-library-grid{margin-bottom:10px!important}
+}
+</style>
 </head>
 <body>
 <div class="phone">
