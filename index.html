@@ -2490,6 +2490,89 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
 #settings .settings-accordion>.settings-accordion-title{gap:0;}
 #beautify .beautify-card-title{gap:0;}
 #beautify .beautify-symbol{display:none!important;}
+
+/* Soft glass treatment for the icon/photo customizer. */
+#beautify .icon-customizer{
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(246,244,250,.46));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 12px 34px rgba(64,59,76,.07),inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter:blur(28px) saturate(1.18);
+  -webkit-backdrop-filter:blur(28px) saturate(1.18);
+}
+#beautify .icon-customizer .beautify-card-title{
+  padding:20px 20px 15px;
+  background:linear-gradient(110deg,rgba(255,255,255,.38),rgba(255,255,255,.08));
+  border-bottom:1px solid rgba(255,255,255,.55);
+}
+#beautify .icon-customizer .beautify-card-body{
+  margin:12px;
+  padding:13px;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:21px;
+  background:rgba(255,255,255,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+#beautify .icon-customizer .beautify-help{
+  padding:2px 3px 13px;
+  color:#817b89;
+  font-size:12px;
+}
+#beautify .icon-settings-list{gap:12px;margin-top:4px}
+#beautify .icon-setting-row{
+  grid-template-columns:58px minmax(0,1fr);
+  gap:12px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.76);
+  border-radius:19px;
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(245,243,249,.38));
+  box-shadow:0 5px 16px rgba(64,59,76,.035),inset 0 1px 0 rgba(255,255,255,.68);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+#beautify .icon-setting-preview{
+  width:58px;height:58px;border-radius:17px;
+  border:1px solid rgba(255,255,255,.85);
+  background:rgba(232,228,237,.62);
+  box-shadow:0 5px 15px rgba(50,45,65,.08);
+}
+#beautify .icon-setting-fields{gap:8px}
+#beautify .icon-setting-fields b{font-size:13px;color:#37333f;font-weight:650}
+#beautify .icon-setting-fields input{
+  min-height:40px;padding:0 12px;
+  border:1px solid rgba(145,137,157,.15);
+  border-radius:12px;
+  background:rgba(255,255,255,.62);
+  box-shadow:inset 0 1px 2px rgba(70,64,82,.025);
+  color:#494451;font-size:12px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+#beautify .icon-setting-fields input[type="file"]{
+  height:auto;min-height:42px;padding:6px 8px;
+  color:#8a8491;font-size:11px;
+}
+#beautify .icon-setting-fields input[type="file"]::file-selector-button{
+  margin-right:9px;padding:8px 12px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:10px;background:rgba(232,229,239,.88);
+  color:#514c59;font-size:11px;font-weight:600;
+}
+#beautify .beautify-reset-icons{
+  width:100%;min-height:44px;margin:14px 0 2px!important;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:14px;
+  background:rgba(255,255,255,.58);
+  box-shadow:0 5px 16px rgba(64,59,76,.045);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+@media(max-width:380px){
+ #beautify .icon-setting-row{grid-template-columns:48px minmax(0,1fr);gap:9px;padding:10px}
+ #beautify .icon-setting-preview{width:48px;height:48px;border-radius:14px}
+ #beautify .icon-setting-fields input{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -2841,9 +2924,6 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
     <div class="head-left">
       <button class="back" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
       <h2>设置</h2>
-    </div>
-    <div class="head-right">
-      <button class="icon-btn" id="favoriteBtn" aria-label="收藏"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
     </div>
   </div>
 
@@ -3305,7 +3385,7 @@ details[open]>.accordion-chevron{transform:rotate(180deg);}
       <button class="back" onclick="goBack()" aria-label="返回"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
       <div class="moments-title-wrap"><h2>动态</h2></div>
     </div>
-    <div class="head-right"><span class="moments-friend-label">好友动态</span><button class="moments-add" id="momentQuickAdd" aria-label="发布动态">＋</button></div>
+    <div class="head-right"><span class="moments-friend-label">好友动态</span></div>
   </div>
   <div class="card moments-composer">
     <img class="moments-compose-avatar" id="momentsComposeAvatar" src="" alt="">
