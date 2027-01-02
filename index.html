@@ -2085,6 +2085,61 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   isolation:auto!important;
 }
 
+
+/* Final override: keep both avatar size controls independent and shape-selectable */
+html[data-avatar-shape="circle"] #chat .chathead .avatar,
+html[data-avatar-shape="circle"] #chat .msg-avatar{
+  border-radius:50%!important;
+}
+html[data-avatar-shape="square"] #chat .chathead .avatar,
+html[data-avatar-shape="square"] #chat .msg-avatar{
+  border-radius:10px!important;
+}
+#chat .chathead .avatar{
+  width:var(--chat-avatar-size,34px)!important;
+  height:var(--chat-avatar-size,34px)!important;
+  min-width:var(--chat-avatar-size,34px)!important;
+  min-height:var(--chat-avatar-size,34px)!important;
+  flex:0 0 var(--chat-avatar-size,34px)!important;
+}
+#chat .msg-avatar{
+  width:var(--chat-message-avatar-size,48px)!important;
+  height:var(--chat-message-avatar-size,48px)!important;
+  min-width:var(--chat-message-avatar-size,48px)!important;
+  min-height:var(--chat-message-avatar-size,48px)!important;
+  flex:0 0 var(--chat-message-avatar-size,48px)!important;
+}
+/* Compact, centered music status pill */
+#chat .chat-music-glass{
+  display:flex!important;
+  align-self:center!important;
+  width:auto!important;
+  max-width:calc(100% - 52px)!important;
+  min-width:0!important;
+  min-height:38px!important;
+  height:38px!important;
+  margin:5px auto 5px!important;
+  padding:0 13px!important;
+  gap:8px!important;
+  border-radius:22px!important;
+  background:rgba(255,255,255,.25)!important;
+  border:1px solid rgba(255,255,255,.48)!important;
+  box-shadow:0 3px 12px rgba(40,35,53,.045),inset 0 1px 0 rgba(255,255,255,.4)!important;
+  backdrop-filter:blur(18px)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+  font-size:12px!important;
+}
+#chat .chat-music-glass>svg{width:17px!important;height:17px!important}
+#chat .chat-music-glass>span:first-of-type{
+  min-width:0!important;
+  max-width:min(48vw,210px)!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+#chat .chat-music-glass .chat-music-sub{display:none!important}
+#chat .chat-music-glass .music-chevron{width:13px!important;height:13px!important}
+
 </style>
 </head>
 <body>
