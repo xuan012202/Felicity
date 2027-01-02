@@ -1594,13 +1594,16 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
 
 
 
-/* Chat visual alignment with the supplied frosted-glass reference */
+
+/* Chat layout proportions matching the supplied reference; preserve user background */
 #chat{
-  padding:calc(env(safe-area-inset-top) + 9px) 13px calc(env(safe-area-inset-bottom) + 10px);
+  padding:calc(env(safe-area-inset-top) + 8px) 13px calc(env(safe-area-inset-bottom) + 9px);
+  background:transparent !important;
 }
+#chat .chat-shell{display:flex;flex-direction:column;min-height:0;gap:0}
 #chat .chathead{
-  min-height:70px;
-  padding:7px 5px 15px;
+  min-height:76px;
+  padding:8px 4px 13px;
   border-bottom:1px solid rgba(255,255,255,.24);
 }
 #chat .person{gap:12px}
@@ -1612,24 +1615,18 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
 #chat #personName{font-size:17px;letter-spacing:.1px}
 #chat .presence-row{font-size:12px;margin-top:4px}
 #chat .chat-actions{gap:10px}
-#chat .chat-actions button{
-  width:34px;height:36px;
-  font-size:22px;
-}
+#chat .chat-actions button{width:36px;height:38px;font-size:23px}
 #chat .chat-music-glass{
   min-height:52px;
   margin:9px 0 7px;
   padding:0 17px;
   border-radius:28px;
-  background:rgba(255,255,255,.42);
+  background:rgba(255,255,255,.34);
   border-color:rgba(255,255,255,.72);
   box-shadow:0 6px 20px rgba(48,42,62,.07),inset 0 1px 0 rgba(255,255,255,.7);
   font-size:14px;
 }
-#chat .messages{
-  padding:16px 2px 18px;
-  gap:18px;
-}
+#chat .messages{padding:16px 2px 18px;gap:18px}
 #chat .time-divider{
   align-self:center;
   margin:4px auto 7px;
@@ -1642,10 +1639,7 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   -webkit-backdrop-filter:blur(16px);
   font-size:11px;
 }
-#chat .msg{
-  max-width:88%;
-  gap:12px;
-}
+#chat .msg{max-width:92%;gap:12px}
 #chat .msg-avatar{
   width:48px;height:48px;flex:0 0 48px;
   border:1.5px solid rgba(255,255,255,.78);
@@ -1672,6 +1666,8 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
 #chat .quote{color:#777180}
 #chat .stamp{color:#302d37}
 #chat .composer{
+  display:flex;
+  align-items:center;
   gap:0;
   padding:8px 10px;
   min-height:58px;
@@ -1688,15 +1684,12 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   color:#17151b;
 }
 #chat .composer-pill{
+  display:flex;align-items:center;flex:1;min-width:0;
   min-height:40px;
   padding:2px 4px 2px 12px;
   gap:7px;
-  background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
+  background:transparent;border:0;border-radius:0;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 #chat .composer-pill:before{
   content:"";
@@ -1705,13 +1698,13 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   background:rgba(65,60,75,.28);
 }
 #chat .composer-pill input{font-size:14px}
-#chat .composer-emoji,#chat .composer-image{width:34px;height:36px;flex-basis:34px}
+#chat .composer-emoji,#chat .composer-image{width:34px;height:36px;flex:0 0 34px}
 #chat .composer-emoji svg,#chat .composer-image svg{width:23px;height:23px}
-#chat .composer-send{width:35px;height:36px;flex-basis:35px}
+#chat .composer-send{width:35px;height:36px;flex:0 0 35px}
 #chat .composer-send svg{width:25px;height:25px}
 #chat .chat-drawer-panel{
   border-radius:25px;
-  background:rgba(250,249,252,.78);
+  background:rgba(248,247,251,.76);
   border:1px solid rgba(255,255,255,.8);
   box-shadow:0 10px 32px rgba(42,37,55,.12);
 }
@@ -1721,57 +1714,6 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   #chat .chathead .avatar{width:46px;height:46px;flex-basis:46px}
   #chat .bubble{padding:10px 14px}
 }
-
-
-
-/* Sakura-tinted chat atmosphere and stronger reference proportions */
-#chat{
-  position:relative;
-  isolation:isolate;
-  background:
-    radial-gradient(ellipse at 4% 9%,rgba(255,244,249,.78),transparent 34%),
-    radial-gradient(ellipse at 94% 24%,rgba(239,211,232,.52),transparent 38%),
-    radial-gradient(ellipse at 8% 82%,rgba(255,238,246,.55),transparent 34%),
-    linear-gradient(145deg,#e9e4ef 0%,#eee8f0 48%,#e2dfeb 100%) !important;
-}
-#chat:before{
-  content:"";
-  position:absolute;
-  z-index:0;
-  inset:0;
-  pointer-events:none;
-  opacity:.5;
-  background:
-    radial-gradient(ellipse 9px 15px at 7% 17%,rgba(255,245,250,.95) 0 55%,transparent 72%),
-    radial-gradient(ellipse 8px 14px at 10% 19%,rgba(244,205,224,.9) 0 54%,transparent 72%),
-    radial-gradient(ellipse 8px 13px at 4% 20%,rgba(255,235,244,.95) 0 55%,transparent 72%),
-    radial-gradient(ellipse 9px 14px at 14% 15%,rgba(249,220,235,.9) 0 54%,transparent 72%),
-    radial-gradient(ellipse 7px 12px at 88% 37%,rgba(255,242,249,.9) 0 55%,transparent 72%),
-    radial-gradient(ellipse 8px 13px at 91% 39%,rgba(242,210,230,.85) 0 55%,transparent 72%),
-    radial-gradient(ellipse 7px 12px at 85% 41%,rgba(255,236,246,.95) 0 55%,transparent 72%),
-    radial-gradient(ellipse 8px 13px at 94% 43%,rgba(249,220,235,.88) 0 55%,transparent 72%),
-    radial-gradient(ellipse 6px 10px at 23% 63%,rgba(255,245,250,.9) 0 55%,transparent 72%),
-    radial-gradient(ellipse 7px 11px at 26% 65%,rgba(244,207,226,.88) 0 55%,transparent 72%);
-  filter:blur(1.2px);
-}
-#chat .chat-shell{z-index:1}
-#chat .chathead{border-bottom-color:rgba(255,255,255,.42)}
-#chat .messages{
-  background-color:rgba(244,232,242,.20)!important;
-  background-blend-mode:soft-light;
-  border-radius:24px;
-}
-#chat .bubble{
-  background:rgba(255,255,255,.62);
-  border-color:rgba(255,255,255,.82);
-  box-shadow:0 6px 22px rgba(76,61,83,.065),inset 0 1px 0 rgba(255,255,255,.8);
-}
-#chat .msg.me .bubble{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.82)}
-#chat .composer{
-  background:rgba(255,255,255,.64);
-  border-color:rgba(255,255,255,.88);
-}
-#chat .chat-music-glass{background:rgba(255,255,255,.58)}
 
 </style>
 </head>
