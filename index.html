@@ -4521,8 +4521,8 @@ function renderMoments(){
    <div class="diary-reply"><input class="field" data-moment-comment-input="${i}" placeholder="评论…"><button data-moment-comment="${i}">发送</button></div>
   </article>`;
  }).join("")||'<div class="card muted moments-empty">还没有动态</div>';
- $(".moment-more").forEach(b=>b.onclick=()=>{const menu=b.nextElementSibling,open=menu.hidden;$(".moment-action-menu").forEach(m=>m.hidden=true);$(".moment-more").forEach(t=>t.setAttribute("aria-expanded","false"));menu.hidden=!open;b.setAttribute("aria-expanded",String(open))});
- $("[data-edit-moment]").forEach(b=>b.onclick=()=>{const i=+b.dataset.editMoment,m=data.moments[i],v=prompt("编辑动态内容",m.text||"");if(v===null)return;m.text=v.trim();save();renderMoments()});
+ $$(".moment-more").forEach(b=>b.onclick=()=>{const menu=b.nextElementSibling,open=menu.hidden;$$(".moment-action-menu").forEach(m=>m.hidden=true);$$(".moment-more").forEach(t=>t.setAttribute("aria-expanded","false"));menu.hidden=!open;b.setAttribute("aria-expanded",String(open))});
+ $$("[data-edit-moment]").forEach(b=>b.onclick=()=>{const i=+b.dataset.editMoment,m=data.moments[i],v=prompt("编辑动态内容",m.text||"");if(v===null)return;m.text=v.trim();save();renderMoments()});
  $$('[data-delete-moment]').forEach(b=>b.onclick=()=>{if(!confirm("删除这条动态？"))return;data.moments.splice(+b.dataset.deleteMoment,1);save();renderMoments()});
  $$('[data-moment-comment]').forEach(b=>b.onclick=()=>{const i=+b.dataset.momentComment,input=$(`[data-moment-comment-input="${i}"]`),text=input.value.trim();if(!text)return;const m=data.moments[i];m.commentsList=m.commentsList||[];m.commentsList.push({from:"me",text,time:Date.now()});save();renderMoments();const delay=Math.max(1,Number(data.settings.momentReplyDelay)||3)*60000;setTimeout(()=>{const pool=(data.groups||[]).flatMap(g=>g.replies||[]).filter(Boolean);m.commentsList.push({from:"them",text:pool[Math.floor(Math.random()*Math.max(1,pool.length))]||"嗯嗯，我也这么觉得。",time:Date.now()});save();if(currentViewId()==="moments")renderMoments()},delay*(.6+Math.random()*.8))});
 }
