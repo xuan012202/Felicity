@@ -2291,6 +2291,33 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
  #settings .prob-range{padding-left:24px;gap:5px;}
  #settings .prob-input{width:48px;}
 }
+
+/* Compact accordion summaries and mobile-safe beauty controls */
+#settings .settings-accordion{display:block;padding:0;overflow:hidden;}
+#settings .settings-accordion>.settings-accordion-title{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 17px;list-style:none;font-size:14px;font-weight:700;color:#393541;cursor:pointer;}
+#settings .settings-accordion>.settings-accordion-title::-webkit-details-marker{display:none;}
+#settings .settings-accordion[open]>.settings-accordion-title{border-bottom:1px solid rgba(105,99,117,.10);}
+#settings .settings-accordion-body{padding:12px 13px 2px;}
+#settings .settings-accordion-body>.settings-group{margin:0 0 10px;padding:10px 12px;border:0;background:rgba(255,255,255,.36);box-shadow:none;}
+#settings .settings-accordion-body>.settings-group:last-child{margin-bottom:0;}
+#beautify .beautify-accordion{display:block;}
+#beautify .beautify-accordion>.beautify-card-title{list-style:none;cursor:pointer;justify-content:space-between;min-height:62px;padding:0 18px;}
+#beautify .beautify-accordion>.beautify-card-title::-webkit-details-marker{display:none;}
+#beautify .beautify-accordion>.beautify-card-title .beautify-symbol{margin-right:0;}
+#beautify .beautify-accordion>.beautify-card-title b{margin-right:auto;}
+#beautify .beautify-accordion[open]>.beautify-card-title{border-bottom:1px solid rgba(105,99,117,.10);}
+.accordion-chevron{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.65);color:#77727f;font-size:17px;line-height:1;transition:transform .2s ease;}
+details[open]>.accordion-chevron{transform:rotate(180deg);}
+#beautify .beautify-setting-row:has(.beautify-range){display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:8px;align-items:center;}
+#beautify .beautify-setting-row:has(.beautify-range)>label,#beautify .beautify-setting-row:has(.beautify-range)>span:first-child{min-width:0;flex:none;font-size:12px;line-height:1.35;overflow-wrap:anywhere;}
+#beautify .beautify-value{min-width:0;width:100%;display:flex;justify-content:flex-end;gap:5px;}
+#beautify .beautify-range{flex:1 1 0;width:0;min-width:30px;max-width:none;}
+#beautify .beautify-range-value{width:38px;flex:0 0 38px;text-align:right;white-space:nowrap;font-size:12px;}
+#beautify .beautify-setting-row .beautify-value em{display:none;}
+@media(max-width:390px){
+ #beautify .beautify-setting-row:has(.beautify-range){grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:7px;}
+ #beautify .beautify-range-value{width:36px;flex-basis:36px;font-size:11px;}
+}
 </style>
 </head>
 <body>
@@ -2443,12 +2470,12 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     </div>
   </div>
 
-  <div class="beautify-card" id="beautifyFontSettings">
-    <div class="beautify-card-title"><span class="beautify-symbol">Aa</span><b>字体设置</b></div>
+  <details class="beautify-card beautify-accordion" id="beautifyFontSettings">
+    <summary class="beautify-card-title"><span class="beautify-symbol">Aa</span><b>字体设置</b></summary>
     <div class="beautify-card-body">
       <label class="beautify-setting-row" for="fontSize">
         <span>字体大小</span>
-        <span class="beautify-value"><input id="fontSize" class="beautify-range" type="range" min="12" max="24" step="1" value="16"><output id="fontSizeValue" class="beautify-range-value">16px</output><em>px</em></span>
+        <span class="beautify-value"><input id="fontSize" class="beautify-range" type="range" min="12" max="24" step="1" value="16"><output id="fontSizeValue" class="beautify-range-value">16px</output></span>
       </label>
       <label class="beautify-setting-row beautify-setting-column" for="fontFamily">
         <span>字体样式</span>
@@ -2456,10 +2483,10 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
       </label>
       <p class="beautify-help">可以填写设备字体名称，也可以粘贴字体文件 URL。在线字体建议使用 woff2 格式。</p>
     </div>
-  </div>
+  </details>
 
-  <div class="beautify-card" id="beautifyInterfaceSettings">
-    <div class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.3-3.1 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="18" cy="11" r="1"/></svg></span><b>界面设置</b></div>
+  <details class="beautify-card beautify-accordion" id="beautifyInterfaceSettings">
+    <summary class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.3-3.1 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="18" cy="11" r="1"/></svg></span><b>界面设置</b></summary>
     <div class="beautify-card-body">
       <div class="beautify-setting-row">
         <label for="themeSet">界面模式</label>
@@ -2478,27 +2505,27 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
       </div>
       <div class="beautify-setting-row">
         <label for="avatarSizeSet">顶栏头像大小</label>
-        <span class="beautify-value"><input id="avatarSizeSet" class="beautify-range" type="range" min="16" max="80" step="1" value="34"><output id="avatarSizeSetValue" class="beautify-range-value">34px</output><em>px</em></span>
+        <span class="beautify-value"><input id="avatarSizeSet" class="beautify-range" type="range" min="16" max="80" step="1" value="34"><output id="avatarSizeSetValue" class="beautify-range-value">34px</output></span>
       </div>
       <div class="beautify-setting-row">
         <label for="messageAvatarSizeSet">聊天消息头像大小</label>
-        <span class="beautify-value"><input id="messageAvatarSizeSet" class="beautify-range" type="range" min="20" max="90" step="1" value="48"><output id="messageAvatarSizeSetValue" class="beautify-range-value">48px</output><em>px</em></span>
+        <span class="beautify-value"><input id="messageAvatarSizeSet" class="beautify-range" type="range" min="20" max="90" step="1" value="48"><output id="messageAvatarSizeSetValue" class="beautify-range-value">48px</output></span>
       </div>
       <div class="beautify-setting-row">
         <label for="chatNameSizeSet">聊天昵称字体大小</label>
-        <span class="beautify-value"><input id="chatNameSizeSet" class="beautify-range" type="range" min="12" max="30" step="1" value="17"><output id="chatNameSizeSetValue" class="beautify-range-value">17px</output><em>px</em></span>
+        <span class="beautify-value"><input id="chatNameSizeSet" class="beautify-range" type="range" min="12" max="30" step="1" value="17"><output id="chatNameSizeSetValue" class="beautify-range-value">17px</output></span>
       </div>
       <div class="beautify-setting-row">
         <label for="bubbleWidthSet">聊天气泡最大宽度</label>
-        <span class="beautify-value"><input id="bubbleWidthSet" class="beautify-range" type="range" min="120" max="340" step="1" value="270"><output id="bubbleWidthSetValue" class="beautify-range-value">270px</output><em>px</em></span>
+        <span class="beautify-value"><input id="bubbleWidthSet" class="beautify-range" type="range" min="120" max="340" step="1" value="270"><output id="bubbleWidthSetValue" class="beautify-range-value">270px</output></span>
       </div>
       <div class="beautify-setting-row">
         <label for="bubbleHeightSet">聊天气泡最小高度</label>
-        <span class="beautify-value"><input id="bubbleHeightSet" class="beautify-range" type="range" min="0" max="120" step="1" value="0"><output id="bubbleHeightSetValue" class="beautify-range-value">0px</output><em>px</em></span>
+        <span class="beautify-value"><input id="bubbleHeightSet" class="beautify-range" type="range" min="0" max="120" step="1" value="0"><output id="bubbleHeightSetValue" class="beautify-range-value">0px</output></span>
       </div>
       <div class="beautify-setting-row">
         <label for="bubbleFontSizeSet">气泡字体大小</label>
-        <span class="beautify-value"><input id="bubbleFontSizeSet" class="beautify-range" type="range" min="10" max="24" step="1" value="14"><output id="bubbleFontSizeSetValue" class="beautify-range-value">14px</output><em>px</em></span>
+        <span class="beautify-value"><input id="bubbleFontSizeSet" class="beautify-range" type="range" min="10" max="24" step="1" value="14"><output id="bubbleFontSizeSetValue" class="beautify-range-value">14px</output></span>
       </div>
       <div class="beautify-subheading">高级气泡样式</div>
       <textarea id="bubbleCssSet" class="field beautify-css-input" rows="4" placeholder="例如：border-radius: 18px;"></textarea>
@@ -2507,10 +2534,10 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
         <button class="pill" id="resetBubbleCss">恢复默认气泡样式</button>
       </div>
     </div>
-  </div>
+  </details>
 
-  <div class="beautify-card" id="beautifyBackgroundSettings">
-    <div class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><b>背景设置</b></div>
+  <details class="beautify-card beautify-accordion" id="beautifyBackgroundSettings">
+    <summary class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><b>背景设置</b></summary>
     <div class="beautify-card-body">
       <div class="beautify-upload-row">
         <label for="beautifyWallpaper">桌面壁纸</label>
@@ -2530,14 +2557,14 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     </div>
   </div>
 
-  <div class="beautify-card icon-customizer">
-    <div class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 15 3-3 2 2 4-5 2 3"/></svg></span><b>图标与照片自定义</b></div>
+  <details class="beautify-card beautify-accordion icon-customizer">
+    <summary class="beautify-card-title"><span class="beautify-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 15 3-3 2 2 4-5 2 3"/></svg></span><b>图标与照片自定义</b></summary>
     <div class="beautify-card-body">
       <p class="beautify-help">上传图片或填写图片 URL，自定义各个位置的图标。</p>
       <div id="iconSettingsList" class="icon-settings-list"></div>
       <button class="pill beautify-reset-icons" id="resetIcons">恢复默认图标</button>
-    </div>
-  </div>
+    </details>
+  </details>
 </section>
 
 <!-- ================= CHAT (Ref Image 2 · 2nd Screen) ================= -->
@@ -2658,8 +2685,8 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     </div>
   </div>
 
-  <div class="settings-section-label">个人设置</div>
-  <div class="card settings-group profile-settings-grid">
+  <details class="card settings-group settings-accordion"><summary class="settings-accordion-title">个人设置<span class="accordion-chevron">⌄</span></summary>
+  <div class="settings-accordion-body"><div class="card settings-group profile-settings-grid">
     <div class="settings-subtitle">双方头像与昵称</div>
     <input id="myNameSet" class="field" placeholder="我的昵称">
     <input id="myAvatarUrlSet" class="field" placeholder="我的头像图片 URL">
@@ -2670,10 +2697,11 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     <div class="settings-subtitle">通话界面背景</div>
     <input id="callBackgroundUrl" class="field" placeholder="通话背景图片 URL">
     <label class="glass-upload"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3h16v-3"/></svg>上传通话背景<input id="callBackgroundFile" type="file" accept="image/*"></label>
-  </div>
+  </div></div>
+  </details>
 
-  <div class="settings-section-label">聊天与功能</div>
-  <div class="card settings-group">
+  <details class="card settings-group settings-accordion"><summary class="settings-accordion-title">聊天与功能<span class="accordion-chevron">⌄</span></summary>
+  <div class="settings-accordion-body"><div class="card settings-group">
     <div class="settings-subtitle">时间与自动行为</div>
     <div class="set-row" data-open="replies" style="cursor:pointer">
       <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h6M9 14h4"/></svg></span>聊天设置</div>
@@ -2736,7 +2764,6 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     <div class="prob-note">对方推歌频率：纯随机</div>
   </div>
 
-  <div class="settings-section-label">隐私与数据</div>
   <div class="card settings-group settings-extra-group">
     <div class="set-row" id="exportAllRow" style="cursor:pointer">
       <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>数据备份与导出</div>
@@ -2762,12 +2789,15 @@ html[data-avatar-shape="square"] #chat .msg-avatar{
     </div>
   </div>
 
-  <div class="settings-section-label">其他</div>
-  <div class="card settings-group settings-other-group">
+  </div></details>
+
+  <details class="card settings-group settings-accordion"><summary class="settings-accordion-title">隐私与数据<span class="accordion-chevron">⌄</span></summary>
+  <div class="settings-accordion-body"><div class="card settings-group settings-extra-group">
     <div class="set-row" data-open="beautify" style="cursor:pointer">
       <div class="set-left"><span class="set-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.3-3.1 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/></svg></span>界面与外观</div><span class="set-val">个性化设置 ›</span>
     </div>
   </div>
+  </div></details>
   <button class="logout-btn" id="logoutBtn">退出登录</button>
 </section>
 
