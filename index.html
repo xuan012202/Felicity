@@ -1255,7 +1255,7 @@ html[data-avatar-shape="circle"] .avatar,html[data-avatar-shape="circle"] .msg-a
 .avatar-size-control span{font-size:12px;color:var(--muted)}
 html{--chat-avatar-size:34px}
 html[data-avatar-size] .chathead .avatar{width:var(--chat-avatar-size)!important;height:var(--chat-avatar-size)!important;flex:0 0 var(--chat-avatar-size)}
-html[data-avatar-size] .msg-avatar{width:calc(var(--chat-avatar-size)*.7)!important;height:calc(var(--chat-avatar-size)*.7)!important;flex:0 0 calc(var(--chat-avatar-size)*.7)}
+/* Message avatars use their own independent --chat-message-avatar-size setting. */
 
 
 /* Frosted-glass preference controls */
@@ -2231,16 +2231,25 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   <div class="head"><div class="head-left"><button class="back" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2>美化</h2></div></div>
   <div class="card mini-form"><b>桌面壁纸</b><input id="beautifyWallpaper" type="file" accept="image/*" class="field"></div>
   <div class="card mini-form"><b>桌面照片组件</b><label class="muted">大照片 <input id="widgetPhoto" type="file" accept="image/*"></label><input id="widgetPhotoUrl" class="field" placeholder="桌面照片 URL"><label class="muted">小照片 <input id="miniWidgetPhotoSetting" type="file" accept="image/*"></label><input id="miniWidgetPhotoUrl" class="field" placeholder="小图片组件 URL"></div>
+  <div class="card settings-group" id="appearanceModeSettings">
+    <div class="settings-subtitle">界面模式</div>
+    <label class="muted" for="themeSet">日间模式 / 夜间模式</label>
+    <select id="themeSet" class="field">
+      <option value="light">日间模式</option>
+      <option value="dark">夜间模式</option>
+      <option value="system">跟随系统</option>
+    </select>
+  </div>
   <div class="card settings-group" id="chatVisualSettings">
     <div class="settings-subtitle">聊天界面外观</div>
     <label class="muted" for="avatarShapeSet">双方头像形状</label>
     <select id="avatarShapeSet" class="field"><option value="circle">圆形头像</option><option value="square">方形头像</option></select>
-    <label class="muted" for="avatarSizeSet">顶部头像大小</label>
+    <label class="muted" for="avatarSizeSet">顶栏头像大小</label>
+    <div class="avatar-size-control"><input id="avatarSizeSet" class="field" type="number" min="16" max="80" step="1" value="34" inputmode="numeric"><span>px</span></div>
     <label class="muted" for="messageAvatarSizeSet">聊天消息头像大小</label>
     <div class="avatar-size-control"><input id="messageAvatarSizeSet" class="field" type="number" min="20" max="90" step="1" value="48" inputmode="numeric"><span>px</span></div>
     <label class="muted" for="chatNameSizeSet">聊天昵称字体大小</label>
     <div class="avatar-size-control"><input id="chatNameSizeSet" class="field" type="number" min="12" max="30" step="1" value="17" inputmode="numeric"><span>px</span></div>
-    <div class="avatar-size-control"><input id="avatarSizeSet" class="field" type="number" min="16" max="80" step="1" value="34" inputmode="numeric"><span>px</span></div>
     <div class="settings-subtitle" style="margin-top:12px">聊天气泡颜色</div>
     <label class="muted" for="bubbleThemColorSet">对方消息气泡</label>
     <input id="bubbleThemColorSet" class="field color-field" type="color" value="#ffffff">
@@ -2470,11 +2479,6 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
       <span class="muted">展开/收起</span>
     </div>
     <div class="stack">
-      <select id="themeSet" class="field">
-        <option value="light">日间模式</option>
-        <option value="dark">夜间模式</option>
-        <option value="system">跟随系统</option>
-      </select>
       <input id="lockPass" class="field" placeholder="自定义锁屏密码，留空不修改" maxlength="8">
       <label class="glass-toggle">启用锁屏密码 <button class="switch" data-setting="lock"></button></label>
       <label class="glass-toggle">显示时间戳 <button class="switch" data-setting="timestamps"></button></label>
@@ -3557,6 +3561,8 @@ function applyAvatarSize(){
   document.documentElement.style.setProperty("--chat-avatar-size",size+"px");
   document.documentElement.dataset.avatarSize=String(size);
   if($("#avatarSizeSet"))$("#avatarSizeSet").value=size;
+  const messageSize=Math.max(20,Math.min(90,Number(data.settings.messageAvatarSize)||48));
+  document.documentElement.style.setProperty("--chat-message-avatar-size",messageSize+"px");
 }
 function applyChatHeaderSettings(){
   const avatarSize=Math.max(20,Math.min(90,Number(data.settings.messageAvatarSize)||48));
