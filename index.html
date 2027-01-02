@@ -1766,6 +1766,65 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
   #chat .chat-actions button{width:30px;height:36px}
   #chat .chat-actions button svg{width:22px;height:22px}
 }
+
+/* Header refinement: aligned call icons and softened frosted-glass surface */
+#chat .chathead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:76px;
+  padding:8px 10px 12px;
+  background:rgba(255,255,255,.20);
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:0 0 20px 20px;
+  backdrop-filter:blur(24px) saturate(115%);
+  -webkit-backdrop-filter:blur(24px) saturate(115%);
+  box-shadow:0 5px 18px rgba(55,48,65,.035),inset 0 1px 0 rgba(255,255,255,.25);
+}
+#chat .chathead .person{align-items:center}
+#chat #personName{font-size:var(--chat-name-font-size,17px);line-height:1.2}
+#chat .chat-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+  height:42px;
+}
+#chat .chat-actions button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:36px;
+  height:40px;
+  min-width:36px;
+  min-height:40px;
+  margin:0;
+  padding:0;
+  line-height:0;
+  vertical-align:middle;
+  flex:0 0 36px;
+}
+#chat .chat-actions button svg{
+  display:block;
+  width:24px;
+  height:24px;
+  margin:0;
+  flex:none;
+}
+#chat .chat-actions #chatSettingsBtn svg{width:25px;height:25px}
+#chat .msg-avatar{
+  width:var(--chat-message-avatar-size,48px)!important;
+  height:var(--chat-message-avatar-size,48px)!important;
+  flex:0 0 var(--chat-message-avatar-size,48px)!important;
+}
+@media(max-width:380px){
+  #chat .chathead{padding-left:6px;padding-right:6px}
+  #chat .chat-actions{gap:6px}
+  #chat .chat-actions button{width:32px;height:38px;min-width:32px;min-height:38px;flex-basis:32px}
+  #chat .chat-actions button svg{width:22px;height:22px}
+}
+
 </style>
 </head>
 <body>
@@ -1919,6 +1978,10 @@ html[data-avatar-size] #chat .msg-avatar{width:38px!important;height:38px!import
     <label class="muted" for="avatarShapeSet">双方头像形状</label>
     <select id="avatarShapeSet" class="field"><option value="circle">圆形头像</option><option value="square">方形头像</option></select>
     <label class="muted" for="avatarSizeSet">顶部头像大小</label>
+    <label class="muted" for="messageAvatarSizeSet">聊天消息头像大小</label>
+    <div class="avatar-size-control"><input id="messageAvatarSizeSet" class="field" type="number" min="20" max="90" step="1" value="48" inputmode="numeric"><span>px</span></div>
+    <label class="muted" for="chatNameSizeSet">聊天昵称字体大小</label>
+    <div class="avatar-size-control"><input id="chatNameSizeSet" class="field" type="number" min="12" max="30" step="1" value="17" inputmode="numeric"><span>px</span></div>
     <div class="avatar-size-control"><input id="avatarSizeSet" class="field" type="number" min="16" max="80" step="1" value="34" inputmode="numeric"><span>px</span></div>
     <div class="settings-subtitle" style="margin-top:12px">聊天气泡颜色</div>
     <label class="muted" for="bubbleThemColorSet">对方消息气泡</label>
@@ -3229,6 +3292,16 @@ function applyAvatarSize(){
   document.documentElement.dataset.avatarSize=String(size);
   if($("#avatarSizeSet"))$("#avatarSizeSet").value=size;
 }
+function applyChatHeaderSettings(){
+  const avatarSize=Math.max(20,Math.min(90,Number(data.settings.messageAvatarSize)||48));
+  const nameSize=Math.max(12,Math.min(30,Number(data.settings.chatNameSize)||17));
+  data.settings.messageAvatarSize=avatarSize;
+  data.settings.chatNameSize=nameSize;
+  document.documentElement.style.setProperty("--chat-message-avatar-size",avatarSize+"px");
+  document.documentElement.style.setProperty("--chat-name-font-size",nameSize+"px");
+  if($("#messageAvatarSizeSet"))$("#messageAvatarSizeSet").value=avatarSize;
+  if($("#chatNameSizeSet"))$("#chatNameSizeSet").value=nameSize;
+}
 function applyBubbleColors(){
   const me=String(data.settings.bubbleColor||"#ffffff");
   const them=String(data.settings.bubbleThemColor||"#ffffff");
@@ -3282,6 +3355,10 @@ $("#bubbleMeColorSet").value=data.settings.bubbleColor||"#ffffff";
 $("#bubbleMeColorSet").oninput=e=>{data.settings.bubbleColor=e.target.value;applyBubbleColors();save()};
 $("#bubbleThemColorSet").value=data.settings.bubbleThemColor||"#ffffff";
 $("#bubbleThemColorSet").oninput=e=>{data.settings.bubbleThemColor=e.target.value;applyBubbleColors();save()};
+$("#messageAvatarSizeSet").value=data.settings.messageAvatarSize||48;
+$("#messageAvatarSizeSet").onchange=e=>{data.settings.messageAvatarSize=Math.max(20,Math.min(90,Number(e.target.value)||48));applyChatHeaderSettings();save()};
+$("#chatNameSizeSet").value=data.settings.chatNameSize||17;
+$("#chatNameSizeSet").onchange=e=>{data.settings.chatNameSize=Math.max(12,Math.min(30,Number(e.target.value)||17));applyChatHeaderSettings();save()};
 $("#avatarShapeSet").value=data.settings.avatarShape||"circle";
 $("#avatarShapeSet").onchange=e=>{data.settings.avatarShape=e.target.value;applyAvatarShape();save()};
 $("#avatarSizeSet").value=data.settings.avatarSize||34;
@@ -3292,7 +3369,7 @@ $("#avatarSizeSet").onchange=e=>{
 $("#bubbleCssSet").value=data.settings.bubbleCss||"";
 $("#applyBubbleCss").onclick=()=>{data.settings.bubbleCss=$("#bubbleCssSet").value;applyBubbleCss();save();toast("气泡样式已应用")};
 $("#resetBubbleCss").onclick=()=>{$("#bubbleCssSet").value="";data.settings.bubbleCss="";applyBubbleCss();save();toast("已恢复默认气泡样式")};
-applyAvatarShape();applyAvatarSize();applyBubbleGeometry();applyBubbleColors();applyGlobalFont();syncMusicInviteTitle();applyBubbleCss();
+applyAvatarShape();applyAvatarSize();applyChatHeaderSettings();applyBubbleGeometry();applyBubbleColors();applyGlobalFont();syncMusicInviteTitle();applyBubbleCss();
 $("#chatBg").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
